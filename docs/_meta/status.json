@@ -4,7 +4,7 @@
   "facts": [
     {
       "subject": "Release identity",
-      "value": "Configured release 1.0.5 (1000500) across version.txt, pyproject.toml, package metadata, CHANGELOG.md, packaging specs, and docs/_meta/versions.json."
+      "value": "Configured release 1.0.6 (1000600) across version.txt, pyproject.toml, package metadata, CHANGELOG.md, packaging specs, and docs/_meta/versions.json."
     },
     {
       "subject": "Cross-platform tests",
@@ -12,10 +12,10 @@
     },
     {
       "subject": "Cross-platform packages",
-      "value": "Arch .pkg.tar.zst (makepkg/namcap), Debian .deb & RPM .rpm (PyInstaller + nFPM), Windows Inno .exe, WiX 5.0.2 .msi, Windows Portable .zip, wheel/sdist, and SHA256SUMS for v1.0.5."
+      "value": "Arch .pkg.tar.zst (makepkg/namcap), Debian .deb & RPM .rpm (PyInstaller + nFPM), Windows Inno .exe, WiX 5.0.2 .msi, Windows Portable .zip, wheel/sdist, and SHA256SUMS for v1.0.6."
     }
   ],
   "nextSteps": [
-    "Tag v1.0.5 and publish verified cross-platform Linux and Windows release assets under Atelier Cockpit release guidelines."
+    "Tag v1.0.6 and publish verified cross-platform Linux and Windows release assets under Atelier Cockpit release guidelines."
   ]
 }

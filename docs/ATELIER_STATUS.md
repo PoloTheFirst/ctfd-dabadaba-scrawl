@@ -1,1 +1,1 @@
-v1.0.5 (1000500): WiX v5 Package.wxs AllowAbsent and Dialogs.wxs Publish Condition conformance; verified Linux (.pkg.tar.zst, .deb, .rpm), Windows (.exe, .msi, portable.zip), and SHA256SUMS.
+v1.0.6 (1000600): WiX GeneratedDir parameterization and verbatim auto-published releases; verified Linux (.pkg.tar.zst, .deb, .rpm), Windows (.exe, .msi, portable.zip), and SHA256SUMS.

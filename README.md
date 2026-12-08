@@ -2,19 +2,20 @@
 
 Desktop CTFd REST API v1 archiver with lossless bijective cross-platform filename transliteration, smart magic-byte/extension `.tar.gz` bundling, Atelier Sophie dual-theme styling (Parchment & Mahogany), and native Linux `xdg-desktop-portal` folder dialogs.
 
-**Release:** `v1.0.5` · version code `1000500` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
+**Release:** `v1.0.6` · version code `1000600` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
 
-## New in v1.0.5
+## New in v1.0.6
 
-CTFd Dabadaba Scrawl `v1.0.5` (`1000500`) aligns `Package.wxs` and `Dialogs.wxs` with WiX v5 schema rules.
+CTFd Dabadaba Scrawl `v1.0.6` (`1000600`) parameterizes the WiX generated-asset directory and publishes verified Linux, Windows, and Python packages automatically with verbatim `CHANGELOG.md` release notes.
 
-- **WiX v5 feature syntax:** `CoreAppFeature` uses `AllowAbsent="no"` instead of the WiX v3 `Absent` attribute (`WIX0004`).
-- **Dialog conditions:** `VerifyReadyDlg` carries `Condition="NOT Installed"` on the Back transition instead of inner `<Publish>` text (`WIX0400`).
+- **WiX `$(var.GeneratedDir)`:** `Package.wxs` resolves icon, banner, and RTF assets from an explicit `-d "GeneratedDir=..."` value with a `..\generated` fallback, removing `WIX0103` lookups when `wix build` runs from the repository root.
+- **Automatic publication:** `.github/workflows/release.yml` publishes the verified release directly, attaching every platform artifact and `SHA256SUMS` in one run.
 
 ### Earlier releases
 
 | Version | Focus |
 |---|---|
+| `v1.0.5` (`1000500`) | WiX v5 `Package.wxs` `AllowAbsent` and `Dialogs.wxs` `Publish` condition conformance |
 | `v1.0.4` (`1000400`) | pinned WiX `5.0.2` toolchain parity and simplified release globs |
 | `v1.0.3` (`1000300`) | Arch `/tmp/build` UID isolation and Inno Setup root-depth paths |
 | `v1.0.2` (`1000200`) | Windows atomic preference replacement, LF `.gitattributes`, nFPM v2.41 schema |

@@ -118,9 +118,29 @@
         "release": "release",
         "publication": "publication"
       },
+      "authorable": false,
+      "evidence": "Git tag v1.0.5 at 6b59004."
+    },
+    {
+      "id": "1.0.6",
+      "versionName": "1.0.6",
+      "versionCode": 1000600,
+      "root": "docs/history/app/v1.0.6",
+      "documentKey": "app-1.0.6-code1000600",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
       "authorable": true,
-      "evidence": "WiX v5 AllowAbsent and Publish Condition schema alignment."
+      "evidence": "WiX GeneratedDir resolution and auto-published full multi-OS release."
     }
   ],
-  "current": "1.0.5"
+  "current": "1.0.6"
 }
