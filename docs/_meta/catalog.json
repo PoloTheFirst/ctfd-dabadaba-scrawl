@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "ec9dc86ee1a21e3e0d36cb2c80dfd082d9110a0817669f392b4f0cb3d1c3fd55",
+  "fingerprint": "0c964f01c89467146adbba215ca3c8cc26810b6cfdbe7e73434223c1777b7ce4",
   "files": [
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "CHANGELOG.md",
-      "sha256": "d06af570df466f83c686846d07c0f490d716d2ed9333265bb53a5704ee86322e",
-      "bytes": 2646
+      "sha256": "c72b349b88ce49a78f8fd95ad5faf1cd060c0ac7500012d77042fb767ab15d43",
+      "bytes": 2621
     },
     {
       "version": "current-source",
@@ -99,8 +99,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "873386f770f43f0391acc881a027193b1d041cc07ca5ec592abd96cb2b2e0e8d",
-      "bytes": 6009
+      "sha256": "8ecd2ff21142f6dd168c4c46ec340701ba07b37d6e90ad37e5e678c418b93d33",
+      "bytes": 6128
     },
     {
       "version": "current-source",
@@ -139,7 +139,7 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/ATELIER_STATUS.md",
-      "sha256": "1ec9952dcfb350afce529eb6ae2eb5bd446ef82c5cd17c888621d4e6005954b7",
+      "sha256": "c13f9d33a5fa42413b7737fb85361bc950d3009631db7ff46dc824363ca5e62b",
       "bytes": 183
     },
     {
@@ -169,7 +169,7 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/status.json",
-      "sha256": "5b07cda41c159a0c49239fe8556f9e84a313a47195887cd96a512889bd8eadbc",
+      "sha256": "ba5017dd043361fb820c8102e817460275e9a388043dec7b9ba621f3f4d71255",
       "bytes": 850
     },
     {
@@ -179,8 +179,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/versions.json",
-      "sha256": "8de55b1fca9ac39d68594caf65d55d7e83cc764a3d2a169ef3cf1ee7a70620e8",
-      "bytes": 2484
+      "sha256": "3612da277057a8f24d9b61fe96687af431d3e1c7899d51d64964d6ddcda655c8",
+      "bytes": 3077
     },
     {
       "version": "current-source",

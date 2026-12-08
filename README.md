@@ -2,19 +2,21 @@
 
 Desktop CTFd REST API v1 archiver with lossless bijective cross-platform filename transliteration, smart magic-byte/extension `.tar.gz` bundling, Atelier Sophie dual-theme styling (Parchment & Mahogany), and native Linux `xdg-desktop-portal` folder dialogs.
 
-**Release:** `v1.0.3` · version code `1000300` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
+**Release:** `v1.0.4` · version code `1000400` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
 
-## New in v1.0.3
+## New in v1.0.4
 
-CTFd Dabadaba Scrawl `v1.0.3` (`1000300`) isolates the Arch container build under `/tmp/build` and corrects Inno Setup root-depth paths.
+CTFd Dabadaba Scrawl `v1.0.4` (`1000400`) pins the WiX toolchain to matching `5.0.2` CLI and UI-extension versions on `windows-latest`.
 
-- **Runner-safe Arch builds:** `makepkg` runs in a copied `/tmp/build` tree and restores host UID/GID only on the output `.pkg.tar.zst`, so `nfpm` no longer hits `permission denied`.
-- **Inno Setup depth fix:** `LicenseFile` and `OutputDir` resolve correctly when `iscc` runs from the repository root.
+- **Pinned WiX toolchain:** `wix --version 5.0.2` plus `WixToolset.UI.wixext/5.0.2`, with `$env:USERPROFILE\.dotnet\tools` on `PATH`.
+- **No extension drift:** prevents `WIX6101` / `WIX0144` mismatches from unpinned NuGet UI extensions.
+- **Simplified publishing:** `action-gh-release` asset globs list release artifacts directly.
 
 ### Earlier releases
 
 | Version | Focus |
 |---|---|
+| `v1.0.3` (`1000300`) | Arch `/tmp/build` UID isolation and Inno Setup root-depth paths |
 | `v1.0.2` (`1000200`) | Windows atomic preference replacement, LF `.gitattributes`, nFPM v2.41 schema |
 | `v1.0.1` (`1000100`) | single-source packaging parity and hardened build containers |
 | `v1.0.0` (`1000000`) | initial cross-platform release with Linux and Windows packages |

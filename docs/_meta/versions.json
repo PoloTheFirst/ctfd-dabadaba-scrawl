@@ -78,9 +78,29 @@
         "release": "release",
         "publication": "publication"
       },
+      "authorable": false,
+      "evidence": "Git tag v1.0.3 at 15ed9b6."
+    },
+    {
+      "id": "1.0.4",
+      "versionName": "1.0.4",
+      "versionCode": 1000400,
+      "root": "docs/history/app/v1.0.4",
+      "documentKey": "app-1.0.4-code1000400",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
       "authorable": true,
-      "evidence": "Arch container UID isolation and Inno Setup root-depth path fix."
+      "evidence": "Pinned WiX 5.0.2 CLI and WixToolset.UI.wixext/5.0.2 extension."
     }
   ],
-  "current": "1.0.3"
+  "current": "1.0.4"
 }
