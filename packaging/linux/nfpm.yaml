@@ -1,7 +1,7 @@
 name: ctfd-dabadaba-scrawl
 arch: amd64
 platform: linux
-version: "1.0.4"
+version: "1.0.5"
 release: "1"
 section: utils
 priority: optional

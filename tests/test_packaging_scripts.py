@@ -24,19 +24,19 @@ def test_render_version_parity_and_generated_metadata(tmp_path: Path) -> None:
         REPO_ROOT / "packaging" / "scripts" / "render_version.py",
     )
     ver_name, ver_code, quad = render_mod.read_version_identity()
-    assert ver_name == "1.0.4"
-    assert ver_code == 1000400
-    assert quad == (1, 0, 4, 0)
+    assert ver_name == "1.0.5"
+    assert ver_code == 1000500
+    assert quad == (1, 0, 5, 0)
     assert render_mod.check_packaging_parity(ver_name, ver_code) == []
 
     assert render_mod.main(["--out-dir", str(tmp_path)]) == 0
     rtf = (tmp_path / "License.rtf").read_text(encoding="utf-8")
     assert rtf.startswith(r"{\rtf1") and "MIT License" in rtf
     ver_info = (tmp_path / "version_info.txt").read_text(encoding="utf-8")
-    assert "filevers=(1, 0, 4, 0)" in ver_info
-    assert "1000400" in ver_info
+    assert "filevers=(1, 0, 5, 0)" in ver_info
+    assert "1000500" in ver_info
     notes = (tmp_path / "RELEASE_NOTES.md").read_text(encoding="utf-8")
-    assert "## v1.0.4 " in notes
+    assert "## v1.0.5 " in notes
 
 
 def test_generate_win_branding_creates_multi_ico_and_bmp_banners(tmp_path: Path) -> None:

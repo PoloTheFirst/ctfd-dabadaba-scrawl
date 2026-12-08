@@ -98,9 +98,29 @@
         "release": "release",
         "publication": "publication"
       },
+      "authorable": false,
+      "evidence": "Git tag v1.0.4 at 8a566e3."
+    },
+    {
+      "id": "1.0.5",
+      "versionName": "1.0.5",
+      "versionCode": 1000500,
+      "root": "docs/history/app/v1.0.5",
+      "documentKey": "app-1.0.5-code1000500",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
       "authorable": true,
-      "evidence": "Pinned WiX 5.0.2 CLI and WixToolset.UI.wixext/5.0.2 extension."
+      "evidence": "WiX v5 AllowAbsent and Publish Condition schema alignment."
     }
   ],
-  "current": "1.0.4"
+  "current": "1.0.5"
 }
