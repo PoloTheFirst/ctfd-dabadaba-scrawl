@@ -7,3 +7,5 @@
 | 1 | `v1.0.0/PLAN_packaging_v1.0.0.md` | `1.0.0` | `1000000` | `upgrade` | `completed` | `2026-12-08` | Multi-OS Linux (`nFPM`/`PKGBUILD`) and Windows (`Inno`/`WiX`/Portable) packaging blueprint |
 | — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `creation` | `completed` | `2026-12-07` | Initial `ctfd-dabadaba-scrawl` application creation prompt (local archive only) |
 | — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `upgrade` | `completed` | `2026-12-08` | Prompt 5 Linux & Windows packaging planner prompt (local archive only) |
+
+> **Release lineage.** `PLAN_packaging_v1.0.0.md` was authored against version `1.0.0` / code `1000000`. The repository has since shipped `1.0.6` / `1000600` (`pyproject.toml:7`, tag `v1.0.6`). The archived plan and its prompt rows stay pinned to the version they were written for; the live version identity lives in `pyproject.toml` and `CHANGELOG.md`.
