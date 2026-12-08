@@ -1,0 +1,9 @@
+# Prompt & Plan Index (`ctfd-dabadaba-scrawl`)
+
+> Tracked prompt index for `ctfd-dabadaba-scrawl` (`public` OSS repository). Raw planning prompts containing workstation-specific filesystem paths or companion private repository names are archived locally under gitignored `docs/prompts/local/` and excluded from version control and package payloads.
+
+| # | File | Version | Code | Kind | Status | Date | Summary |
+| :--- | :--- | :--- | :---: | :--- | :--- | :---: | :--- |
+| 1 | `v1.0.0/PLAN_packaging_v1.0.0.md` | `1.0.0` | `1000000` | `upgrade` | `completed` | `2026-12-08` | Multi-OS Linux (`nFPM`/`PKGBUILD`) and Windows (`Inno`/`WiX`/Portable) packaging blueprint |
+| — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `creation` | `completed` | `2026-12-07` | Initial `ctfd-dabadaba-scrawl` application creation prompt (local archive only) |
+| — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `upgrade` | `completed` | `2026-12-08` | Prompt 5 Linux & Windows packaging planner prompt (local archive only) |

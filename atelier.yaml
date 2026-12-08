@@ -1,0 +1,50 @@
+schema_version: 1
+project:
+  id: "ctfd-dabadaba-scrawl"
+  name: "CTFd Dabadaba Scrawl"
+  lifecycle: active
+  confidentiality: public
+  github: "PoloTheFirst/ctfd-dabadaba-scrawl"
+blueprint:
+  archetype: "desktop-and-local-daemons"
+  tier: "public-oss"
+  skills: []
+governance:
+  adapters:
+    - codex
+    - antigravity
+    - dsh
+  public_repo: true
+  sync_managed_blocks: true
+docs:
+  index: README.md
+  include:
+    - "README.md"
+    - "CHANGELOG.md"
+    - "SECURITY.md"
+    - ":(glob)docs/*.md"
+    - ":(glob)docs/maintainers/**/*.md"
+    - ":(glob)docs/**/*.md"
+  exclude:
+    - ":(glob)docs/prompts/local/**"
+drift_rules:
+  - id: core-implementation
+    code:
+      - ":(glob)src/**"
+    docs:
+      - "README.md"
+      - "docs/ARCHITECTURE.md"
+      - "docs/TRANSLITERATION.md"
+    max_commits: 10
+    max_days: 30
+versions:
+  - id: version-name
+    kind: semver
+    file: version.txt
+    pattern: '^\d+\.\d+\.\d+(-dev\.\d+)?$'
+  - id: version-code
+    kind: bcm_version_code
+    file: version.txt
+    transform: bcm_version_code
+couplings: []
+links: []

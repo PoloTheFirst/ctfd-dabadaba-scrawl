@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system Qt6 headless libs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libfontconfig1 libgl1 libglib2.0-0 libxkbcommon0 desktop-file-utils
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Lint with ruff
+        run: uv run --locked ruff check .
+
+      - name: Run unit, mock E2E & headless GUI tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: uv run --locked pytest -v
+
+      - name: Verify BCM version parity and docs governance
+        run: |
+          python3 tools/version_code.py --check
+          python3 tools/docs/manage.py check
+          desktop-file-validate packaging/online.p2nd.ctfd-dabadaba-scrawl.desktop

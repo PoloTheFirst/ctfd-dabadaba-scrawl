@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "app_id": "online.p2nd.ctfd-dabadaba-scrawl",
+  "app_name": "CTFd Dabadaba Scrawl",
+  "source": {
+    "path": "branding/source/ctfd-dabadaba-scrawl-logo.png",
+    "format": "PNG",
+    "dimensions": "512x512",
+    "sha256": "baab5905973124509ee666dbeeb3a1f8e36c02486544534de860bf9d2b020379"
+  },
+  "assets": [
+    {
+      "path": "branding/dist/linux/hicolor/16x16/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 948,
+      "sha256": "b7905ca65031dd285e492c81d2bb217de0920f025ca49c415ab5fe4826c9acba"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/22x22/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 1567,
+      "sha256": "f514355ac96b3a9340fd9e243594639e9e88b02d97480dac85819c319ddcc45b"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/24x24/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 1810,
+      "sha256": "f815166d4639cd519aa7f4faef44300aab052f3bc823a8557e4563ba0a14eb3a"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/32x32/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 2838,
+      "sha256": "bc6c51e87c0d2f282704564d7470fa1ff7b844a01c6003b78f866a50c9b1e125"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/48x48/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 5893,
+      "sha256": "c2813fd10dce129bd23e61fbe436b3ef0a5424d9a1336515094839e3b94b4c0a"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/64x64/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 9611,
+      "sha256": "85ebbfd15a28e3fc8ac684dd425f82d9c3866e4a391855c515c7e15bc2cf8dbd"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/128x128/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 31376,
+      "sha256": "95346d7cddb01e39374abfc078b93b4af4e8d79b53d205589a0e1cd8fb5440c2"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/256x256/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 95311,
+      "sha256": "25727268410d0ee0aa1c47bcdf6ff63d3643c335a373069faa3e025dc97312af"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/512x512/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
+      "bytes": 258240,
+      "sha256": "baab5905973124509ee666dbeeb3a1f8e36c02486544534de860bf9d2b020379"
+    },
+    {
+      "path": "branding/dist/linux/online.p2nd.ctfd-dabadaba-scrawl.desktop",
+      "bytes": 286,
+      "sha256": "c7249d0c0ab6e05237dc572e5b810ea78a16d062fd5af1e70f2078851d849c0e"
+    }
+  ]
+}

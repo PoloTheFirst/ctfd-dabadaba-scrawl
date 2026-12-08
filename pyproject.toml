@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ctfd-dabadaba-scrawl"
+version = "1.0.0"
+description = "Desktop CTFd API v1 competition archiver with lossless bijective cross-platform filename transliteration and deterministic tar.gz bundling."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "PoloTheFirst" }]
+keywords = ["ctfd", "ctf", "archiver", "crawler", "desktop", "pyside6"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: X11 Applications :: Qt",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "PySide6-Essentials>=6.8,<7",
+  "httpx>=0.27,<1",
+  "keyring>=25,<26",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+ctfd-dabadaba-scrawl = "ctfd_scrawl.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ctfd_scrawl"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"design/tokens.json" = "ctfd_scrawl/assets/tokens.json"
+"branding/source/ctfd-dabadaba-scrawl-logo.png" = "ctfd_scrawl/assets/ctfd-dabadaba-scrawl-logo.png"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "scripts"]
+extend-exclude = ["tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

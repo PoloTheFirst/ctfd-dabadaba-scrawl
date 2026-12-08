@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CTFd Dabadaba Scrawl
+Comment=Archive CTFd API v1 competitions with lossless cross-platform filenames
+Exec=ctfd-dabadaba-scrawl
+Icon=online.p2nd.ctfd-dabadaba-scrawl
+StartupWMClass=online.p2nd.ctfd-dabadaba-scrawl
+Categories=Utility;
+Terminal=false

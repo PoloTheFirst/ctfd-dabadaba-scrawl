@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "fingerprint": "21c4ce04e59fd87b1eeb9568f0b311ce2f55ab71c4af67bcb612c8dbc0f83609",
+  "files": [
+    {
+      "version": "current-source",
+      "category": "module-context",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": ".agent/rules/atelier-standards.md",
+      "sha256": "f736147ec01d29e9b329d08e607efeb8e5964fa4ad8853d80ee346ad5a70c28f",
+      "bytes": 1304
+    },
+    {
+      "version": "current-source",
+      "category": "module-context",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": ".agent/workflows/atelier-audit.md",
+      "sha256": "209e0f76bdd300b5ad20ee19044748c5deb94e7e64d358b993bbbd0f8397f667",
+      "bytes": 791
+    },
+    {
+      "version": "current-source",
+      "category": "module-context",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": ".agent/workflows/atelier-plan.md",
+      "sha256": "a6ba14a14af8b9a64cf660d3d029cf8e01e50f771c23b9790680c521f279a5ed",
+      "bytes": 988
+    },
+    {
+      "version": "current-source",
+      "category": "module-context",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": ".agent/workflows/atelier-release.md",
+      "sha256": "e39deaf6a4af00aba4e261dd227bd5d9f4a640296e070044d3ca5667b5c50324",
+      "bytes": 996
+    },
+    {
+      "version": "current-source",
+      "category": "module-context",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": ".dsh/atelier-preamble.md",
+      "sha256": "c7871803f4d00dc84af7073b684098c8df87a0955838f49fcb4a3598caa12f7f",
+      "bytes": 1637
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "e259a4bcab98beaec11b1288903c8bb98aa6739c83dad5e05ffc02f4b53aa8d0",
+      "bytes": 579
+    },
+    {
+      "version": "current-source",
+      "category": "module-context",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": ".pytest_cache/README.md",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "bytes": 302
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "AGENTS.md",
+      "sha256": "c7c58ef17c8e1d1502bb2deac4a63e42275b6af437fdd52e0b061bb286a58fce",
+      "bytes": 2227
+    },
+    {
+      "version": "current-source",
+      "category": "policy-and-release",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "CHANGELOG.md",
+      "sha256": "1ab44a7fa228fbd12ec4d9c2c3cb71ae90652630a2c75aeb543867cad6c6eb28",
+      "bytes": 3237
+    },
+    {
+      "version": "current-source",
+      "category": "usage",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "README.md",
+      "sha256": "3bd9af9f86f6b2faf3cdb33a7de164eb14b26e4dd204b545cade4b3877d62767",
+      "bytes": 6219
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "SECURITY.md",
+      "sha256": "45384a4f837c6d7a0ea719413c77c711468d2b726907879f25924796d73d4db2",
+      "bytes": 1449
+    },
+    {
+      "version": "current-source",
+      "category": "module-context",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "branding/README.md",
+      "sha256": "33124f7ded23531ef98ea1ceb0e0b8ea6b8def3d0ef23bf01f7bda2e90ffd4f0",
+      "bytes": 1408
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "a32f8f7492be44e750368c0389cce79cdbfe82bbc4fe1da56326b8a2a22fd53b",
+      "bytes": 4335
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/ATELIER_STATUS.md",
+      "sha256": "591673e1f4c530852819833c3d8f09547b2fbec5342dd4075d5fdc823cc0bf1e",
+      "bytes": 169
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/TRANSLITERATION.md",
+      "sha256": "46673e90370830345e2dc5387e9009f4710e4041c5c701921e5dbc07979e93b3",
+      "bytes": 4734
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/_meta/inventory.json",
+      "sha256": "10d66d230f2f92593cd394c30cb6c4192b8f4ccc506d7bbe60b72547d55b4a98",
+      "bytes": 87
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/_meta/status.json",
+      "sha256": "b42a5c02ae26277614e40b331c879ed112b0bab9c3864144ffb87f7ddad3b605",
+      "bytes": 850
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/_meta/versions.json",
+      "sha256": "1aa3f789e60ecdbe2bb9a30f16b28dedc54857358f6cd7d1ef674e84a9af48c2",
+      "bytes": 730
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/adr/0001-record-architecture-decisions.md",
+      "sha256": "ec30718f7f28e718092390a8ebdb179555b1d0eea2293883519d9de45e5f4a98",
+      "bytes": 1537
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/AUTHORING.md",
+      "sha256": "4d75f12c7fd102d621e604c41b6879348b64c4400d456567da724a16dcf9e17e",
+      "bytes": 1274
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/CHANGELOG_GUIDELINES.md",
+      "sha256": "2c1679b3ae5e291a3d5092302cb6d5811a73116a348ee92e46803bfc3fd5f9d2",
+      "bytes": 1129
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/README.md",
+      "sha256": "d754cd39db24be5973af24def83fc385ae1deeb4e0b6931f867753215738ff65",
+      "bytes": 613
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/TEMPLATES.md",
+      "sha256": "96614d4eeae60a34057900d8719d97d397054c21a3c768bb757bb6d83c1afee8",
+      "bytes": 664
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/VERSIONING.md",
+      "sha256": "ebc4471238dba0aabc61650dd024e2dd87d02d8974bb696ec90a26c6de0241ba",
+      "bytes": 847
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/WORKFLOW.md",
+      "sha256": "e350afe0a2337eafabab50a9e6485d7659623e5b20d5acaa56c2970e5c4e3c80",
+      "bytes": 791
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/templates/guide.md",
+      "sha256": "ac4df206aa83d75a1627c457012294c30f238e7eef5407b180550e4c0200130b",
+      "bytes": 1258
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/templates/handoff.md",
+      "sha256": "b466caffb934eb67f334181859f815af9e89f9402203ba7a8f2b4b9669149294",
+      "bytes": 1236
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/templates/prompt.md",
+      "sha256": "21211519dfbff8052c8b49f3403a86d6c3b84763dd0ef8b021d197f9016ad386",
+      "bytes": 1081
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/maintainers/templates/report.md",
+      "sha256": "d7e950601829b4554ce519e77aad80244db95b9b88c62642066177c0e8fb8e8f",
+      "bytes": 1078
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/prompts/INDEX.md",
+      "sha256": "8f390cde5ebdc94847635f69a9f53f046562fd1abfcd4a849badc740b87bf12d",
+      "bytes": 1021
+    },
+    {
+      "version": "current-source",
+      "category": "reference",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "docs/prompts/v1.0.0/PLAN_packaging_v1.0.0.md",
+      "sha256": "85858ae93dac48f7a5e6a15662af54096db8e9aac3db4c04503fd854b9b21803",
+      "bytes": 28277
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/COPYING",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/documentation.py",
+      "sha256": "eb9082f5df2fbf23676f411532d9f26d0a3ae3d851a05d84c72761c13aafd176",
+      "bytes": 10875
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/manage.py",
+      "sha256": "1511b77f0d357a39c29de40606564d930ee2cca8627479986be2a43c632a66e1",
+      "bytes": 11492
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/docs/new-document.py",
+      "sha256": "68582da4cc3e9106ffdb8120ff0c1ad6e0c7c577b5a04c7121171a424bc27f20",
+      "bytes": 3484
+    },
+    {
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "note": "Maintained documentation/tooling",
+      "path": "tools/version_code.py",
+      "sha256": "59f3ed436b2bf9da39ca456f92ca498ddfe7fdf08a3cdbb4b91e1184ab211cd3",
+      "bytes": 6383
+    }
+  ],
+  "generated": [
+    "docs/FILE_INDEX.md",
+    "docs/README.md",
+    "docs/STATUS.md",
+    "docs/VERSIONS.md",
+    "docs/_meta/catalog.json"
+  ],
+  "legacyBrokenLinks": [],
+  "oldPaths": {}
+}

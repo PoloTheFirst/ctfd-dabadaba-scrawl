@@ -1,0 +1,99 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <?ifndef GeneratedDir?>
+    <?define GeneratedDir = "..\generated"?>
+  <?endif?>
+  <Package
+    Name="CTFd Dabadaba Scrawl"
+    Manufacturer="PoloTheFirst"
+    Version="$(var.AppVersion).0"
+    UpgradeCode="7B94E1F2-23C8-4A56-8F4A-9D2105B3E8C4"
+    Scope="perUserOrMachine"
+    InstallerVersion="500"
+    Compressed="yes">
+
+    <MajorUpgrade
+      Schedule="afterInstallInitialize"
+      DowngradeErrorMessage="A newer version of CTFd Dabadaba Scrawl is already installed." />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.GeneratedDir)\ctfd-dabadaba-scrawl.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/issues" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl" />
+    <Property Id="ARPNOREPAIR" Value="yes" />
+    <Property Id="DEFAULT_ARCHIVE_DIR" Value="C:\CTFd-Archives" />
+
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.GeneratedDir)\wix-banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.GeneratedDir)\wix-dialog.bmp" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.GeneratedDir)\License.rtf" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="APPLICATIONFOLDER" Name="ctfd-dabadaba-scrawl" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="CTFd Dabadaba Scrawl" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="AppPayloadGroup" Directory="APPLICATIONFOLDER">
+      <Files Include="$(var.PayloadDir)\**" />
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcutComponent" Directory="ApplicationProgramsFolder" Guid="C2A57840-9B2E-4E91-9A77-831B8C1B1001">
+      <Shortcut
+        Id="StartMenuAppShortcut"
+        Name="CTFd Dabadaba Scrawl"
+        Description="Archive CTFd API v1 competitions"
+        Target="[APPLICATIONFOLDER]ctfd-dabadaba-scrawl.exe"
+        WorkingDirectory="APPLICATIONFOLDER"
+        Icon="AppIcon.ico" />
+      <RemoveFolder Id="CleanStartMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKMU" Key="Software\PoloTheFirst\CtfdDabadabaScrawl" Name="StartMenuInstalled" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcutComponent" Directory="DesktopFolder" Guid="C2A57840-9B2E-4E91-9A77-831B8C1B1002">
+      <Shortcut
+        Id="DesktopAppShortcut"
+        Name="CTFd Dabadaba Scrawl"
+        Description="Archive CTFd API v1 competitions"
+        Target="[APPLICATIONFOLDER]ctfd-dabadaba-scrawl.exe"
+        WorkingDirectory="APPLICATIONFOLDER"
+        Icon="AppIcon.ico" />
+      <RegistryValue Root="HKMU" Key="Software\PoloTheFirst\CtfdDabadabaScrawl" Name="DesktopInstalled" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="PathEnvComponent" Directory="APPLICATIONFOLDER" Guid="C2A57840-9B2E-4E91-9A77-831B8C1B1003">
+      <Environment
+        Id="PATH"
+        Name="PATH"
+        Value="[APPLICATIONFOLDER]"
+        Permanent="no"
+        Part="last"
+        Action="set"
+        System="no" />
+      <RegistryValue Root="HKMU" Key="Software\PoloTheFirst\CtfdDabadabaScrawl" Name="PathInstalled" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="CoreAppFeature" Title="CTFd Dabadaba Scrawl" Description="Core desktop application and Qt runtime." Level="1" AllowAbsent="no" AllowAdvertise="no">
+      <ComponentGroupRef Id="AppPayloadGroup" />
+    </Feature>
+
+    <Feature Id="StartMenuFeature" Title="Start Menu Shortcuts" Description="Create Start Menu launcher folder." Level="1" AllowAdvertise="no">
+      <ComponentRef Id="StartMenuShortcutComponent" />
+    </Feature>
+
+    <Feature Id="DesktopShortcutFeature" Title="Desktop Shortcut" Description="Add a launcher icon to the Windows Desktop." Level="2" AllowAdvertise="no">
+      <ComponentRef Id="DesktopShortcutComponent" />
+    </Feature>
+
+    <Feature Id="PathEnvFeature" Title="Add CLI to PATH" Description="Append installation directory to PATH." Level="2" AllowAdvertise="no">
+      <ComponentRef Id="PathEnvComponent" />
+    </Feature>
+
+    <UIRef Id="ScrawlFeatureTreeUI" />
+  </Package>
+</Wix>
