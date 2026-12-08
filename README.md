@@ -2,20 +2,21 @@
 
 Desktop CTFd REST API v1 archiver with lossless bijective cross-platform filename transliteration, smart magic-byte/extension `.tar.gz` bundling, Atelier Sophie dual-theme styling (Parchment & Mahogany), and native Linux `xdg-desktop-portal` folder dialogs.
 
-**Release:** `v1.0.1` · version code `1000100` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
+**Release:** `v1.0.2` · version code `1000200` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
 
-## New in v1.0.1
+## New in v1.0.2
 
-CTFd Dabadaba Scrawl `v1.0.1` (`1000100`) makes packaging version-parity explicit and repairs the Arch and Debian build containers so every artifact derives from the same locked sources.
+CTFd Dabadaba Scrawl `v1.0.2` (`1000200`) closes the Windows preference-write race, enforces LF checkouts for desktop assets, and aligns the nFPM recipe with its v2.41 schema.
 
-- **Single-source parity:** `packaging/scripts/render_version.py` verifies `version.txt`, `pyproject.toml`, `__init__.py`, `PKGBUILD`, `nfpm.yaml`, `setup.iss`, and `Package.wxs` agree.
-- **Correct build containers:** `PKGBUILD` `check()` imports resolve through `PYTHONPATH="$PWD/src"`, and the Debian PyInstaller container installs with `--no-hashes --no-deps`.
-- **Clean tracking:** generated `stage/`, `dist/`, and packaging scratch output stays out of Git.
+- **Windows atomic preferences:** the temporary file handle closes before `os.replace()`, removing `WinError 32`, and `os.geteuid` is guarded on `win32`.
+- **Line-ending determinism:** `.gitattributes` sets `* text=auto eol=lf` with explicit binary and Windows batch exceptions.
+- **Schema-clean packaging:** unsupported `overrides.*.arch` keys are removed from `packaging/linux/nfpm.yaml`, backed by cross-platform write-denial tests.
 
 ### Earlier releases
 
 | Version | Focus |
 |---|---|
+| `v1.0.1` (`1000100`) | single-source packaging parity and hardened build containers |
 | `v1.0.0` (`1000000`) | initial cross-platform release with Linux and Windows packages |
 
 ## Quick Commands

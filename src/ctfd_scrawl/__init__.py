@@ -1,8 +1,8 @@
 """CTFd Dabadaba Scrawl — desktop CTFd API v1 archiver."""
 from __future__ import annotations
 
-__version__ = "1.0.1"
-__version_code__ = 1000100
+__version__ = "1.0.2"
+__version_code__ = 1000200
 APP_ID = "online.p2nd.ctfd-dabadaba-scrawl"
 APP_NAME = "CTFd Dabadaba Scrawl"
 

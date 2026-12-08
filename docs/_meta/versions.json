@@ -38,9 +38,29 @@
         "release": "release",
         "publication": "publication"
       },
+      "authorable": false,
+      "evidence": "Git tag v1.0.1 at 2ccc268."
+    },
+    {
+      "id": "1.0.2",
+      "versionName": "1.0.2",
+      "versionCode": 1000200,
+      "root": "docs/history/app/v1.0.2",
+      "documentKey": "app-1.0.2-code1000200",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
       "authorable": true,
-      "evidence": "Single-source packaging parity and Linux container build hardening."
+      "evidence": "Windows atomic save fix, LF .gitattributes, and nFPM schema parity."
     }
   ],
-  "current": "1.0.1"
+  "current": "1.0.2"
 }

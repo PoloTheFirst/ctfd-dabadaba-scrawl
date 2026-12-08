@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "f479be4fe0eb3c5854da3269ca80104ad403671a691e391edaad669775177298",
+  "fingerprint": "e923cf6a27f7363f06398550bae304a7c2242a30ce6264f7c5a0d85dd8f5c491",
   "files": [
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "CHANGELOG.md",
-      "sha256": "6f5f94063f76435296fbb81f35fc986d8436485284316478cc564eb9c8406f01",
-      "bytes": 2676
+      "sha256": "987ad73155e3fde9c976de4e7d746a12dc65a3cc6c110ce3dd1e6e5337a116c9",
+      "bytes": 2721
     },
     {
       "version": "current-source",
@@ -99,8 +99,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "375a87f024a5ccfb5a74d5a0e3ea1a6771e70c33f8e10fbb4d343f394d102957",
-      "bytes": 6026
+      "sha256": "961de4ebf0aa4149a4772f43969fe2cb79cbdd3eff6b64ce3576b2b366a1bd53",
+      "bytes": 6077
     },
     {
       "version": "current-source",
@@ -139,8 +139,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/ATELIER_STATUS.md",
-      "sha256": "0bac0ea0e84dcb52c52249ee82f92230fbfb98ca18a3e8acc4a191e3ea04c331",
-      "bytes": 188
+      "sha256": "b039cefa72cbda37cba957604a6e50919af7f1e3b49980cf0846863b0c71c9d4",
+      "bytes": 197
     },
     {
       "version": "current-source",
@@ -169,7 +169,7 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/status.json",
-      "sha256": "68af1c019c6269cd7d47a99b27ac74dada87c7239d0411494dea06066aa2d845",
+      "sha256": "5b7e134019ba78e48a1c9cdd2a0fd33fe5015efb81b8761a2fa84831ee428a65",
       "bytes": 850
     },
     {
@@ -179,8 +179,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/versions.json",
-      "sha256": "be83cde4281add63f206286d147f0a4414e5c470d5e83ed998392205ac6af846",
-      "bytes": 1297
+      "sha256": "3a87a384e6562347a0c69022b73fecebdf104b3d1af210971875b462ac2662e5",
+      "bytes": 1892
     },
     {
       "version": "current-source",
