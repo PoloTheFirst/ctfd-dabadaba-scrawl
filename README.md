@@ -2,15 +2,21 @@
 
 Desktop CTFd REST API v1 archiver with lossless bijective cross-platform filename transliteration, smart magic-byte/extension `.tar.gz` bundling, Atelier Sophie dual-theme styling (Parchment & Mahogany), and native Linux `xdg-desktop-portal` folder dialogs.
 
-**Release:** `v1.0.0` · version code `1000000` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
+**Release:** `v1.0.1` · version code `1000100` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
 
-## New in v1.0.0
+## New in v1.0.1
 
-CTFd Dabadaba Scrawl `v1.0.0` (`1000000`) is the first cross-platform release: a PySide6 desktop archiver for CTFd API v1 competitions with mathematically bijective filename transliteration, deterministic attachment bundling, and Atelier Sophie Parchment/Mahogany theming.
+CTFd Dabadaba Scrawl `v1.0.1` (`1000100`) makes packaging version-parity explicit and repairs the Arch and Debian build containers so every artifact derives from the same locked sources.
 
-- **Desktop archiver:** Qt 6 GUI with CTFd URL normalization, native folder picker, memory-only API-key entry with opt-in OS keyring, background crawling, and a skippable 3-step First-Run Setup Wizard.
-- **Lossless archives:** bijective transliteration with a `240`-byte UTF-8 truncation guard, magic-byte/extension compression detection, deterministic `<Sanitized_Challenge_Name>.tar.gz` bundling, and negative-constraint `README.md` output that omits solves, likes, and ratings.
-- **Packaging from one identity:** Arch `PKGBUILD`, Debian/RPM `nfpm.yaml`, Inno Setup 7 `.exe`, WiX `5.0.2` `.msi`, Windows Portable `.zip`, and Python wheel/sdist driven by `version.txt` and published together with `SHA256SUMS`.
+- **Single-source parity:** `packaging/scripts/render_version.py` verifies `version.txt`, `pyproject.toml`, `__init__.py`, `PKGBUILD`, `nfpm.yaml`, `setup.iss`, and `Package.wxs` agree.
+- **Correct build containers:** `PKGBUILD` `check()` imports resolve through `PYTHONPATH="$PWD/src"`, and the Debian PyInstaller container installs with `--no-hashes --no-deps`.
+- **Clean tracking:** generated `stage/`, `dist/`, and packaging scratch output stays out of Git.
+
+### Earlier releases
+
+| Version | Focus |
+|---|---|
+| `v1.0.0` (`1000000`) | initial cross-platform release with Linux and Windows packages |
 
 ## Quick Commands
 

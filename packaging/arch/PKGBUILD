@@ -1,6 +1,6 @@
 # Maintainer: PoloTheFirst
 pkgname=ctfd-dabadaba-scrawl
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Desktop CTFd API v1 competition archiver with lossless filename transliteration'
 arch=('any')

@@ -18,9 +18,29 @@
         "release": "release",
         "publication": "publication"
       },
+      "authorable": false,
+      "evidence": "Git tag v1.0.0 at 897fe81."
+    },
+    {
+      "id": "1.0.1",
+      "versionName": "1.0.1",
+      "versionCode": 1000100,
+      "root": "docs/history/app/v1.0.1",
+      "documentKey": "app-1.0.1-code1000100",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
       "authorable": true,
-      "evidence": "Initial cross-platform release identity (Arch, Debian/RPM, Inno .exe, WiX .msi, Portable .zip)."
+      "evidence": "Single-source packaging parity and Linux container build hardening."
     }
   ],
-  "current": "1.0.0"
+  "current": "1.0.1"
 }
