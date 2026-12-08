@@ -58,9 +58,29 @@
         "release": "release",
         "publication": "publication"
       },
+      "authorable": false,
+      "evidence": "Git tag v1.0.2 at f6fa84f."
+    },
+    {
+      "id": "1.0.3",
+      "versionName": "1.0.3",
+      "versionCode": 1000300,
+      "root": "docs/history/app/v1.0.3",
+      "documentKey": "app-1.0.3-code1000300",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
       "authorable": true,
-      "evidence": "Windows atomic save fix, LF .gitattributes, and nFPM schema parity."
+      "evidence": "Arch container UID isolation and Inno Setup root-depth path fix."
     }
   ],
-  "current": "1.0.2"
+  "current": "1.0.3"
 }

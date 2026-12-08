@@ -32,13 +32,13 @@ def _contrast_ratio(fg: str, bg: str) -> float:
 
 def test_version_parity_across_code_and_manifests() -> None:
     version_txt = (REPO_ROOT / "version.txt").read_text(encoding="utf-8").strip()
-    assert version_txt == __version__ == "1.0.2"
-    assert __version_code__ == 1000200
+    assert version_txt == __version__ == "1.0.3"
+    assert __version_code__ == 1000300
 
     versions_meta = json.loads((REPO_ROOT / "docs/_meta/versions.json").read_text(encoding="utf-8"))
-    assert versions_meta["current"] == "1.0.2"
-    current_row = next(v for v in versions_meta["versions"] if v["id"] == "1.0.2")
-    assert current_row["versionCode"] == 1000200
+    assert versions_meta["current"] == "1.0.3"
+    current_row = next(v for v in versions_meta["versions"] if v["id"] == "1.0.3")
+    assert current_row["versionCode"] == 1000300
 
 
 def test_sophie_palette_wcag_aa_contrast_in_both_themes() -> None:

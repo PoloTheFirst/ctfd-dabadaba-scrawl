@@ -2,20 +2,20 @@
 
 Desktop CTFd REST API v1 archiver with lossless bijective cross-platform filename transliteration, smart magic-byte/extension `.tar.gz` bundling, Atelier Sophie dual-theme styling (Parchment & Mahogany), and native Linux `xdg-desktop-portal` folder dialogs.
 
-**Release:** `v1.0.2` · version code `1000200` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
+**Release:** `v1.0.3` · version code `1000300` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
 
-## New in v1.0.2
+## New in v1.0.3
 
-CTFd Dabadaba Scrawl `v1.0.2` (`1000200`) closes the Windows preference-write race, enforces LF checkouts for desktop assets, and aligns the nFPM recipe with its v2.41 schema.
+CTFd Dabadaba Scrawl `v1.0.3` (`1000300`) isolates the Arch container build under `/tmp/build` and corrects Inno Setup root-depth paths.
 
-- **Windows atomic preferences:** the temporary file handle closes before `os.replace()`, removing `WinError 32`, and `os.geteuid` is guarded on `win32`.
-- **Line-ending determinism:** `.gitattributes` sets `* text=auto eol=lf` with explicit binary and Windows batch exceptions.
-- **Schema-clean packaging:** unsupported `overrides.*.arch` keys are removed from `packaging/linux/nfpm.yaml`, backed by cross-platform write-denial tests.
+- **Runner-safe Arch builds:** `makepkg` runs in a copied `/tmp/build` tree and restores host UID/GID only on the output `.pkg.tar.zst`, so `nfpm` no longer hits `permission denied`.
+- **Inno Setup depth fix:** `LicenseFile` and `OutputDir` resolve correctly when `iscc` runs from the repository root.
 
 ### Earlier releases
 
 | Version | Focus |
 |---|---|
+| `v1.0.2` (`1000200`) | Windows atomic preference replacement, LF `.gitattributes`, nFPM v2.41 schema |
 | `v1.0.1` (`1000100`) | single-source packaging parity and hardened build containers |
 | `v1.0.0` (`1000000`) | initial cross-platform release with Linux and Windows packages |
 

@@ -7,7 +7,7 @@ Reviewed 2026-12-08 (Asia/Hong_Kong).
 
 ## Release identity
 
-Configured release 1.0.2 (1000200) across version.txt, pyproject.toml, package metadata, CHANGELOG.md, packaging specs, and docs/_meta/versions.json.
+Configured release 1.0.3 (1000300) across version.txt, pyproject.toml, package metadata, CHANGELOG.md, packaging specs, and docs/_meta/versions.json.
 
 ## Cross-platform tests
 
@@ -15,8 +15,8 @@ Passed 91 pytest tests and ruff lint checks across Linux and windows-latest.
 
 ## Cross-platform packages
 
-Arch .pkg.tar.zst (makepkg/namcap), Debian .deb & RPM .rpm (PyInstaller + nFPM), Windows Inno .exe, WiX 5.0.2 .msi, Windows Portable .zip, wheel/sdist, and SHA256SUMS for v1.0.2.
+Arch .pkg.tar.zst (makepkg/namcap), Debian .deb & RPM .rpm (PyInstaller + nFPM), Windows Inno .exe, WiX 5.0.2 .msi, Windows Portable .zip, wheel/sdist, and SHA256SUMS for v1.0.3.
 
 ## Next steps
 
-1. Tag v1.0.2 and publish verified cross-platform Linux and Windows release assets under Atelier Cockpit release guidelines.
+1. Tag v1.0.3 and publish verified cross-platform Linux and Windows release assets under Atelier Cockpit release guidelines.

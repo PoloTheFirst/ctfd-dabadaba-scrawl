@@ -1,24 +1,24 @@
-## v1.0.2 (2026-12-08)
+## v1.0.3 (2026-12-08)
 
-# Windows atomic preferences replacement, CRLF .gitattributes, and nFPM v2.41 schema
+# Arch Docker /tmp/build UID isolation and Inno Setup root-depth paths
 
-CTFd Dabadaba Scrawl `v1.0.2` (`1000200`) resolves Windows file-handle locking during preference writes, enforces LF checkouts via `.gitattributes` for desktop assets, and aligns `packaging/linux/nfpm.yaml` with `nfpm` v2.41+.
+CTFd Dabadaba Scrawl `v1.0.3` (`1000300`) isolates Arch container `makepkg` builds under `/tmp/build` to preserve runner file ownership for `nfpm` and fixes three-level relative paths (`..\..\..`) in Inno Setup 7.
 
 ### Added
 
-- Added `.gitattributes` (`* text=auto eol=lf` with binary and Windows batch exceptions) and cross-platform write-denial coverage in `tests/test_paths_and_first_run.py`.
+- Added isolated `/tmp/build` staging in `.github/workflows/release.yml` restoring host UID/GID ownership only on the output `.pkg.tar.zst`.
 
 ### Changed
 
-- Archived `v1.0.1` changelog to `docs/history/app/v1.0.1/release/reports/published-changelog.txt` and updated version metadata to `1.0.2` (`1000200`).
+- Archived `v1.0.2` changelog to `docs/history/app/v1.0.2/release/reports/published-changelog.txt` and updated version metadata to `1.0.3` (`1000300`).
 
 ### Fixed
 
-- Closed `NamedTemporaryFile` handle prior to `os.replace()` in `paths.py` (`WinError 32`), guarded `os.geteuid` on `win32`, and removed unsupported `overrides.*.arch` keys in `nfpm.yaml`.
+- Eliminated `permission denied` on `nfpm` `.deb` output caused by container `chown`, and corrected `LicenseFile` / `OutputDir` depth in `packaging/windows/inno/setup.iss`.
 
 ### Removed
 
-- Removed duplicate format-level `arch` overrides from `packaging/linux/nfpm.yaml`.
+- Removed direct `/work` ownership mutation inside the Arch packaging container.
 
 ### Tests
 
@@ -26,8 +26,8 @@ CTFd Dabadaba Scrawl `v1.0.2` (`1000200`) resolves Windows file-handle locking d
 
 ### Verified
 
-- Built and verified `ctfd-dabadaba-scrawl-1.0.2-1-any.pkg.tar.zst` (`ubuntu-latest` / `archlinux:latest` `makepkg` + `namcap`), `ctfd-dabadaba-scrawl-1.0.2-linux-amd64.deb` & `ctfd-dabadaba-scrawl-1.0.2-linux-x86_64.rpm` (`ubuntu-latest` / `debian:bookworm` PyInstaller + `nfpm`), `ctfd-dabadaba-scrawl-1.0.2-win-x64-setup.exe` (`windows-latest` Inno Setup 7), `ctfd-dabadaba-scrawl-1.0.2-win-x64.msi` (`windows-latest` WiX `5.0.2` + ICE validation), `ctfd-dabadaba-scrawl-1.0.2-windows-x64-portable.zip` (`windows-latest` PyInstaller + `portable.flag`), `ctfd_dabadaba_scrawl-1.0.2-py3-none-any.whl`, `ctfd_dabadaba_scrawl-1.0.2.tar.gz`, and unified `SHA256SUMS`.
-- Verified `tools/version_code.py --check` (`1.0.2 1000200`), `packaging/scripts/render_version.py --check`, `tools/docs/manage.py check`, `desktop-file-validate`, `atelier-daemon scan-secrets --staged`, and `atelierctl governance --offline audit --repo . --include-global-codex` (`9/9` pass).
+- Built and verified `ctfd-dabadaba-scrawl-1.0.3-1-any.pkg.tar.zst` (`ubuntu-latest` / `archlinux:latest` `makepkg` + `namcap`), `ctfd-dabadaba-scrawl-1.0.3-linux-amd64.deb` & `ctfd-dabadaba-scrawl-1.0.3-linux-x86_64.rpm` (`ubuntu-latest` / `debian:bookworm` PyInstaller + `nfpm`), `ctfd-dabadaba-scrawl-1.0.3-win-x64-setup.exe` (`windows-latest` Inno Setup 7), `ctfd-dabadaba-scrawl-1.0.3-win-x64.msi` (`windows-latest` WiX `5.0.2` + ICE validation), `ctfd-dabadaba-scrawl-1.0.3-windows-x64-portable.zip` (`windows-latest` PyInstaller + `portable.flag`), `ctfd_dabadaba_scrawl-1.0.3-py3-none-any.whl`, `ctfd_dabadaba_scrawl-1.0.3.tar.gz`, and unified `SHA256SUMS`.
+- Verified `tools/version_code.py --check` (`1.0.3 1000300`), `packaging/scripts/render_version.py --check`, `tools/docs/manage.py check`, `desktop-file-validate`, `atelier-daemon scan-secrets --staged`, and `atelierctl governance --offline audit --repo . --include-global-codex` (`9/9` pass).
 - License basis: MIT (`LICENSE`) for application code, bundling Qt6 (`PySide6-Essentials`, LGPL-3.0) with Inno Setup and WiX MS-RL installer packaging.
 
 ### Known limitations
@@ -35,4 +35,4 @@ CTFd Dabadaba Scrawl `v1.0.2` (`1000200`) resolves Windows file-handle locking d
 - Windows `.exe`, `.msi`, and portable binaries are unsigned; Windows SmartScreen may warn on first run—verify `SHA256SUMS` after download before installing.
 - Interactive Wayland portal dialogs and Windows GUI installer walkthroughs are deferred to manual desktop smoke checks beyond headless CI.
 
-**Version code/name: 1000200 / 1.0.2.**
+**Version code/name: 1000300 / 1.0.3.**
