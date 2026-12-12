@@ -1,10 +1,10 @@
 {
-  "reviewedOn": "2026-12-08",
+  "reviewedOn": "2026-12-12",
   "timeZone": "Asia/Hong_Kong",
   "facts": [
     {
       "subject": "Release identity",
-      "value": "Configured release 1.0.6 (1000600) across version.txt, pyproject.toml, package metadata, CHANGELOG.md, packaging specs, and docs/_meta/versions.json."
+      "value": "1.0.7 / 1000700. Local release checks cover version metadata and prompt provenance."
     },
     {
       "subject": "Cross-platform tests",

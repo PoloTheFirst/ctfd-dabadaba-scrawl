@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Install the CTFd Dabadaba Scrawl desktop launcher and hicolor icons for the current user."""
+
 from __future__ import annotations
 
 import argparse
@@ -36,9 +37,7 @@ def main() -> int:
     desktop_src = repo / "packaging" / f"{APP_ID}.desktop"
     desktop_text = desktop_src.read_text(encoding="utf-8")
     if args.exec_cmd != "ctfd-dabadaba-scrawl":
-        desktop_text = desktop_text.replace(
-            "Exec=ctfd-dabadaba-scrawl", f"Exec={args.exec_cmd}", 1
-        )
+        desktop_text = desktop_text.replace("Exec=ctfd-dabadaba-scrawl", f"Exec={args.exec_cmd}", 1)
     desktop_dest = apps_dir / f"{APP_ID}.desktop"
     desktop_dest.write_text(desktop_text, encoding="utf-8")
 
@@ -55,8 +54,8 @@ def main() -> int:
         ["update-desktop-database", "-q", str(apps_dir)],
         ["kbuildsycoca6", "--noincremental"],
     ):
-        if shutil.which(cmd[0]):
-            subprocess.run(cmd, check=False)
+        if executable := shutil.which(cmd[0]):
+            subprocess.run([executable, *cmd[1:]], check=False)  # noqa: S603  # Fixed cache tools and argument vectors.
 
     print(f"Installed desktop entry to {desktop_dest}")
     return 0

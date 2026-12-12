@@ -2,7 +2,7 @@
 ; Generated assets expected under packaging\windows\generated\ prior to ISCC compilation.
 
 #ifndef AppVersion
-  #define AppVersion "1.0.6"
+  #define AppVersion "1.0.7"
 #endif
 #ifndef PayloadDir
   #define PayloadDir "..\..\..\dist\ctfd-dabadaba-scrawl"

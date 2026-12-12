@@ -1,6 +1,77 @@
 {
   "schemaVersion": 1,
   "pinnedRootMarkdown": [],
-  "originals": [],
+  "originals": [
+    {
+      "path": "docs/history/app/v1.0.6/release/reports/previous-changelog.txt",
+      "originalPath": "docs/history/app/v1.0.6/release/reports/previous-changelog.txt",
+      "version": "1.0.6",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "02d0b94f5c1d77eef4d7c551a32a584821263905bbc075bdd8350a74719f56bd",
+      "note": "Archived release notes."
+    },
+    {
+      "path": "docs/history/app/v1.0.0/release/reports/published-changelog.txt",
+      "originalPath": "docs/history/app/v1.0.0/release/reports/published-changelog.txt",
+      "version": "1.0.0",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "1ab44a7fa228fbd12ec4d9c2c3cb71ae90652630a2c75aeb543867cad6c6eb28",
+      "note": "Original published release notes."
+    },
+    {
+      "path": "docs/history/app/v1.0.1/release/reports/published-changelog.txt",
+      "originalPath": "docs/history/app/v1.0.1/release/reports/published-changelog.txt",
+      "version": "1.0.1",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "6f5f94063f76435296fbb81f35fc986d8436485284316478cc564eb9c8406f01",
+      "note": "Original published release notes."
+    },
+    {
+      "path": "docs/history/app/v1.0.2/release/reports/published-changelog.txt",
+      "originalPath": "docs/history/app/v1.0.2/release/reports/published-changelog.txt",
+      "version": "1.0.2",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "987ad73155e3fde9c976de4e7d746a12dc65a3cc6c110ce3dd1e6e5337a116c9",
+      "note": "Original published release notes."
+    },
+    {
+      "path": "docs/history/app/v1.0.3/release/reports/published-changelog.txt",
+      "originalPath": "docs/history/app/v1.0.3/release/reports/published-changelog.txt",
+      "version": "1.0.3",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "d06af570df466f83c686846d07c0f490d716d2ed9333265bb53a5704ee86322e",
+      "note": "Original published release notes."
+    },
+    {
+      "path": "docs/history/app/v1.0.4/release/reports/published-changelog.txt",
+      "originalPath": "docs/history/app/v1.0.4/release/reports/published-changelog.txt",
+      "version": "1.0.4",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "c72b349b88ce49a78f8fd95ad5faf1cd060c0ac7500012d77042fb767ab15d43",
+      "note": "Original published release notes."
+    },
+    {
+      "path": "docs/history/app/v1.0.5/release/reports/published-changelog.txt",
+      "originalPath": "docs/history/app/v1.0.5/release/reports/published-changelog.txt",
+      "version": "1.0.5",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "f4c04684efc459f7f2666da506731a99022202fec82c60bb033c300b220c848f",
+      "note": "Original published release notes."
+    }
+  ],
   "moves": []
 }

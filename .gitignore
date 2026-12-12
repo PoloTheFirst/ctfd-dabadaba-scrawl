@@ -50,3 +50,9 @@ Thumbs.db
 *.log
 *.swp
 *~
+
+# Keep local credentials and private prompt sources out of the index.
+.dev.vars*
+!.env.example
+!.env.template
+!.dev.vars.example

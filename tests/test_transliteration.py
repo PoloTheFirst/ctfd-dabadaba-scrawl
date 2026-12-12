@@ -1,4 +1,5 @@
 """Unit tests for bijective cross-platform filename transliteration."""
+
 from __future__ import annotations
 
 import random
@@ -90,7 +91,7 @@ def test_all_windows_reserved_device_names_round_trip() -> None:
 
 
 def test_randomized_fuzz_round_trip() -> None:
-    rng = random.Random(20261207)
+    rng = random.Random(20261207)  # noqa: S311  # Fixed seed for repeatable transliteration samples.
     alphabet = (
         list("abcXYZ019._- W E")
         + list(FORBIDDEN_MAP.keys())

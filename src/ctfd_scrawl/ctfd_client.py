@@ -1,4 +1,5 @@
 """CTFd REST API v1 client with URL normalization, retry backoff, and secret redaction."""
+
 from __future__ import annotations
 
 import datetime as dt
@@ -132,9 +133,7 @@ def _parse_retry_after(header_value: str | None, fallback: float) -> float:
 def filename_from_file_url(file_url: str, content_disposition: str | None = None) -> str:
     """Determine the original attachment filename from headers or URL path."""
     if content_disposition:
-        match_star = re.search(
-            r"filename\*\s*=\s*(?:UTF-8''|utf-8'')([^;]+)", content_disposition
-        )
+        match_star = re.search(r"filename\*\s*=\s*(?:UTF-8''|utf-8'')([^;]+)", content_disposition)
         if match_star:
             candidate = unquote(match_star.group(1).strip().strip('"'))
             base = Path(candidate).name
@@ -233,9 +232,7 @@ class CTFdClient:
                 safe_err = redact_secret(str(exc), self._credential)
                 if attempt + 1 < self._max_retries:
                     delay = min(30.0, self._base_backoff * (2**attempt))
-                    self._log(
-                        f"Network error on {endpoint} ({safe_err}); retrying in {delay:.1f}s..."
-                    )
+                    self._log(f"Network error on {endpoint} ({safe_err}); retrying in {delay:.1f}s...")
                     self._sleep(delay)
                     continue
                 raise CTFdError(f"Network error requesting {endpoint}: {safe_err}") from None
@@ -446,7 +443,10 @@ class CTFdClient:
         Strips the ``Authorization`` header whenever a redirect crosses origins.
         Returns ``(temp_file_path, original_filename, sha256_hex, size_bytes)``.
         """
-        current_url = urljoin(f"{self.base_url}/", file_url.lstrip("/") if not file_url.startswith(("http://", "https://", "/")) else file_url)
+        current_url = urljoin(
+            f"{self.base_url}/",
+            file_url.lstrip("/") if not file_url.startswith(("http://", "https://", "/")) else file_url,
+        )
         if file_url.startswith("/"):
             # Preserve any reverse-proxy prefix on base_url when CTFd emits /files/...
             base_parts = urlsplit(self.base_url)
@@ -491,9 +491,7 @@ class CTFdClient:
                                 self._sleep(delay)
                                 retry_requested = True
                                 break
-                            raise CTFdError(
-                                f"Attachment download failed with HTTP {response.status_code}."
-                            )
+                            raise CTFdError(f"Attachment download failed with HTTP {response.status_code}.")
 
                         if response.status_code == 401:
                             raise AuthenticationError(
@@ -508,12 +506,8 @@ class CTFdClient:
                             hop_url, response.headers.get("Content-Disposition")
                         )
                         content_type = response.headers.get("Content-Type", "").lower()
-                        if "text/html" in content_type and not orig_name.lower().endswith(
-                            (".html", ".htm")
-                        ):
-                            raise CTFdError(
-                                f"Attachment {orig_name} returned HTML instead of file data."
-                            )
+                        if "text/html" in content_type and not orig_name.lower().endswith((".html", ".htm")):
+                            raise CTFdError(f"Attachment {orig_name} returned HTML instead of file data.")
 
                         dest_dir.mkdir(parents=True, exist_ok=True)
                         tmp_fd, tmp_name = tempfile.mkstemp(prefix=".dl-", dir=dest_dir)

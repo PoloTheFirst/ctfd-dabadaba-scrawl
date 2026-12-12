@@ -3,6 +3,7 @@
 By design, ``ChallengeRecord`` excludes social/scoring counters such as likes,
 upvotes/downvotes, ratings, and solve counts.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

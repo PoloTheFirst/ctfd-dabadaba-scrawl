@@ -1,4 +1,5 @@
 """Discord compatibility helpers for attachment uploads, channel/thread names, and Markdown."""
+
 from __future__ import annotations
 
 import hashlib

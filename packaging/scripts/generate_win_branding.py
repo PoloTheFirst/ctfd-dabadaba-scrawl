@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate Windows .ico and Inno/WiX installer bitmaps from branding/source/ctfd-dabadaba-scrawl-logo.png."""
+
 from __future__ import annotations
 
 import argparse

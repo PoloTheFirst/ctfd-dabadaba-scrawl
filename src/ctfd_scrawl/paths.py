@@ -1,4 +1,5 @@
 """Cross-platform configuration, XDG, Windows AppData, and Portable path resolution."""
+
 from __future__ import annotations
 
 import json
@@ -77,7 +78,9 @@ def resolve_runtime_paths(
 
     is_portable = bool(force_portable or (base_dir / PORTABLE_FLAG_NAME).is_file())
     if is_portable:
-        config_dir = config_dir_override.expanduser().resolve() if config_dir_override else (base_dir / "config")
+        config_dir = (
+            config_dir_override.expanduser().resolve() if config_dir_override else (base_dir / "config")
+        )
         logs_dir = base_dir / "logs"
         archive_dir = base_dir / "archives"
         return RuntimePaths(

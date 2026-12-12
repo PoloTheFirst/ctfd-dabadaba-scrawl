@@ -6,9 +6,12 @@ project:
   confidentiality: public
   github: "PoloTheFirst/ctfd-dabadaba-scrawl"
 blueprint:
+  version: "1.11.0"
   archetype: "desktop-and-local-daemons"
   tier: "public-oss"
-  skills: []
+  skills:
+    - skills/package-management
+    - skills/project-blueprint
 governance:
   adapters:
     - codex

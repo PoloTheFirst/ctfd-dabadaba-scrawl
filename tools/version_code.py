@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compute the BCM release identity and verify the repository's configured version."""
+
 import argparse
 import json
 import re
@@ -39,13 +40,17 @@ def reader(root: Path):
             return path.read_text(encoding="utf-8-sig")
         except FileNotFoundError:
             return None
+
     return read
 
 
 def configured_version(root: Path, *, read=None) -> tuple[str, int]:
     read = read or reader(root)
-    versions = [resolve_version(raw.rstrip("\r\n")) for rel in ("version.txt", "gradle/android-version.txt")
-                if (raw := read(rel)) is not None]
+    versions = [
+        resolve_version(raw.rstrip("\r\n"))
+        for rel in ("version.txt", "gradle/android-version.txt")
+        if (raw := read(rel)) is not None
+    ]
     if not versions:
         raise ValueError("Missing version.txt or gradle/android-version.txt")
     if any(version != versions[0] for version in versions[1:]):
@@ -56,7 +61,12 @@ def configured_version(root: Path, *, read=None) -> tuple[str, int]:
 def check_changelog(text: str, name: str, code: int) -> list[str]:
     # Load the companion from the installed tools, never from the audited checkout.
     import importlib.util
-    spec = importlib.util.spec_from_file_location("bcm_documentation", Path(__file__).parent / "docs/documentation.py")
+
+    spec = importlib.util.spec_from_file_location(
+        "bcm_documentation", Path(__file__).parent / "docs/documentation.py"
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("Unable to load the documentation checker")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.check_changelog(text, name, code)
@@ -83,8 +93,9 @@ def manifest_versions(read):
             package = toml_table(data, "package", rel)
             if "version" in package:
                 value = package["version"]
-                inherited = (isinstance(value, dict) and set(value) == {"workspace"}
-                             and value["workspace"] is True)
+                inherited = (
+                    isinstance(value, dict) and set(value) == {"workspace"} and value["workspace"] is True
+                )
                 if not inherited:
                     yield rel, value
         else:
@@ -114,12 +125,20 @@ def version_errors(root: Path, *, read=None, include_changelog=True) -> list[str
     read = read or reader(root)
     try:
         name, code = configured_version(root, read=read)
-        errors = [f"{rel}: expected version {name}, found {value!r}"
-                  for rel, value in manifest_versions(read) if value != name]
+        errors = [
+            f"{rel}: expected version {name}, found {value!r}"
+            for rel, value in manifest_versions(read)
+            if value != name
+        ]
         registry = json.loads(read("docs/_meta/versions.json") or "{}")
         active = [entry for entry in registry["versions"] if entry["id"] == name]
-        if (registry["current"] != name or len(active) != 1 or active[0]["versionName"] != name
-                or type(active[0]["versionCode"]) is not int or active[0]["versionCode"] != code):
+        if (
+            registry["current"] != name
+            or len(active) != 1
+            or active[0]["versionName"] != name
+            or type(active[0]["versionCode"]) is not int
+            or active[0]["versionCode"] != code
+        ):
             errors.append("Current version registry entry differs from the configured release")
         if include_changelog:
             errors.extend(check_changelog(read("CHANGELOG.md") or "", name, code))

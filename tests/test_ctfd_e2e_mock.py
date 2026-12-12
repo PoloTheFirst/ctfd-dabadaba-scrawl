@@ -1,4 +1,5 @@
 """Isolated local mock CTFd HTTP server end-to-end tests."""
+
 from __future__ import annotations
 
 import gzip
@@ -89,7 +90,7 @@ class _MockCTFdState:
                 "hints": [{"id": 101, "cost": 10}, {"id": 102, "cost": 50}],
                 "files": [
                     "/files/hash1/Alpha.tar.gz",  # collides with default bundle name!
-                    "/files/hash2/chal.py",       # uncompressed -> Alpha_files.tar.gz
+                    "/files/hash2/chal.py",  # uncompressed -> Alpha_files.tar.gz
                     "/files/hash3/redirected.zip",  # cross-origin redirect to CDN!
                 ],
             },
@@ -144,7 +145,7 @@ def _start_mock_servers() -> tuple[ThreadingHTTPServer, ThreadingHTTPServer, _Mo
     cdn_state_holder: dict[str, _MockCTFdState] = {}
 
     class CdnHandler(BaseHTTPRequestHandler):
-        def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        def log_message(self, format: str, *args: object) -> None:
             return
 
         def do_GET(self) -> None:
@@ -162,10 +163,12 @@ def _start_mock_servers() -> tuple[ThreadingHTTPServer, ThreadingHTTPServer, _Mo
     cdn_state_holder["state"] = state
 
     class CTFdHandler(BaseHTTPRequestHandler):
-        def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        def log_message(self, format: str, *args: object) -> None:
             return
 
-        def _send_json(self, status: int, payload: dict[str, Any], extra_headers: dict[str, str] | None = None) -> None:
+        def _send_json(
+            self, status: int, payload: dict[str, Any], extra_headers: dict[str, str] | None = None
+        ) -> None:
             body = json.dumps(payload).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
@@ -251,9 +254,7 @@ def _start_mock_servers() -> tuple[ThreadingHTTPServer, ThreadingHTTPServer, _Mo
                     data = b"print('uncompressed python source')\n"
                 elif path.endswith("redirected.zip"):
                     self.send_response(302)
-                    self.send_header(
-                        "Location", f"http://127.0.0.1:{state.cdn_port}/signed/redirected.zip"
-                    )
+                    self.send_header("Location", f"http://127.0.0.1:{state.cdn_port}/signed/redirected.zip")
                     self.end_headers()
                     return
                 elif path.endswith("notes.txt"):
@@ -308,7 +309,9 @@ def test_e2e_crawl_archiving_collisions_incremental_and_negative_constraints(
         credential=VALID_CREDENTIAL,
         sync_mode=SyncMode.INCREMENTAL,
     )
-    with CTFdClient(config.base_url, config.credential, base_backoff_seconds=0.01, on_log=logs.append) as client:
+    with CTFdClient(
+        config.base_url, config.credential, base_backoff_seconds=0.01, on_log=logs.append
+    ) as client:
         summary = crawl_ctfd(config, client=client, on_log=logs.append)
 
     assert summary.cancelled is False
@@ -387,7 +390,9 @@ def test_e2e_auth_redirect_and_teamless_errors(
     base_url, _ = mock_ctfd
 
     # Bad token -> 302 /login -> AuthenticationError (no JSONDecodeError) and token redacted
-    bad_cfg = CrawlConfig(base_url=base_url, folder_name="Bad", stored_path=tmp_path, credential=BAD_CREDENTIAL)
+    bad_cfg = CrawlConfig(
+        base_url=base_url, folder_name="Bad", stored_path=tmp_path, credential=BAD_CREDENTIAL
+    )
     with pytest.raises(AuthenticationError) as auth_exc:
         crawl_ctfd(bad_cfg)
     assert "/login" in str(auth_exc.value).lower()

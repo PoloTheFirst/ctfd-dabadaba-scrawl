@@ -1,4 +1,5 @@
 """End-to-end CTFd crawl orchestrator (incremental sync vs. clean overwrite)."""
+
 from __future__ import annotations
 
 import datetime as dt
@@ -89,9 +90,7 @@ def _sync_challenge_attachments(
                 existing.unlink()
 
     # Pre-check incremental skip candidates by URL filename.
-    url_hints: list[tuple[str, str]] = [
-        (url, filename_from_file_url(url)) for url in record.file_urls
-    ]
+    url_hints: list[tuple[str, str]] = [(url, filename_from_file_url(url)) for url in record.file_urls]
 
     pending_compressed_urls: list[tuple[str, str]] = []
     pending_uncompressed_urls: list[tuple[str, str]] = []

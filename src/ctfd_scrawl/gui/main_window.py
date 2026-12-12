@@ -1,4 +1,5 @@
 """Main PySide6 desktop window for CTFd Dabadaba Scrawl (1280x800 layout invariant)."""
+
 from __future__ import annotations
 
 import re
@@ -108,9 +109,7 @@ class StatusBanner(QFrame):
     def show_message(self, severity: str, message: str) -> None:
         sev = severity if severity in ("info", "ok", "warn", "crit") else "info"
         # Collapse duplicate lines inside a single banner message cleanly.
-        unique_lines = list(
-            dict.fromkeys(line.strip() for line in message.splitlines() if line.strip())
-        )
+        unique_lines = list(dict.fromkeys(line.strip() for line in message.splitlines() if line.strip()))
         formatted = format_ui_inline_text(" — ".join(unique_lines))
         key = (sev, formatted)
         if self.isVisible() and self._current_key == key:
@@ -150,9 +149,7 @@ class MainWindow(QMainWindow):
         self._thread: QThread | None = None
         self._worker: CrawlWorker | None = None
         self._active_secret: str = ""
-        self._prefs = (
-            load_preferences(runtime_paths) if runtime_paths is not None else AppPreferences()
-        )
+        self._prefs = load_preferences(runtime_paths) if runtime_paths is not None else AppPreferences()
         self._theme_preference: str = self._prefs.theme
 
         self.setWindowTitle(APP_NAME)
@@ -400,7 +397,9 @@ class MainWindow(QMainWindow):
         self.log_view.setObjectName("ActivityLog")
         self.log_view.setReadOnly(True)
         self.log_view.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
-        self.log_view.setPlaceholderText("Crawl events, rate-limit retries, and locked-challenge notices appear here.")
+        self.log_view.setPlaceholderText(
+            "Crawl events, rate-limit retries, and locked-challenge notices appear here."
+        )
         log_layout.addWidget(self.log_view, 1)
 
         self.splitter.addWidget(table_card)
@@ -503,9 +502,7 @@ class MainWindow(QMainWindow):
             self.path_input.setText(chosen)
 
     def _on_toggle_key_visibility(self, checked: bool) -> None:
-        self.api_key_input.setEchoMode(
-            QLineEdit.EchoMode.Normal if checked else QLineEdit.EchoMode.Password
-        )
+        self.api_key_input.setEchoMode(QLineEdit.EchoMode.Normal if checked else QLineEdit.EchoMode.Password)
         self.toggle_key_button.setText("Hide" if checked else "Show")
 
     def _on_clear_keyring(self) -> None:
@@ -676,10 +673,10 @@ class MainWindow(QMainWindow):
         self.append_log(f"ERROR: {safe_err}")
         self.banner.show_message("crit", safe_err)
 
-    def closeEvent(self, event: object) -> None:  # noqa: N802
+    def closeEvent(self, event: object) -> None:
         if self._cancel_event is not None:
             self._cancel_event.set()
         if self._thread is not None and self._thread.isRunning():
             self._thread.quit()
             self._thread.wait(3000)
-        super().closeEvent(event)  # type: ignore[arg-type]
+        super().closeEvent(event)

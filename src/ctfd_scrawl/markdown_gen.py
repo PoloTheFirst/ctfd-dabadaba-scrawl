@@ -3,6 +3,7 @@
 Strict negative constraint: NEVER render likes, upvotes/downvotes, ratings, or
 solve counts anywhere in generated README files.
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -126,7 +127,11 @@ def render_root_readme(
 
     ordered = sorted(
         archived,
-        key=lambda item: (item.category_dir.casefold(), item.record.name.casefold(), item.record.challenge_id),
+        key=lambda item: (
+            item.category_dir.casefold(),
+            item.record.name.casefold(),
+            item.record.challenge_id,
+        ),
     )
     for item in ordered:
         solved_label = "Solved" if item.record.solved_by_me else "Unsolved"

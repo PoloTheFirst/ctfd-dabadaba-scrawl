@@ -1,4 +1,5 @@
 """Unit tests for magic-byte/extension compression detection, .tar.gz bundling, and links."""
+
 from __future__ import annotations
 
 import gzip

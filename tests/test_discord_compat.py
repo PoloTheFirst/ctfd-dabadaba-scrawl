@@ -1,4 +1,5 @@
 """Unit tests for Discord upload, channel/thread naming, and Markdown escaping helpers."""
+
 from __future__ import annotations
 
 import re
@@ -57,6 +58,4 @@ def test_discord_thread_and_channel_formatting() -> None:
 def test_escape_discord_markdown_escapes_all_control_chars() -> None:
     raw = r"path\to *bold* _italic_ ~strike~ `code` ||spoiler|| > quote"
     escaped = escape_discord_markdown(raw)
-    assert escaped == (
-        r"path\\to \*bold\* \_italic\_ \~strike\~ \`code\` \|\|spoiler\|\| \> quote"
-    )
+    assert escaped == (r"path\\to \*bold\* \_italic\_ \~strike\~ \`code\` \|\|spoiler\|\| \> quote")

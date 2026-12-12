@@ -138,9 +138,29 @@
         "release": "release",
         "publication": "publication"
       },
-      "authorable": true,
+      "authorable": false,
       "evidence": "WiX GeneratedDir resolution and auto-published full multi-OS release."
+    },
+    {
+      "id": "1.0.7",
+      "versionName": "1.0.7",
+      "versionCode": 1000700,
+      "root": "docs/history/app/v1.0.7",
+      "documentKey": "app-1.0.7-code1000700",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
+      "authorable": true,
+      "evidence": "Configured release identity."
     }
   ],
-  "current": "1.0.6"
+  "current": "1.0.7"
 }

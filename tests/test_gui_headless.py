@@ -1,4 +1,5 @@
 """Headless PySide6 GUI instantiation, 1280x800 layout sanity, and mock crawl tests."""
+
 from __future__ import annotations
 
 import os
@@ -76,7 +77,7 @@ def test_gui_1280x800_layout_invariants_and_banner_hygiene(qt_app: QApplication)
         assert col_widths[0] >= 120  # Category
         assert col_widths[1] >= 200  # Challenge (stretch)
         assert col_widths[2] >= 115  # Status
-        assert col_widths[3] >= 75   # Files
+        assert col_widths[3] >= 75  # Files
         assert window.challenge_table.horizontalScrollBar().maximum() == 0
 
         # Verify password masking by default and toggle.

@@ -1,4 +1,5 @@
 """Background Qt worker executing CTFd crawls off the GUI thread."""
+
 from __future__ import annotations
 
 import threading

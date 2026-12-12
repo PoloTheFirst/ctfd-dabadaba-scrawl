@@ -1,4 +1,5 @@
 """Skippable in-app First-Run Setup Wizard (Linux native & Windows Portable builds)."""
+
 from __future__ import annotations
 
 import tempfile

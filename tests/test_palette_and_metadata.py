@@ -1,4 +1,5 @@
 """Verification tests for version parity, WCAG AA Sophie palette contrast, and desktop/logo hygiene."""
+
 from __future__ import annotations
 
 import hashlib
@@ -32,13 +33,13 @@ def _contrast_ratio(fg: str, bg: str) -> float:
 
 def test_version_parity_across_code_and_manifests() -> None:
     version_txt = (REPO_ROOT / "version.txt").read_text(encoding="utf-8").strip()
-    assert version_txt == __version__ == "1.0.6"
-    assert __version_code__ == 1000600
+    assert version_txt == __version__ == "1.0.7"
+    assert __version_code__ == 1000700
 
     versions_meta = json.loads((REPO_ROOT / "docs/_meta/versions.json").read_text(encoding="utf-8"))
-    assert versions_meta["current"] == "1.0.6"
-    current_row = next(v for v in versions_meta["versions"] if v["id"] == "1.0.6")
-    assert current_row["versionCode"] == 1000600
+    assert versions_meta["current"] == "1.0.7"
+    current_row = next(v for v in versions_meta["versions"] if v["id"] == "1.0.7")
+    assert current_row["versionCode"] == 1000700
 
 
 def test_sophie_palette_wcag_aa_contrast_in_both_themes() -> None:

@@ -1,4 +1,5 @@
 """Tests for runtime path resolution, portable mode isolation, and the First-Run Wizard."""
+
 from __future__ import annotations
 
 import os

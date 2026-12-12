@@ -2,9 +2,13 @@
 
 Desktop CTFd REST API v1 archiver with lossless bijective cross-platform filename transliteration, smart magic-byte/extension `.tar.gz` bundling, Atelier Sophie dual-theme styling (Parchment & Mahogany), and native Linux `xdg-desktop-portal` folder dialogs.
 
-**Release:** `v1.0.6` · version code `1000600` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
+**Release:** `v1.0.7` · version code `1000700` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
 
-## New in v1.0.6
+## New in v1.0.7
+
+The packaging workflow checks the source version against the tag. Manual dispatch can create a draft on a matching tag, while approved tag pushes retain automatic package publication. Only the release job has write permission.
+
+## Changes in v1.0.6
 
 CTFd Dabadaba Scrawl `v1.0.6` (`1000600`) parameterizes the WiX generated-asset directory and publishes verified Linux, Windows, and Python packages automatically with verbatim `CHANGELOG.md` release notes.
 
@@ -67,7 +71,7 @@ desktop-file-validate packaging/online.p2nd.ctfd-dabadaba-scrawl.desktop
 Install the Freedesktop `.desktop` launcher and `hicolor` icon hierarchy for Wayland / KDE Plasma 6 / GNOME taskbars and application menus:
 
 ```sh
-python3 scripts/install-desktop.py --exec-cmd "uv run --directory /home/demo/ctfd-dabadaba-scrawl ctfd-dabadaba-scrawl"
+python3 scripts/install-desktop.py --exec-cmd "uv run --directory $HOME/ctfd-dabadaba-scrawl ctfd-dabadaba-scrawl"
 ```
 
 ## Documentation

@@ -1,4 +1,5 @@
 """Unit tests for root & per-challenge README.md generation and negative constraints."""
+
 from __future__ import annotations
 
 import re
@@ -98,12 +99,10 @@ def test_challenge_and_root_readme_include_required_fields_and_omit_forbidden_me
 def test_url_normalization_and_secret_redaction() -> None:
     assert normalize_base_url("https://ctf.example.invalid/") == "https://ctf.example.invalid"
     assert (
-        normalize_base_url("https://ctf.example.invalid/challenges#Web-42")
-        == "https://ctf.example.invalid"
+        normalize_base_url("https://ctf.example.invalid/challenges#Web-42") == "https://ctf.example.invalid"
     )
     assert (
-        normalize_base_url("https://ctf.example.invalid/api/v1/challenges/")
-        == "https://ctf.example.invalid"
+        normalize_base_url("https://ctf.example.invalid/api/v1/challenges/") == "https://ctf.example.invalid"
     )
     assert (
         normalize_base_url("https://ctf.example.invalid/event2026/challenges/")

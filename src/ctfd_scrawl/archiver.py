@@ -1,4 +1,5 @@
 """Attachment compression detection, deterministic .tar.gz bundling, and external URL extraction."""
+
 from __future__ import annotations
 
 import gzip
@@ -30,16 +31,16 @@ COMPRESSED_EXTENSIONS: tuple[str, ...] = (
 )
 
 _MAGIC_PREFIXES: tuple[bytes, ...] = (
-    b"PK\x03\x04",          # ZIP
-    b"PK\x05\x06",          # ZIP (empty)
-    b"PK\x07\x08",          # ZIP (spanned)
-    b"\x1f\x8b",            # GZIP (.gz / .tar.gz / .tgz)
+    b"PK\x03\x04",  # ZIP
+    b"PK\x05\x06",  # ZIP (empty)
+    b"PK\x07\x08",  # ZIP (spanned)
+    b"\x1f\x8b",  # GZIP (.gz / .tar.gz / .tgz)
     b"\x37\x7a\xbc\xaf\x27\x1c",  # 7-Zip
-    b"Rar!\x1a\x07\x00",    # RAR4
+    b"Rar!\x1a\x07\x00",  # RAR4
     b"Rar!\x1a\x07\x01\x00",  # RAR5
-    b"\xfd7zXZ\x00",        # XZ
-    b"BZh",                 # BZIP2
-    b"\x28\xb5\x2f\xfd",    # Zstandard
+    b"\xfd7zXZ\x00",  # XZ
+    b"BZh",  # BZIP2
+    b"\x28\xb5\x2f\xfd",  # Zstandard
 )
 
 _MD_LINK_RE = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)", re.IGNORECASE)
@@ -178,9 +179,7 @@ def create_deterministic_tar_gz(
     try:
         with (
             os.fdopen(tmp_fd, "wb") as raw_handle,
-            gzip.GzipFile(
-                filename="", mode="wb", mtime=0, compresslevel=6, fileobj=raw_handle
-            ) as gz_handle,
+            gzip.GzipFile(filename="", mode="wb", mtime=0, compresslevel=6, fileobj=raw_handle) as gz_handle,
             tarfile.open(fileobj=gz_handle, mode="w|") as tar,
         ):
             for original_name, src_path in entries:

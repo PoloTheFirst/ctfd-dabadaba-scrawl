@@ -1,4 +1,5 @@
 """Memory-only default credential helper with optional OS Secret Service / KWallet keyring."""
+
 from __future__ import annotations
 
 from . import APP_ID
@@ -7,8 +8,8 @@ try:
     import keyring
     from keyring.errors import KeyringError
 except Exception:  # pragma: no cover - defensive import guard
-    keyring = None  # type: ignore[assignment]
-    KeyringError = Exception  # type: ignore[assignment,misc]
+    keyring = None
+    KeyringError = Exception
 
 
 class KeyringStore:

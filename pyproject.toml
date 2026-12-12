@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ctfd-dabadaba-scrawl"
-version = "1.0.6"
+version = "1.0.7"
 description = "Desktop CTFd API v1 competition archiver with lossless bijective cross-platform filename transliteration and deterministic tar.gz bundling."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -31,10 +31,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = [
-  "pytest>=8,<10",
-  "ruff>=0.9,<1",
-]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 
 [project.scripts]
 ctfd-dabadaba-scrawl = "ctfd_scrawl.__main__:main"
@@ -52,10 +49,40 @@ addopts = "-ra"
 
 [tool.ruff]
 target-version = "py311"
-line-length = 100
+line-length = 110
 src = ["src", "tests", "scripts"]
-extend-exclude = ["tools"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM"]
-ignore = ["E501"]
+# Preserve intentional punctuation, display labels and width-sensitive test cases.
+allowed-confusables = [
+  "·",
+  "×",
+  "’",
+  "–",
+  "•",
+  "→",
+  "＂",
+  "＊",
+  "．",
+  "／",
+  "：",
+  "＜",
+  "＞",
+  "？",
+  "＼",
+  "｜",
+  "␛",
+]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["E501", "W191", "E111", "E114", "E117"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+explicit_package_bases = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[tool.ruff.lint.per-file-ignores]
+# Pytest rewrites test assertions to provide failure diagnostics.
+"tests/test_*.py" = ["S101"]

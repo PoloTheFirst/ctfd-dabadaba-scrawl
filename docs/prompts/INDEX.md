@@ -4,6 +4,17 @@
 
 | # | File | Version | Code | Kind | Status | Date | Summary |
 | :--- | :--- | :--- | :---: | :--- | :--- | :---: | :--- |
-| 1 | `v1.0.0/PLAN_packaging_v1.0.0.md` | `1.0.0` | `1000000` | `upgrade` | `completed` | `2026-12-08` | Multi-OS Linux (`nFPM`/`PKGBUILD`) and Windows (`Inno`/`WiX`/Portable) packaging blueprint |
-| — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `creation` | `completed` | `2026-12-07` | Initial `ctfd-dabadaba-scrawl` application creation prompt (local archive only) |
-| — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `upgrade` | `completed` | `2026-12-08` | Prompt 5 Linux & Windows packaging planner prompt (local archive only) |
+| 1 | `v1.0.0/PLAN_packaging_v1.0.0.md` | `1.0.0` | `1000000` | `upgrade` | completed | `2026-12-08` | Multi-OS Linux (`nFPM`/`PKGBUILD`) and Windows (`Inno`/`WiX`/Portable) packaging blueprint |
+| — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `creation` | completed | `2026-12-07` | Initial `ctfd-dabadaba-scrawl` application creation prompt (local archive only) |
+| — | *(gitignored `local/`)* | `1.0.0` | `1000000` | `upgrade` | completed | `2026-12-08` | Prompt 5 Linux & Windows packaging planner prompt (local archive only) |
+
+> **Release lineage.** `PLAN_packaging_v1.0.0.md` was authored against version `1.0.0` / code `1000000`. The repository has since shipped `1.0.6` / `1000600` (`pyproject.toml:7`, tag `v1.0.6`). The archived plan and its prompt rows stay pinned to the version they were written for; the live version identity lives in `pyproject.toml` and `CHANGELOG.md`.
+
+## v1.0.7 release checks
+
+The archived excerpts cover the shared maintenance scope. Their exact digests are recorded in [verbatim.txt](verbatim.txt).
+
+| # | File | Version | Code | Kind | Status | Date | Summary |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `v1.0.7/01-governance-sync-prompt.md` | 1.0.7 | 1000700 | audit | completed | 2026-12-12 | Governance and version checks · `e68baedc7078670d3673d5bef0496b6fb0f31427710a744d0a1227502c256852` |
+| 2 | `v1.0.7/02-polyglot-governance-prompt.md` | 1.0.7 | 1000700 | audit | completed | 2026-12-12 | Native formatter checks · `082319098f3cf64645cbc1a68ad19796acc313757a80c81d5efe41f104dfd2b7` |

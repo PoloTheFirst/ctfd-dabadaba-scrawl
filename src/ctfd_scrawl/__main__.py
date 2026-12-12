@@ -1,4 +1,5 @@
 """Application entry point for CTFd Dabadaba Scrawl."""
+
 from __future__ import annotations
 
 import argparse
@@ -19,11 +20,10 @@ def _acquire_windows_mutex() -> None:
         import ctypes
 
         global _WIN_MUTEX_HANDLE
-        _WIN_MUTEX_HANDLE = ctypes.windll.kernel32.CreateMutexW(
-            None, False, "OnlineP2ndCtfdScrawlMutex"
-        )
-    except Exception:
-        pass
+        _WIN_MUTEX_HANDLE = ctypes.windll.kernel32.CreateMutexW(None, False, "OnlineP2ndCtfdScrawlMutex")
+    except (ImportError, OSError, AttributeError):
+        # Failure to create the optional Windows mutex must not block startup.
+        return
 
 
 def main(argv: list[str] | None = None) -> int:

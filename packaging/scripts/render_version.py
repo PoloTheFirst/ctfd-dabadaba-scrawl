@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify single-source version parity and render generated Windows metadata files."""
+
 from __future__ import annotations
 
 import argparse
@@ -9,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
-import version_code  # noqa: E402
+import version_code  # noqa: E402  # Resolve the companion modules relative to this entry point.
 
 OUT_DEFAULT = REPO_ROOT / "packaging" / "windows" / "generated"
 
@@ -52,9 +53,7 @@ def render_license_rtf(license_path: Path) -> str:
     return (
         r"{\rtf1\ansi\deff0"
         r"{\fonttbl{\f0 Segoe UI;}}"
-        r"\fs20 "
-        + body
-        + "\n}\n"
+        r"\fs20 " + body + "\n}\n"
     )
 
 
