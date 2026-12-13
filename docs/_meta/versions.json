@@ -160,7 +160,27 @@
       },
       "authorable": true,
       "evidence": "Configured release identity."
+    },
+    {
+      "id": "1.0.8",
+      "versionName": "1.0.8",
+      "versionCode": 1000800,
+      "root": "docs/history/app/v1.0.8",
+      "documentKey": "app-1.0.8-code1000800",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
+      "authorable": true,
+      "evidence": "Header VersionPill and FirstRunDialog display v1.0.8 (1000800); headless PySide6, linters, and governance gates pass."
     }
   ],
-  "current": "1.0.7"
+  "current": "1.0.8"
 }

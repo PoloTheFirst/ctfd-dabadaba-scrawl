@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import APP_NAME, __version__
+from .. import APP_NAME, __version__, __version_code__
 from ..paths import AppPreferences, RuntimePaths
 
 
@@ -39,7 +39,7 @@ class FirstRunDialog(QDialog):
         self._prefs = current_prefs
         self._result_prefs: AppPreferences | None = None
 
-        self.setWindowTitle(f"{APP_NAME} — First-Run Setup (v{__version__})")
+        self.setWindowTitle(f"{APP_NAME} — First-Run Setup (v{__version__} ({__version_code__}))")
         self.setMinimumSize(620, 380)
         self.resize(660, 400)
 

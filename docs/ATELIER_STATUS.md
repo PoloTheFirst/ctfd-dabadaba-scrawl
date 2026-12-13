@@ -1,1 +1,1 @@
-Local v1.0.7 (1000700) candidate passed project checks, full lint, governance and secret scanning. Publication awaits approval.
+v1.0.8 (1000800): Header version pill and first-run title display 7-digit internal version code alongside semver.

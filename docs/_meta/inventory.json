@@ -71,6 +71,16 @@
       "frozen": true,
       "sha256": "f4c04684efc459f7f2666da506731a99022202fec82c60bb033c300b220c848f",
       "note": "Original published release notes."
+    },
+    {
+      "path": "docs/history/app/v1.0.7/release/reports/previous-changelog.txt",
+      "originalPath": "CHANGELOG.md",
+      "version": "1.0.7",
+      "category": "release",
+      "kind": "report",
+      "frozen": true,
+      "sha256": "a470df8f978002e4350961163e4dc0b4657fb1eab39bbd4d0f8733bb6a0df334",
+      "note": "Archived v1.0.7 changelog bytes."
     }
   ],
   "moves": []

@@ -10,6 +10,7 @@ import pytest
 from PySide6.QtCore import QPoint
 from PySide6.QtWidgets import QApplication, QLineEdit
 
+from ctfd_scrawl import __version__, __version_code__
 from ctfd_scrawl.gui.main_window import MainWindow, format_ui_inline_text
 from ctfd_scrawl.secrets import KeyringStore
 from test_ctfd_e2e_mock import BAD_CREDENTIAL, VALID_CREDENTIAL, _start_mock_servers
@@ -103,6 +104,9 @@ def test_gui_1280x800_layout_invariants_and_banner_hygiene(qt_app: QApplication)
         assert window.banner.severity == "warn"
         window.banner.show_message("crit", "Authentication failed")
         assert window.banner.severity == "crit"
+
+        # Verify header version pill renders both semver and 7-digit internal version code.
+        assert window.version_pill.text() == f"v{__version__} ({__version_code__})"
 
         # Verify Parchment & Mahogany theme switching succeeds cleanly.
         assert window.apply_theme("parchment") == "parchment"

@@ -33,7 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import APP_NAME, __version__
+from .. import APP_NAME, __version__, __version_code__
 from ..ctfd_client import normalize_base_url, redact_secret
 from ..models import CrawlConfig, CrawlSummary, SyncMode
 from ..paths import AppPreferences, RuntimePaths, load_preferences, save_preferences
@@ -189,9 +189,9 @@ class MainWindow(QMainWindow):
         title_lbl.setObjectName("AppTitle")
         header_layout.addWidget(title_lbl)
 
-        ver_pill = QLabel(f"v{__version__}", header)
-        ver_pill.setObjectName("VersionPill")
-        header_layout.addWidget(ver_pill)
+        self.version_pill = QLabel(f"v{__version__} ({__version_code__})", header)
+        self.version_pill.setObjectName("VersionPill")
+        header_layout.addWidget(self.version_pill)
 
         header_layout.addStretch(1)
 

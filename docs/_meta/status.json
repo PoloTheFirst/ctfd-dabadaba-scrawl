@@ -1,10 +1,10 @@
 {
-  "reviewedOn": "2026-12-12",
+  "reviewedOn": "2026-12-13",
   "timeZone": "Asia/Hong_Kong",
   "facts": [
     {
       "subject": "Release identity",
-      "value": "1.0.7 / 1000700. Local release checks cover version metadata and prompt provenance."
+      "value": "1.0.8 / 1000800. Desktop UI displays 7-digit internal version code alongside semver."
     },
     {
       "subject": "Cross-platform tests",

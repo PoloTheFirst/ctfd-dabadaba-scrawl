@@ -18,3 +18,4 @@ The archived excerpts cover the shared maintenance scope. Their exact digests ar
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `v1.0.7/01-governance-sync-prompt.md` | 1.0.7 | 1000700 | audit | completed | 2026-12-12 | Governance and version checks · `e68baedc7078670d3673d5bef0496b6fb0f31427710a744d0a1227502c256852` |
 | 2 | `v1.0.7/02-polyglot-governance-prompt.md` | 1.0.7 | 1000700 | audit | completed | 2026-12-12 | Native formatter checks · `082319098f3cf64645cbc1a68ad19796acc313757a80c81d5efe41f104dfd2b7` |
+| 3 | `v1.0.8/01-v1-0-8-version-code-ui-prompt.md` | 1.0.8 | 1000800 | upgrade | completed | 2026-12-13 | UI 7-digit internal version code parity · `650b05bf74b186a464e5f11699eaaf0869d8310727295aaef22870d4eece393e` |
