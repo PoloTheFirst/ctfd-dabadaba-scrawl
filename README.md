@@ -2,9 +2,13 @@
 
 Desktop CTFd REST API v1 archiver with lossless bijective cross-platform filename transliteration, smart magic-byte/extension `.tar.gz` bundling, Atelier Sophie dual-theme styling (Parchment & Mahogany), and native Linux `xdg-desktop-portal` folder dialogs.
 
-**Release:** `v1.0.7` · version code `1000700` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
+**Release:** `v1.0.8` · version code `1000800` · [release notes](CHANGELOG.md) · [version map](docs/VERSIONS.md)
 
-## New in v1.0.7
+## New in v1.0.8
+
+The main window header version pill and first-run setup dialog now display both semver and the seven-digit internal version code (`v1.0.8 (1000800)`), matching Atelier Cockpit and the CTF Archive Bot Admin Console, with headless PySide6 regression tests and synced release workflow checks.
+
+## Changes in v1.0.7
 
 The packaging workflow checks the source version against the tag. Manual dispatch can create a draft on a matching tag, while approved tag pushes retain automatic package publication. Only the release job has write permission.
 

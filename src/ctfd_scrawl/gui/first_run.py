@@ -39,7 +39,7 @@ class FirstRunDialog(QDialog):
         self._prefs = current_prefs
         self._result_prefs: AppPreferences | None = None
 
-        self.setWindowTitle(f"{APP_NAME} — First-Run Setup (v{__version__} ({__version_code__}))")
+        self.setWindowTitle(f"{APP_NAME} — First-Run Setup · v{__version__} ({__version_code__})")
         self.setMinimumSize(620, 380)
         self.resize(660, 400)
 
