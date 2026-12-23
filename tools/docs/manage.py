@@ -303,7 +303,9 @@ def render(inventory, versions, status, entries, broken):
 def refresh(check=False):
     inventory, versions, status, entries, errors, broken = collect()
     if not errors:
-        outputs = render(inventory, versions, status, entries, broken)
+        from reader import render_pages
+
+        outputs = render_pages(render(inventory, versions, status, entries, broken), ROOT)
         for rel, content in outputs.items():
             if check:
                 if not safe(rel).is_file() or safe(rel).read_bytes() != content.encode():

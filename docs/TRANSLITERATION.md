@@ -1,5 +1,7 @@
 # Bijective Cross-Platform Character Transliteration Specification
 
+<p align="center"><a href="../README.md">CTFd Dabadaba Scrawl</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
+
 `src/ctfd_scrawl/transliteration.py` implements a **100% lossless, reversible (bijective)** character transliteration mapping so CTFd category names, challenge titles, and attachment filenames survive **Linux**, **Windows (NTFS/exFAT)**, and **Discord** without silent character loss or path collisions.
 
 ## 1. Bijective Mapping Table (`encode_bijective` <-> `decode_bijective`)

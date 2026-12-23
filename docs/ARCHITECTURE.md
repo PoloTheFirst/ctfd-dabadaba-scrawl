@@ -1,5 +1,7 @@
 # Architecture Blueprint — CTFd Dabadaba Scrawl
 
+<p align="center"><a href="../README.md">CTFd Dabadaba Scrawl</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
+
 ## System Overview
 
 **CTFd Dabadaba Scrawl** is a lean Linux desktop utility built with **Python 3 (`>=3.11`)**, **PySide6-Essentials (Qt 6 Widgets)**, **httpx**, and Python's standard library (`tarfile`, `gzip`, `hashlib`, `threading`). It archives unlocked challenges, hints, metadata, and native attachments from any CTFd REST API v1 instance into a deterministic, cross-platform directory hierarchy.
