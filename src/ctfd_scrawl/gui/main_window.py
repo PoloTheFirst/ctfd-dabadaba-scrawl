@@ -9,7 +9,18 @@ from html import escape
 from itertools import pairwise
 from pathlib import Path
 
-from PySide6.QtCore import QFileDevice, QIODevice, QSaveFile, QSize, Qt, QThread, QTimer
+from PySide6.QtCore import (
+    QEvent,
+    QFileDevice,
+    QIODevice,
+    QObject,
+    QPoint,
+    QSaveFile,
+    QSize,
+    Qt,
+    QThread,
+    QTimer,
+)
 from PySide6.QtGui import (
     QCloseEvent,
     QIcon,
@@ -120,6 +131,20 @@ class ExportForm(QScrollArea):
     def sizeHint(self) -> QSize:
         content = self.widget()
         return content.sizeHint() if content is not None else super().sizeHint()
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        # Qt can leave an editor partly clipped when only its caret is visible.
+        if event.type() == QEvent.Type.FocusIn and isinstance(watched, QWidget):
+            viewport = self.viewport()
+            if viewport.isAncestorOf(watched):
+                top = watched.mapTo(viewport, QPoint()).y()
+                bottom = top + watched.height()
+                bar = self.verticalScrollBar()
+                if top < 0:
+                    bar.setValue(bar.value() + top - 4)
+                elif bottom > viewport.height():
+                    bar.setValue(bar.value() + bottom - viewport.height() + 4)
+        return super().eventFilter(watched, event)
 
 
 class StatusBanner(QFrame):
@@ -605,6 +630,9 @@ class MainWindow(QMainWindow):
             self.challenge_table,
             self.log_view,
         )
+        for control in controls:
+            if form.viewport().isAncestorOf(control):
+                control.installEventFilter(form)
         for left, right in pairwise(controls):
             QWidget.setTabOrder(left, right)
 

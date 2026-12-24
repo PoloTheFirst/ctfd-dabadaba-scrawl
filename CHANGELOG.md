@@ -19,6 +19,7 @@ Release details
 ### Fixed
 
 - Aligned the two columns and action buttons. Setup now wraps long folder names and keeps navigation within reach in a small window.
+- Keyboard navigation scrolls the full control into view, even when a small part of its border is clipped.
 - Restored the theme picker arrow and kept field previews readable at larger display scales.
 - The version display plan and the packaging request now have matching index entries.
 
@@ -33,7 +34,7 @@ Release details
 
 ### Verified
 
-- All 122 offline tests passed. Checked layout and controls in both themes at 100%, 125%, 150% and 200% scaling.
+- All 126 offline tests passed. Checked layout and controls in both themes at 100%, 125%, 150% and 200% scaling.
 - The v1.0.9 changelog matches the tagged file byte for byte.
 
 ### Known limitations

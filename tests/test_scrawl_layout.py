@@ -110,3 +110,24 @@ def test_preview_retains_full_value(application: QApplication, window: MainWindo
     assert label.text() == label.toolTip() == message
     assert bounds(label).right() < bounds(window.forget_button).left()
     assert window.rect().contains(bounds(window.start_button))
+
+
+@pytest.mark.parametrize("edge", ("top", "bottom"))
+def test_focus_reveals_the_entire_field(application: QApplication, window: MainWindow, edge: str) -> None:
+    window.resize(800, 560)
+    window.banner.show_message("warn", "Please check the destination.")
+    window.theme_combo.setFocus()
+    application.processEvents()
+    viewport = window._form_scroll.viewport()
+    bar = window._form_scroll.verticalScrollBar()
+    target = window.folder_input if edge == "top" else window.incremental_radio
+    if edge == "top":
+        bar.setValue(bar.value() + bounds(target).top() - bounds(viewport).top() + 3)
+    else:
+        bar.setValue(bar.value() + bounds(target).bottom() - bounds(viewport).bottom() - 3)
+    application.processEvents()
+    assert not bounds(viewport).contains(bounds(target))
+    target.setFocus(Qt.FocusReason.TabFocusReason)
+    application.processEvents()
+    assert window.focusWidget() is target
+    assert bounds(viewport).contains(bounds(target))
