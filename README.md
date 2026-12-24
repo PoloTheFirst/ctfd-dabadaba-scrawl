@@ -5,9 +5,9 @@
 <p align="center"><strong>Save a CTFd event as a local archive with readable filenames.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/source-1.0.10--dev.1-80435c" alt="Source 1.0.10-dev.1">
-  <img src="https://img.shields.io/badge/desktop-Qt-795244" alt="Desktop Qt">
-  <img src="https://img.shields.io/badge/CTFd_API-v1-826331" alt="Ctfd api v1">
+  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/version.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/version.svg"><img src="https://img.shields.io/badge/source-1.0.10--dev.1-563545?style=flat&amp;labelColor=80435c" alt="Source 1.0.10-dev.1"></picture></a>
+  <a href="#features"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/feature.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/feature.svg"><img src="https://img.shields.io/badge/CTFd_API-v1-fcdde6?style=flat&amp;labelColor=80435c" alt="CTFd API v1"></picture></a>
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/platform.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/platform.svg"><img src="https://img.shields.io/badge/Qt_desktop-fff1dc?style=flat&amp;labelColor=80435c" alt="Qt desktop"></picture></a>
 </p>
 
 <p align="center">Unreleased source · <a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9"><strong>Latest v1.0.9</strong></a> · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
@@ -69,9 +69,9 @@ Use **Forget inputs** to clear this form on a shared computer. This leaves the a
 
 ## Documentation
 
-Run `python3 tools/version_code.py --check --json` from the project root to check the source version and build code.
+[Security](SECURITY.md) · [Documentation](docs/README.md) · [Release guide](docs/STATUS.md) · [Working notes](CHANGELOG.md)
 
-[Security](SECURITY.md) · [Documentation](docs/README.md) · [Release guide](docs/STATUS.md) · [Release notes](CHANGELOG.md)
+Run `python3 tools/version_code.py --check --json` from the project root to check the source version and build code.
 
 ## Reference
 

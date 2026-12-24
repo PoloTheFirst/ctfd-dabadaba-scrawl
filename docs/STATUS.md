@@ -8,7 +8,7 @@
 
 Scrawl remembers the competition, folder name and destination. Reopening the app restores those fields in incremental mode and waits for you to start.
 
-[Release notes and downloads](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Tagged files](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/tree/v1.0.9) · [History](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/commits/v1.0.9/)
+[Release notes and downloads](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Tagged files](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/tree/v1.0.9) · [History](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/commits/937e83ec54fb1dff7f1622a59d7f3e43d46688d4/)
 
 ## Getting started
 
@@ -24,15 +24,17 @@ Unreleased source changes are tracked separately from GitHub Latest. Use the tag
 
 ## Downloads
 
-- [`ctfd-dabadaba-scrawl-1.0.9-1-any.pkg.tar.zst`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-1-any.pkg.tar.zst)
-- [`ctfd-dabadaba-scrawl-1.0.9-linux-amd64.deb`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-linux-amd64.deb)
-- [`ctfd-dabadaba-scrawl-1.0.9-linux-x86_64.rpm`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-linux-x86_64.rpm)
-- [`ctfd-dabadaba-scrawl-1.0.9-win-x64-setup.exe`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-win-x64-setup.exe)
-- [`ctfd-dabadaba-scrawl-1.0.9-win-x64.msi`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-win-x64.msi)
-- [`ctfd-dabadaba-scrawl-1.0.9-windows-x64-portable.zip`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-windows-x64-portable.zip)
-- [`ctfd_dabadaba_scrawl-1.0.9-py3-none-any.whl`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd_dabadaba_scrawl-1.0.9-py3-none-any.whl)
-- [`ctfd_dabadaba_scrawl-1.0.9.tar.gz`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd_dabadaba_scrawl-1.0.9.tar.gz)
-- [`SHA256SUMS`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/SHA256SUMS)
+| Attached file | Bytes |
+| --- | ---: |
+| [`ctfd-dabadaba-scrawl-1.0.9-1-any.pkg.tar.zst`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-1-any.pkg.tar.zst) | 177,657 |
+| [`ctfd-dabadaba-scrawl-1.0.9-linux-amd64.deb`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-linux-amd64.deb) | 77,002,734 |
+| [`ctfd-dabadaba-scrawl-1.0.9-linux-x86_64.rpm`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-linux-x86_64.rpm) | 79,437,349 |
+| [`ctfd-dabadaba-scrawl-1.0.9-win-x64-setup.exe`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-win-x64-setup.exe) | 31,042,364 |
+| [`ctfd-dabadaba-scrawl-1.0.9-win-x64.msi`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-win-x64.msi) | 34,783,409 |
+| [`ctfd-dabadaba-scrawl-1.0.9-windows-x64-portable.zip`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd-dabadaba-scrawl-1.0.9-windows-x64-portable.zip) | 44,782,673 |
+| [`ctfd_dabadaba_scrawl-1.0.9-py3-none-any.whl`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd_dabadaba_scrawl-1.0.9-py3-none-any.whl) | 65,782 |
+| [`ctfd_dabadaba_scrawl-1.0.9.tar.gz`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/ctfd_dabadaba_scrawl-1.0.9.tar.gz) | 420,610 |
+| [`SHA256SUMS`](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/download/v1.0.9/SHA256SUMS) | 874 |
 
 ## Project records
 

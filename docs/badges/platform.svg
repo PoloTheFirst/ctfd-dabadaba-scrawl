@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="32" viewBox="0 0 117 32" role="img" aria-label="Qt desktop">
+  <title>Qt desktop</title>
+  <rect x=".5" y=".5" width="116" height="31" rx="15.5" fill="#FFF1DC" stroke="#E9C89E"/>
+  <g fill="none" stroke="#80435C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="9" width="16" height="11" rx="2"/><path d="M20 20v3m-4 0h8"/></g>
+  <text x="36" y="20.5" fill="#563545" font-family="Outfit, Arial, sans-serif" font-size="12.5" font-weight="600">Qt desktop</text>
+</svg>
