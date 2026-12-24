@@ -25,3 +25,9 @@ The archived excerpts cover the shared maintenance scope. Their exact digests ar
 | # | File | Version | Code | Kind | Status | Date | Summary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `v1.0.9-dev.1/01-development-checkpoint.md` | 1.0.9-dev.1 | 1000801 | fix | completed | 2026-12-23 | Development version intake |
+
+## Release request for 1.0.9
+
+| File | Version | Status | Source |
+| --- | --- | --- | --- |
+| `v1.0.9/01-release.md` | 1.0.9 | completed | Desktop release brief · `3bece21b0df3f7035a49ed494f69ee3ee4b03c2afe9317dc28e675dcb0e5ff65` |

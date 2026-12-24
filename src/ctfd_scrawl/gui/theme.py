@@ -72,7 +72,24 @@ def load_theme_tokens(theme_name: str, tokens_path: Path | None = None) -> dict[
     raw = json.loads(resolved_path.read_text(encoding="utf-8"))
     variant = "mahogany" if theme_name.lower() == "mahogany" else "parchment"
     semantic = raw["color"]["semantic"][variant]
-    return {key: _resolve_token(raw, entry) for key, entry in semantic.items()}
+    roles = {key: _resolve_token(raw, entry) for key, entry in semantic.items()}
+    for role, group, key in (
+        ("inputRadius", "radius", "md"),
+        ("buttonRadius", "radius", "lg"),
+        ("compactGap", "spacing", "2"),
+        ("gap", "spacing", "3"),
+        ("gutter", "spacing", "4"),
+    ):
+        value = _resolve_token(raw, raw[group][key])
+        if not re.fullmatch(r"[0-9]{1,2}px", value):
+            raise ValueError(f"Invalid desktop dimension: {role}")
+        roles[role] = value
+    for family in ("body", "heading", "mono"):
+        names = raw["typography"]["fontFamily"][family]["$value"]
+        if not names or not re.fullmatch(r"[A-Za-z0-9 -]+", names[0]):
+            raise ValueError(f"Invalid font family: {family}")
+        roles[family + "Font"] = names[0]
+    return roles
 
 
 def resolve_effective_theme(preference: str) -> str:
@@ -110,18 +127,46 @@ def build_qpalette(tokens: dict[str, str]) -> QPalette:
 def build_stylesheet(tokens: dict[str, str]) -> str:
     """Construct Qt QSS strictly from resolved Atelier Sophie semantic tokens."""
     return f"""
-    QMainWindow, QWidget#CentralRoot {{
+    QMainWindow, QWidget#CentralRoot, QDialog#SetupDialog {{
         background-color: {tokens["paper"]};
         color: {tokens["ink"]};
-        font-family: "Outfit", "Noto Sans", sans-serif;
+        font-family: "{tokens["bodyFont"]}", "Noto Sans", sans-serif;
         font-size: 13px;
     }}
     QFrame#HeaderBar {{
-        background-color: {tokens["paperRaised"]};
-        border-bottom: 1px solid {tokens["rule"]};
+        background-color: {tokens["paper"]};
+        border: none;
+    }}
+    QLabel, QPushButton, QRadioButton, QComboBox, QCheckBox, QLineEdit, QTableWidget {{
+        font-family: "{tokens["bodyFont"]}", "Noto Sans", sans-serif;
+        font-size: 14px;
+    }}
+    QFrame#StepRail {{
+        background-color: {tokens["paperSunken"]};
+        border-radius: 18px;
+    }}
+    QLabel#StepLabel {{
+        color: {tokens["inkMuted"]};
+        padding: 12px 16px;
+        border-radius: 20px;
+    }}
+    QLabel#StepLabel[current="true"], QLabel#CountBadge {{
+        background-color: {tokens["accentSoft"]};
+        color: {tokens["onAccentSoft"]};
+        font-weight: 600;
+    }}
+    QLabel#CountBadge {{
+        padding: 3px 10px;
+        border-radius: 12px;
+    }}
+    QLabel#FieldLabel {{
+        color: {tokens["ink"]};
+        font-size: 13px;
+        font-weight: 600;
+        padding-top: 6px;
     }}
     QLabel#AppTitle {{
-        font-family: "Georgia", "Noto Serif", serif;
+        font-family: "{tokens["headingFont"]}", "Noto Serif", serif;
         font-size: 19px;
         font-weight: 700;
         color: {tokens["heading"]};
@@ -130,20 +175,40 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         background-color: {tokens["accentSoft"]};
         color: {tokens["onAccentSoft"]};
         border: 1px solid {tokens["rule"]};
-        border-radius: 9px;
+        border-radius: 14px;
         padding: 2px 9px;
-        font-family: "JetBrains Mono", "Noto Sans Mono", monospace;
+        font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 11px;
         font-weight: 600;
     }}
     QFrame#Card {{
         background-color: {tokens["paperRaised"]};
-        border: 1px solid {tokens["rule"]};
-        border-radius: 10px;
+        border: none;
+        border-radius: 24px;
+    }}
+    QScrollArea#FormScroll, QScrollArea#FormScroll > QWidget#qt_scrollarea_viewport {{
+        background: transparent;
+    }}
+    QFrame#Progress {{
+        background-color: {tokens["accentSoft"]};
+        border-radius: 24px;
+    }}
+    QLabel#ProgressTitle {{
+        color: {tokens["onAccentSoft"]};
+        font-size: 14px;
+    }}
+    QLabel#ProgressHeading {{
+        color: {tokens["onAccentSoft"]};
+        font-size: 20px;
+        font-weight: 600;
+    }}
+    QSplitter::handle {{
+        height: 12px;
+        background: transparent;
     }}
     QLabel#SectionTitle {{
-        font-family: "Georgia", "Noto Serif", serif;
-        font-size: 14px;
+        font-family: "{tokens["headingFont"]}", "Noto Serif", serif;
+        font-size: 19px;
         font-weight: 700;
         color: {tokens["heading"]};
     }}
@@ -152,7 +217,7 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         font-size: 12px;
     }}
     QLabel#MonoPreview {{
-        font-family: "JetBrains Mono", "Noto Sans Mono", monospace;
+        font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 12px;
         color: {tokens["inkMuted"]};
     }}
@@ -160,49 +225,118 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         background-color: {tokens["paper"]};
         color: {tokens["ink"]};
         border: 1px solid {tokens["ruleStrong"]};
-        border-radius: 6px;
-        padding: 6px 10px;
+        border-radius: 12px;
+        padding: 8px 12px;
         min-height: 22px;
     }}
+    QComboBox::drop-down {{
+        width: 24px;
+        border: none;
+        background: transparent;
+    }}
+    QComboBox::down-arrow {{ width: 0px; height: 0px; }}
     QLineEdit:focus, QComboBox:focus {{
         border: 2px solid {tokens["accent"]};
-        padding: 5px 9px;
+        padding: 7px 11px;
     }}
     QPushButton {{
         background-color: {tokens["paperSunken"]};
         color: {tokens["ink"]};
         border: 1px solid {tokens["ruleStrong"]};
-        border-radius: 6px;
+        border-radius: 18px;
         padding: 6px 14px;
         min-height: 22px;
         font-weight: 500;
     }}
-    QPushButton:hover {{
+    QPushButton#TextButton {{
+        background: transparent;
+        color: {tokens["accent"]};
+        border-color: transparent;
+    }}
+    QPushButton#TextButton:focus {{
+        border: 2px solid {tokens["accent"]};
+    }}
+    QPushButton#TextButton:hover, QPushButton:hover {{
         background-color: {tokens["accentSoft"]};
         color: {tokens["onAccentSoft"]};
     }}
     QPushButton:focus {{
         border: 2px solid {tokens["accent"]};
+        padding: 5px 13px;
+    }}
+    QRadioButton, QCheckBox {{
+        background-color: {tokens["paperSunken"]};
+        color: {tokens["ink"]};
+        border: 2px solid transparent;
+        border-radius: {tokens["buttonRadius"]};
+        min-height: 24px;
+        padding: 4px 10px;
+    }}
+    QRadioButton:checked, QCheckBox:checked {{
+        background-color: {tokens["accentSoft"]};
+        color: {tokens["onAccentSoft"]};
+        border-radius: 18px;
+    }}
+    QRadioButton:focus, QCheckBox:focus {{
+        border-color: {tokens["accent"]};
+    }}
+    QRadioButton#ModeStart, QRadioButton#ModeEnd {{
+        min-height: 30px;
+        padding: 6px 10px;
+    }}
+    QRadioButton#ModeStart:!checked {{
+        border-top-right-radius: 4px;
+        border-bottom-right-radius: 4px;
+    }}
+    QRadioButton#ModeEnd:!checked {{
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+    }}
+    QRadioButton::indicator, QCheckBox::indicator {{
+        width: 14px;
+        height: 14px;
+        border: 2px solid {tokens["inkMuted"]};
+        border-radius: 5px;
+    }}
+    QRadioButton::indicator {{ border-radius: 9px; }}
+    QRadioButton::indicator:checked, QCheckBox::indicator:checked {{
+        background: {tokens["accent"]};
+        border: 2px solid {tokens["onAccentSoft"]};
     }}
     QPushButton#PrimaryButton {{
+        border-radius: 18px;
         background-color: {tokens["accent"]};
         color: {tokens["onAccent"]};
         border: 1px solid {tokens["accent"]};
         font-weight: 600;
+    }}
+    QPushButton#PrimaryButton[launch="true"] {{ min-height: 34px; border-radius: 24px; }}
+    QPushButton#PrimaryButton:hover {{
+        background-color: {tokens["onAccentSoft"]};
+        color: {tokens["accentSoft"]};
+    }}
+    QPushButton#PrimaryButton:pressed {{ border-radius: 12px; }}
+    QPushButton#PrimaryButton:focus {{
+        border: 2px solid {tokens["onAccent"]};
+        padding: 5px 13px;
     }}
     QPushButton#PrimaryButton:disabled, QPushButton:disabled {{
         background-color: {tokens["paperSunken"]};
         color: {tokens["inkMuted"]};
         border: 1px solid {tokens["rule"]};
     }}
+    QTableWidget:focus, QPlainTextEdit:focus, QTextEdit:focus {{
+        border: 2px solid {tokens["accent"]};
+    }}
     QProgressBar {{
         background-color: {tokens["paperSunken"]};
         border: 1px solid {tokens["rule"]};
-        border-radius: 6px;
+        border-radius: {tokens["inputRadius"]};
         text-align: center;
         color: {tokens["ink"]};
-        min-height: 20px;
-        font-family: "JetBrains Mono", "Noto Sans Mono", monospace;
+        min-height: 10px;
+        max-height: 10px;
+        font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 12px;
     }}
     QProgressBar::chunk {{
@@ -215,7 +349,7 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         color: {tokens["ink"]};
         gridline-color: {tokens["rule"]};
         border: 1px solid {tokens["rule"]};
-        border-radius: 6px;
+        border-radius: {tokens["inputRadius"]};
         selection-background-color: {tokens["accentSoft"]};
         selection-color: {tokens["onAccentSoft"]};
     }}
@@ -224,16 +358,16 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         color: {tokens["ink"]};
         border: none;
         border-bottom: 1px solid {tokens["rule"]};
-        border-right: 1px solid {tokens["rule"]};
-        padding: 6px 8px;
+        border-right: none;
+        padding: 9px 10px;
         font-weight: 600;
     }}
     QPlainTextEdit#ActivityLog {{
         background-color: {tokens["paperSunken"]};
         color: {tokens["ink"]};
         border: 1px solid {tokens["rule"]};
-        border-radius: 6px;
-        font-family: "JetBrains Mono", "Noto Sans Mono", monospace;
+        border-radius: {tokens["inputRadius"]};
+        font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 12px;
         padding: 6px;
     }}

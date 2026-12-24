@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">CTFd Dabadaba Scrawl · export manuscript</title>
+  <rect x="26" y="26" width="460" height="460" rx="109" fill="#482335"/>
+  <path fill="#ffdfac" d="M99 174v-25q0-36 36-36h54v61Z"/>
+  <path fill="#fffdf9" d="M135 113h190q34 0 34 36v212l-37 35H167V149q0-36-32-36Z"/>
+  <path d="M167 396q-40 0-40-40v-18h260v18q0 40-40 40Z" fill="#ffdec6" stroke="#795244" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M207 160h109" stroke="#795244" stroke-linecap="round" stroke-width="14"/>
+  <path fill="#80435c" d="M245 198h36v58h43l-61 58-61-58h43Z"/>
+</svg>

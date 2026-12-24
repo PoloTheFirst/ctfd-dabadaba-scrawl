@@ -41,27 +41,11 @@ from .models import (
     SavedAttachment,
     SyncMode,
 )
+from .output_plan import validate_output_root as _validate_output_root
 from .transliteration import (
     safe_category_dir_name,
     safe_challenge_dir_name,
-    safe_path_component,
 )
-
-
-def _validate_output_root(stored_path: Path, folder_name: str) -> tuple[Path, str]:
-    clean_folder = folder_name.strip()
-    if not clean_folder:
-        raise ValueError("Folder Name is required.")
-    parent = stored_path.expanduser().resolve()
-    if not parent.exists():
-        raise ValueError(f"Stored Path does not exist: {parent}")
-    if not parent.is_dir():
-        raise ValueError(f"Stored Path is not a directory: {parent}")
-
-    safe_root_name = safe_path_component(clean_folder).name
-    output_root = parent / safe_root_name
-    ensure_not_symlink(output_root)
-    return output_root, safe_root_name
 
 
 def _sync_challenge_attachments(
@@ -218,6 +202,64 @@ def crawl_ctfd(
     normalized_url = normalize_base_url(config.base_url)
     output_root, _ = _validate_output_root(config.stored_path, config.folder_name)
 
+    def export(root: Path) -> CrawlSummary:
+        return _write_export(
+            config, normalized_url, root, stop_event, client, on_progress, on_challenge, on_log
+        )
+
+    if config.sync_mode != SyncMode.OVERWRITE:
+        return export(output_root)
+
+    if output_root == output_root.parent or output_root == Path.home().resolve():
+        raise ValueError(f"Refusing to overwrite protected path: {output_root}")
+
+    # A clean export must not remove the previous directory on a failed
+    # list request, cancellation or a failed rename. Stage on the same volume.
+    previous = output_root.stat() if output_root.exists() else None
+    stage = Path(tempfile.mkdtemp(dir=output_root.parent, prefix=".scrawl-"))
+    old = stage / "previous"
+    fresh = stage / "new"
+    try:
+        summary = export(fresh)
+        summary.output_root = output_root
+        if summary.cancelled or stop_event.is_set():
+            summary.cancelled = True
+            summary.archived_challenges.clear()
+            summary.challenges_archived = summary.categories_count = 0
+            return summary
+        ensure_not_symlink(output_root)
+        current = output_root.stat() if output_root.exists() else None
+        if current != previous:
+            raise OSError("The destination changed during export. Review the folder and retry.")
+        if previous is not None:
+            if not summary.archived_challenges and any(output_root.iterdir()):
+                raise CTFdError("Empty export. The existing folder was not replaced.")
+            output_root.rename(old)
+        try:
+            fresh.rename(output_root)
+        except OSError:
+            if old.exists():
+                old.rename(output_root)
+            raise
+        if old.exists():
+            shutil.rmtree(old)
+        return summary
+    finally:
+        # Keep a recoverable backup if even the restore operation failed.
+        if not old.exists():
+            shutil.rmtree(stage)
+
+
+def _write_export(
+    config: CrawlConfig,
+    normalized_url: str,
+    output_root: Path,
+    stop_event: threading.Event,
+    client: CTFdClient | None,
+    on_progress: Callable[[int, int, str], None] | None,
+    on_challenge: Callable[[str, str, str, int], None] | None,
+    on_log: Callable[[str], None] | None,
+) -> CrawlSummary:
     def emit_log(msg: str) -> None:
         if on_log is not None:
             on_log(redact_secret(msg, config.credential))
@@ -230,12 +272,8 @@ def crawl_ctfd(
         if on_challenge is not None:
             on_challenge(category, challenge, state, file_count)
 
-    if config.sync_mode == SyncMode.OVERWRITE and output_root.exists():
-        # Guard against deleting filesystem root or home directory.
-        if output_root == output_root.parent or output_root == Path.home().resolve():
-            raise ValueError(f"Refusing to overwrite protected path: {output_root}")
-        shutil.rmtree(output_root)
-
+    if stop_event.is_set():
+        raise CrawlCancelledError("Crawl cancelled by user.")
     output_root.mkdir(parents=True, exist_ok=True)
     crawled_utc = dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -291,6 +329,8 @@ def crawl_ctfd(
                 warnings.append(msg)
                 emit_log(msg)
                 emit_challenge(row_cat, row_name, "Error", 0)
+                if config.sync_mode == SyncMode.OVERWRITE:
+                    raise CTFdError("A challenge could not be read. Clean overwrite cancelled.") from exc
                 emit_progress(idx, total, f"Error on: {row_name}")
                 continue
 
@@ -333,6 +373,8 @@ def crawl_ctfd(
                 warnings.append(msg)
                 emit_log(msg)
                 emit_challenge(record.category, record.name, "Partial", 0)
+                if config.sync_mode == SyncMode.OVERWRITE:
+                    raise CTFdError("An attachment could not be saved. Clean overwrite cancelled.") from exc
                 saved_atts = []
 
             external_links = extract_external_links(
@@ -367,13 +409,15 @@ def crawl_ctfd(
             emit_challenge(record.category, record.name, status_label, len(saved_atts))
             emit_progress(idx, total, f"Archived [{record.category}] {record.name}")
 
-        root_readme = render_root_readme(
-            config.folder_name.strip(),
-            normalized_url,
-            crawled_utc,
-            archived,
-        )
-        atomic_write_text(output_root / "README.md", root_readme)
+        cancelled = cancelled or stop_event.is_set()
+        if not cancelled:
+            root_readme = render_root_readme(
+                config.folder_name.strip(),
+                normalized_url,
+                crawled_utc,
+                archived,
+            )
+            atomic_write_text(output_root / "README.md", root_readme)
 
         summary = CrawlSummary(
             base_url=normalized_url,

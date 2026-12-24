@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
-[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.9-dev.1](../README.md)
+[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.9](../README.md)
 
 Find a document by path. The [catalog](_meta/catalog.json) records its exact size and SHA-256.
 
@@ -61,6 +61,8 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/prompts/v1.0.8/INDEX.md](prompts/v1.0.8/INDEX.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.9-dev.1/01-development-checkpoint.md](prompts/v1.0.9-dev.1/01-development-checkpoint.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.9-dev.1/INDEX.md](prompts/v1.0.9-dev.1/INDEX.md) | current-source | reference | guide |
+| [docs/prompts/v1.0.9/01-release.md](prompts/v1.0.9/01-release.md) | 1.0.9 | governance | prompt |
+| [docs/prompts/v1.0.9/INDEX.md](prompts/v1.0.9/INDEX.md) | current-source | governance | guide |
 | [tools/docs/COPYING](../tools/docs/COPYING) | current-source | governance | guide |
 | [tools/docs/check_layout.py](../tools/docs/check_layout.py) | current-source | governance | guide |
 | [tools/docs/documentation.py](../tools/docs/documentation.py) | current-source | governance | guide |

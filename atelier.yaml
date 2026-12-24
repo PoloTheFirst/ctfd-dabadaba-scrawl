@@ -11,7 +11,7 @@ maintenance:
   cadence: standard
   release_track: stable
   purpose: ctf
-  docs_synced_version: "1.0.9-dev.1"
+  docs_synced_version: "1.0.9"
   standards:
     backend: python
     icon: docs/ui/ctfd-dabadaba-scrawl-logo.png

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -52,7 +53,21 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Override configuration directory for testing or custom deployments.",
     )
+    parser.add_argument("--preview-output", type=Path, help="Check an existing parent directory offline.")
+    parser.add_argument("--folder", help="Folder name for the local output preview.")
+    parser.add_argument("--json", action="store_true", help="Print the offline preview as JSON.")
     args, qt_args = parser.parse_known_args(argv)
+    if args.preview_output is not None or args.folder is not None or args.json:
+        if args.preview_output is None or args.folder is None or qt_args:
+            parser.error("Use --preview-output PATH --folder NAME [--json].")
+        from .output_plan import preview_output
+
+        report = preview_output(args.preview_output, args.folder)
+        if args.json:
+            print(json.dumps(report, ensure_ascii=True))
+        else:
+            print(report["code"], report.get("index", ""), report["next"])
+        return 0 if report["ok"] else 1
     if args.version:
         print(f"{APP_NAME} v{__version__} ({__version_code__})")
         return 0

@@ -97,7 +97,7 @@ def render_pages(outputs, root):
         data["summary"],
         (
             f"[Release notes and downloads]({release}) · [Tagged files]({base}/tree/{tag}) · "
-            f"[Commit `{commit[:8]}`]({base}/commit/{commit})"
+            f"[History]({base}/commits/{commit}/)"
         ),
         "## Getting started",
         "\n".join(f"{i}. {step}" for i, step in enumerate(data["steps"], 1)),
@@ -111,11 +111,12 @@ def render_pages(outputs, root):
             f"Unreleased source changes are tracked separately from GitHub Latest. Use the tagged files above to reproduce {tag}."
         )
     if data["downloads"]:
-        files = ["| Attached file | Bytes |", "| --- | ---: |"]
+        sized = all("size" in item for item in data["downloads"])
+        files = ["| Attached file | Bytes |", "| --- | ---: |"] if sized else []
         for item in data["downloads"]:
-            files.append(
-                f"| [`{item['name']}`]({base}/releases/download/{tag}/{item['name']}) | {item['size']:,} |"
-            )
+            url = f"{base}/releases/download/{tag}/{item['name']}"
+            link = f"[`{item['name']}`]({url})"
+            files.append(f"| {link} | {item['size']:,} |" if sized else f"- {link}")
         actions += ["## Downloads", "\n".join(files)]
     else:
         actions.append("This release has no attached packages. Use the tagged files for a source checkout.")

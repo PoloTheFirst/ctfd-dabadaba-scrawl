@@ -1,38 +1,38 @@
-## v1.0.9-dev.1 (2026-12-24)
+## v1.0.9 (2026-12-24)
 
-# Keep installation links on the stable release
+# Resume the last export form
 
-The guide identifies the published files separately from the unreleased 1.0.9-dev.1 source.
+Scrawl remembers the competition, folder name and destination. Reopening the app restores those fields in incremental mode and waits for you to start.
 
-Development notes
------------------
+Release details
+---------------
 
 ### Added
 
-- A byte-for-byte copy of the v1.0.8 changelog is available under the release archive.
+- Forget inputs clears the local draft without removing any saved keyring entries.
 
 ### Changed
 
-- The version badge follows the working source. The download link stays on v1.0.8.
+- The export form stays beside progress, the challenge list and the activity log.
 
 ### Fixed
 
-- The version registry and source now agree on the next patch and its build code.
+- The release guide and current source now point to the same version.
 
 ### Removed
 
-- No supported workflows or release files were removed.
+- No user data or supported commands were removed.
 
 ### Tests
 
-- Check the generated catalog, exact release title and version boundaries.
+- Test restart, invalid settings, private input handling, portable storage and the offscreen window.
 
 ### Verified
 
-- GitHub still lists v1.0.8 as Latest. The archived notes match the tagged source.
+- The version registry, source manifests and build code identify v1.0.9.
 
 ### Known limitations
 
-- The working build is unreleased. Refer to the stable release for supported downloads.
+- A saved form excludes API keys, URL queries, fragments and overwrite mode. The OS keyring remains optional.
 
-**Version code/name: 1000801 / 1.0.9-dev.1.**
+**Version code/name: 1000900 / 1.0.9.**

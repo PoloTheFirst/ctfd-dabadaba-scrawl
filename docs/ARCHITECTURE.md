@@ -8,6 +8,12 @@
 
 **CTFd Dabadaba Scrawl** is a lean Linux desktop utility built with **Python 3 (`>=3.11`)**, **PySide6-Essentials (Qt 6 Widgets)**, **httpx**, and Python's standard library (`tarfile`, `gzip`, `hashlib`, `threading`). It archives unlocked challenges, hints, metadata, and native attachments from any CTFd REST API v1 instance into a deterministic, cross-platform directory hierarchy.
 
+### Resume an export form
+
+Scrawl keeps the last competition base URL, folder name and destination in `last-export.json` in its settings folder. It strips credentials, query parameters and fragments. A restored form starts in **Incremental sync** and waits for **Start Crawl**. If the destination is unavailable, select another folder.
+
+**Forget inputs** clears this file and resets the form. **Clear Saved** manages the separate operating system keyring entry. Neither action deletes exported files.
+
 ### Module Boundaries
 
 - `src/ctfd_scrawl/transliteration.py` — Pure, mathematically bijective cross-platform path component encoder/decoder (`decode_bijective(encode_bijective(s)) == s`) plus UTF-8 `240`-byte hash-suffixed truncation guard. See [TRANSLITERATION.md](TRANSLITERATION.md).

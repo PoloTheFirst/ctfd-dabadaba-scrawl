@@ -6,58 +6,68 @@
     "path": "branding/source/ctfd-dabadaba-scrawl-logo.png",
     "format": "PNG",
     "dimensions": "512x512",
-    "sha256": "baab5905973124509ee666dbeeb3a1f8e36c02486544534de860bf9d2b020379"
+    "sha256": "f9df39a1aea32afcb36314d94a88fbac8264ffda7cef74a76f8607a1e05bda34"
   },
   "assets": [
     {
       "path": "branding/dist/linux/hicolor/16x16/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 948,
-      "sha256": "b7905ca65031dd285e492c81d2bb217de0920f025ca49c415ab5fe4826c9acba"
+      "bytes": 557,
+      "sha256": "d35035c1a632061f425b0456e7bf805b73130187f0033afb8a5db53acf805741"
     },
     {
       "path": "branding/dist/linux/hicolor/22x22/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 1567,
-      "sha256": "f514355ac96b3a9340fd9e243594639e9e88b02d97480dac85819c319ddcc45b"
+      "bytes": 663,
+      "sha256": "60e5049320e6b60e5b4bd28e809e516493d9870d6b088cc2f60ee7afffbd63c8"
     },
     {
       "path": "branding/dist/linux/hicolor/24x24/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 1810,
-      "sha256": "f815166d4639cd519aa7f4faef44300aab052f3bc823a8557e4563ba0a14eb3a"
+      "bytes": 717,
+      "sha256": "444327340cda791cfbdd3a8daf021a75d49e0097cc9e729903964ed0cc3dbe69"
     },
     {
       "path": "branding/dist/linux/hicolor/32x32/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 2838,
-      "sha256": "bc6c51e87c0d2f282704564d7470fa1ff7b844a01c6003b78f866a50c9b1e125"
+      "bytes": 946,
+      "sha256": "b9c0df5d6cd69e45251949fb97d94ada86faf5d715dcadb43fdd3fca17e72616"
     },
     {
       "path": "branding/dist/linux/hicolor/48x48/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 5893,
-      "sha256": "c2813fd10dce129bd23e61fbe436b3ef0a5424d9a1336515094839e3b94b4c0a"
+      "bytes": 1241,
+      "sha256": "355fc100f5196a7af134fef513c833497af14a98407d4798cf02ed1618275c30"
     },
     {
       "path": "branding/dist/linux/hicolor/64x64/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 9611,
-      "sha256": "85ebbfd15a28e3fc8ac684dd425f82d9c3866e4a391855c515c7e15bc2cf8dbd"
+      "bytes": 1566,
+      "sha256": "b5332600c67031238420a0bad7f3ea03875b5685b79fe1d994120366604f848f"
     },
     {
       "path": "branding/dist/linux/hicolor/128x128/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 31376,
-      "sha256": "95346d7cddb01e39374abfc078b93b4af4e8d79b53d205589a0e1cd8fb5440c2"
+      "bytes": 2960,
+      "sha256": "a801981cd374e6adeef70d269aa411503f746be0ce39f4566711d28ec9df2f15"
     },
     {
       "path": "branding/dist/linux/hicolor/256x256/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 95311,
-      "sha256": "25727268410d0ee0aa1c47bcdf6ff63d3643c335a373069faa3e025dc97312af"
+      "bytes": 5709,
+      "sha256": "80fc604055b8698c2c7db0c9564c8faf993b29af72d84337af593be88387a6ae"
     },
     {
       "path": "branding/dist/linux/hicolor/512x512/apps/online.p2nd.ctfd-dabadaba-scrawl.png",
-      "bytes": 258240,
-      "sha256": "baab5905973124509ee666dbeeb3a1f8e36c02486544534de860bf9d2b020379"
+      "bytes": 12016,
+      "sha256": "f9df39a1aea32afcb36314d94a88fbac8264ffda7cef74a76f8607a1e05bda34"
+    },
+    {
+      "path": "branding/dist/linux/hicolor/scalable/apps/online.p2nd.ctfd-dabadaba-scrawl.svg",
+      "bytes": 697,
+      "sha256": "d10d99f01bcb0a7935d058de55e2ea0f7bf82e5d27b7fd4f08b415579b296a50"
     },
     {
       "path": "branding/dist/linux/online.p2nd.ctfd-dabadaba-scrawl.desktop",
       "bytes": 286,
       "sha256": "c7249d0c0ab6e05237dc572e5b810ea78a16d062fd5af1e70f2078851d849c0e"
     }
-  ]
+  ],
+  "artwork": {
+    "path": "branding/source/ctfd-dabadaba-scrawl-logo.svg",
+    "format": "SVG",
+    "sha256": "d10d99f01bcb0a7935d058de55e2ea0f7bf82e5d27b7fd4f08b415579b296a50"
+  }
 }

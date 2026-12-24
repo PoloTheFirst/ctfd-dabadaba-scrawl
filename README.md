@@ -5,14 +5,12 @@
 <p align="center"><strong>Save a CTFd event as a local archive with readable filenames.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/source-1.0.9--dev.1-80435c" alt="Unreleased 1.0.9-dev.1">
+  <img src="https://img.shields.io/badge/source-1.0.9-80435c" alt="Version 1.0.9">
   <img src="https://img.shields.io/badge/desktop-Qt-795244" alt="Desktop Qt">
   <img src="https://img.shields.io/badge/CTFd_API-v1-826331" alt="Ctfd api v1">
 </p>
 
-<p align="center"><a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8"><strong>Latest v1.0.8</strong></a> · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
-
-<p align="center"><sub>Unreleased source · 1.0.9-dev.1</sub></p>
+<p align="center"><a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9"><strong>Latest v1.0.9</strong></a> · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
 
 ## Features
 
@@ -55,11 +53,19 @@ Check how titles become local filenames and how the exporter handles non-Latin c
 
 ## Quick start
 
+The left pane holds the export form. Track progress, saved challenges and activity on the right. Scrawl remembers the competition URL, folder and destination on this device. Check those fields before starting. **Forget inputs** clears the form and keeps your existing exports and keyring entries.
+
 1. Pick the package for your operating system and verify its checksum.
 2. Choose an empty output folder for a permitted event export.
 3. Check the resulting index and filenames before sharing any material.
 
 Keep a previous export intact until the new one has been checked. Use a fresh directory if an export stops early.
+
+### Resume or clear a form
+
+Scrawl remembers the competition URL, folder name and destination in `last-export.json` in the app’s settings folder. Portable installations keep this file beside their other settings. A restart returns to incremental sync. Check the destination and press **Start Crawl** to run an export.
+
+Use **Forget inputs** to clear this form on a shared computer. This leaves the archive and any OS keyring entry intact. Use **Clear Saved** with the original URL selected to remove a saved key. URL queries, fragments, API keys and the overwrite choice stay out of the form file.
 
 ## Documentation
 

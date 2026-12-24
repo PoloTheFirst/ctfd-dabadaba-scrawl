@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -156,3 +157,142 @@ def test_gui_end_to_end_crawl_and_secret_redaction(qt_app: QApplication, tmp_pat
         cdn_srv.shutdown()
         ctfd_srv.server_close()
         cdn_srv.server_close()
+
+
+def test_cancel_requests_a_stop_before_a_worker_runs(qt_app: QApplication) -> None:
+    window = MainWindow(keyring_store=_MemoryOnlyKeyring())
+    try:
+        window._cancel_event = threading.Event()
+        window._set_running_state(True)
+        window.cancel_button.click()
+        qt_app.processEvents()
+        assert window._cancel_event.is_set()
+        assert not window.cancel_button.isEnabled()
+        assert window._thread is None
+    finally:
+        window.close()
+
+
+def test_clean_export_preview_and_cancelled_confirmation_keep_existing_folder(
+    qt_app: QApplication, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from PySide6.QtWidgets import QMessageBox
+
+    window = MainWindow(keyring_store=_MemoryOnlyKeyring())
+    try:
+        window.path_input.setText(str(tmp_path))
+        window.folder_input.setText("Demo")
+        assert "Create Demo/README.md" in window.destination_hint.text()
+        assert not list(tmp_path.iterdir())
+        (tmp_path / "Demo").mkdir()
+        index = tmp_path / "Demo/README.md"
+        index.write_text("old")
+        window.api_key_input.setText(VALID_CREDENTIAL)
+        window.url_input.setText("https://example.invalid")
+        window.overwrite_radio.click()
+        assert "Replace entire folder" in window.destination_hint.text()
+
+        def decline(dialog):
+            assert dialog.defaultButton() == dialog.button(QMessageBox.StandardButton.Cancel)
+            assert "Demo" in dialog.text()
+            return QMessageBox.StandardButton.Cancel
+
+        monkeypatch.setattr(QMessageBox, "exec", decline)
+        assert not window.start_crawl()
+        assert window._thread is None
+        assert index.read_text() == "old"
+        assert VALID_CREDENTIAL not in window.destination_hint.text()
+    finally:
+        window.close()
+
+
+@pytest.mark.parametrize("closing", [False, True])
+def test_cancel_in_flight_before_first_response_preserves_existing_export(
+    qt_app: QApplication, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, closing: bool
+) -> None:
+    from PySide6.QtWidgets import QMessageBox
+
+    from ctfd_scrawl.ctfd_client import CrawlCancelledError, CTFdClient
+
+    started = threading.Event()
+
+    def wait_for_cancel(client):
+        started.set()
+        assert client._cancel_event.wait(timeout=5)
+        raise CrawlCancelledError
+
+    monkeypatch.setattr(CTFdClient, "list_challenges", wait_for_cancel)
+    monkeypatch.setattr(QMessageBox, "exec", lambda self: QMessageBox.StandardButton.Yes)
+    root = tmp_path / "Old"
+    root.mkdir()
+    index = root / "README.md"
+    index.write_text("original")
+    window = MainWindow(keyring_store=_MemoryOnlyKeyring())
+    try:
+        window.show()
+        window.path_input.setText(str(tmp_path))
+        window.folder_input.setText("Old")
+        window.api_key_input.setText(VALID_CREDENTIAL)
+        window.url_input.setText("https://example.invalid")
+        window.overwrite_radio.click()
+        assert window.start_crawl()
+        assert _spin_until(qt_app, started.is_set)
+        assert index.read_text() == "original"
+        if closing:
+            assert not window.close()
+        else:
+            window.cancel_button.click()
+        assert _spin_until(qt_app, lambda: window._thread is None and window.isVisible() != closing)
+        assert window.start_button.isEnabled() and not window.cancel_button.isEnabled()
+        assert window.banner.severity == "warn"
+        assert "unchanged" in window.banner.text and window.progress_bar.maximum() == 100
+        assert window._cancel_event is None and window._active_secret == ""
+        assert index.read_text() == "original" and list(tmp_path.iterdir()) == [root]
+    finally:
+        window.close()
+
+
+def test_compact_banner_preserves_field_spacing_in_both_themes(qt_app: QApplication) -> None:
+    window = MainWindow(keyring_store=_MemoryOnlyKeyring())
+    try:
+        window.resize(960, 640)
+        window.show()
+        window.banner.show_message("info", "Local preview")
+        for theme in ("parchment", "mahogany"):
+            window.apply_theme(theme)
+            qt_app.processEvents()
+            for upper, lower in (
+                (window.folder_input, window.path_input),
+                (window.path_input, window.api_key_input),
+            ):
+                bottom = upper.mapTo(window, QPoint(0, upper.height())).y()
+                top = lower.mapTo(window, QPoint(0, 0)).y()
+                assert top - bottom >= 4
+            assert window.start_button.height() >= 36
+    finally:
+        window.close()
+
+
+def test_theme_roles_keep_keyboard_focus_and_readable_progress(qt_app: QApplication) -> None:
+    from ctfd_scrawl.gui.theme import build_stylesheet, load_theme_tokens
+
+    window = MainWindow(keyring_store=_MemoryOnlyKeyring())
+    try:
+        window.show()
+        for name in ("parchment", "mahogany"):
+            window.apply_theme(name)
+            tokens = load_theme_tokens(name)
+            sheet = build_stylesheet(tokens)
+            assert tokens["buttonRadius"] in sheet
+            assert tokens["inputRadius"] in sheet
+            assert tokens["bodyFont"] in sheet
+            window.folder_input.setFocus()
+            qt_app.processEvents()
+            assert window.focusWidget() is window.folder_input
+            window._on_progress_updated(0, 0, "Preparing")
+            assert window.status_label.text() == "Preparing"
+            window._on_progress_updated(3, 5, "Writing")
+            assert window.progress_bar.value() == 3
+            assert "%" in window.progress_bar.format()
+    finally:
+        window.close()

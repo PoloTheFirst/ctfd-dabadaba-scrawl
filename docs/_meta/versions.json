@@ -200,7 +200,27 @@
       },
       "authorable": true,
       "evidence": "Unreleased development checkpoint. Show both desktop themes and link to the local export preview. Keep the preview separate from the network export."
+    },
+    {
+      "id": "1.0.9",
+      "versionName": "1.0.9",
+      "versionCode": 1000900,
+      "root": "docs/history/app/v1.0.9",
+      "documentKey": "app-1.0.9-code1000900",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
+      "authorable": true,
+      "evidence": "Scrawl remembers the competition, folder name and destination. Reopening the app restores those fields in incremental mode and waits for you to start."
     }
   ],
-  "current": "1.0.9-dev.1"
+  "current": "1.0.9"
 }

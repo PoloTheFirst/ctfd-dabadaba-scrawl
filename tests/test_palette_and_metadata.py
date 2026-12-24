@@ -33,13 +33,13 @@ def _contrast_ratio(fg: str, bg: str) -> float:
 
 def test_version_parity_across_code_and_manifests() -> None:
     version_txt = (REPO_ROOT / "version.txt").read_text(encoding="utf-8").strip()
-    assert version_txt == __version__ == "1.0.9-dev.1"
-    assert __version_code__ == 1000801
+    assert version_txt == __version__ == "1.0.9"
+    assert __version_code__ == 1000900
 
     versions_meta = json.loads((REPO_ROOT / "docs/_meta/versions.json").read_text(encoding="utf-8"))
-    assert versions_meta["current"] == "1.0.9-dev.1"
-    current_row = next(v for v in versions_meta["versions"] if v["id"] == "1.0.9-dev.1")
-    assert current_row["versionCode"] == 1000801
+    assert versions_meta["current"] == "1.0.9"
+    current_row = next(v for v in versions_meta["versions"] if v["id"] == "1.0.9")
+    assert current_row["versionCode"] == 1000900
 
 
 def test_sophie_palette_wcag_aa_contrast_in_both_themes() -> None:
@@ -89,3 +89,9 @@ def test_desktop_entry_and_logo_icon_manifest_integrity() -> None:
             assert icon.width() == icon.height()
             found_sizes.add(icon.width())
     assert found_sizes == expected_sizes
+
+    scalable = f"branding/dist/linux/hicolor/scalable/apps/{APP_ID}.svg"
+    artwork = manifest["artwork"]
+    assert scalable in {asset["path"] for asset in manifest["assets"]}
+    assert (REPO_ROOT / scalable).read_bytes() == (REPO_ROOT / artwork["path"]).read_bytes()
+    assert hashlib.sha256((REPO_ROOT / scalable).read_bytes()).hexdigest() == artwork["sha256"]

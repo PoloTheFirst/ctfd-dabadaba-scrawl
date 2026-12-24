@@ -5,6 +5,7 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -40,8 +41,9 @@ class FirstRunDialog(QDialog):
         self._result_prefs: AppPreferences | None = None
 
         self.setWindowTitle(f"{APP_NAME} — First-Run Setup · v{__version__} ({__version_code__})")
-        self.setMinimumSize(620, 380)
-        self.resize(660, 400)
+        self.setObjectName("SetupDialog")
+        self.setMinimumSize(660, 430)
+        self.resize(780, 466)
 
         root = QVBoxLayout(self)
         root.setContentsMargins(18, 16, 18, 16)
@@ -54,7 +56,7 @@ class FirstRunDialog(QDialog):
 
         self.subtitle_label = QLabel(
             "Configure your default challenge archive folder and preferences. "
-            "You can skip setup now and revisit it anytime via Preferences.",
+            "You can return to Setup at any time.",
             self,
         )
         self.subtitle_label.setObjectName("MutedText")
@@ -62,7 +64,24 @@ class FirstRunDialog(QDialog):
         root.addWidget(self.subtitle_label)
 
         self.stack = QStackedWidget(self)
-        root.addWidget(self.stack, 1)
+        content = QHBoxLayout()
+        content.setSpacing(14)
+        rail = QFrame(self)
+        rail.setObjectName("StepRail")
+        steps = QVBoxLayout(rail)
+        steps.setContentsMargins(12, 18, 12, 18)
+        self.step_labels = []
+        for number, text in enumerate(("Destination", "Preferences", "Review"), 1):
+            label = QLabel(f"{number}   {text}", rail)
+            label.setObjectName("StepLabel")
+            self.step_labels.append(label)
+            steps.addWidget(label)
+        steps.addStretch()
+        content.addWidget(rail)
+        content.addWidget(self.stack, 1)
+        root.addLayout(content, 1)
+        self.stack.currentChanged.connect(self._show_step)
+        self._show_step(0)
 
         # Page 0: Archive storage folder
         page0 = QFrame(self.stack)
@@ -128,13 +147,14 @@ class FirstRunDialog(QDialog):
         p2_layout = QVBoxLayout(page2)
         p2_layout.setContentsMargins(16, 14, 16, 14)
         p2_layout.setSpacing(10)
-        p2_title = QLabel("Step 3 of 3 — Summary & Finish", page2)
+        p2_title = QLabel("Review settings", page2)
         p2_title.setObjectName("SectionTitle")
         p2_layout.addWidget(p2_title)
 
         self.summary_label = QLabel("", page2)
         self.summary_label.setObjectName("MonoPreview")
         self.summary_label.setWordWrap(True)
+        self.summary_label.setTextFormat(Qt.TextFormat.PlainText)
         p2_layout.addWidget(self.summary_label)
         p2_layout.addStretch(1)
         self.stack.addWidget(page2)
@@ -156,6 +176,12 @@ class FirstRunDialog(QDialog):
         self.next_button.clicked.connect(self._on_next_or_finish)
         btn_row.addWidget(self.next_button)
         root.addLayout(btn_row)
+
+    def _show_step(self, current: int) -> None:
+        for index, label in enumerate(self.step_labels):
+            label.setProperty("current", index == current)
+            label.style().unpolish(label)
+            label.style().polish(label)
 
     @property
     def result_preferences(self) -> AppPreferences | None:

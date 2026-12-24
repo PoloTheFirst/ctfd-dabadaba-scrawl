@@ -92,6 +92,26 @@
       "sha256": "1387479d62c90502548a019b8ce37836b4b8cd1bf4fd4bfc32b120878e2de740",
       "bytes": 1443,
       "note": "Verbatim changelog preserved when preparing the next development patch."
+    },
+    {
+      "path": "docs/prompts/v1.0.9/01-release.md",
+      "originalPath": "docs/prompts/v1.0.9/01-release.md",
+      "version": "1.0.9",
+      "category": "governance",
+      "kind": "prompt",
+      "frozen": true,
+      "sha256": "3bece21b0df3f7035a49ed494f69ee3ee4b03c2afe9317dc28e675dcb0e5ff65",
+      "note": "Public desktop release brief."
+    },
+    {
+      "path": "docs/prompts/v1.0.9/INDEX.md",
+      "originalPath": "docs/prompts/v1.0.9/INDEX.md",
+      "version": "current-source",
+      "category": "governance",
+      "kind": "guide",
+      "frozen": false,
+      "sha256": "b0a877308d2857c36019bb699d07943d546c5dc4ec1f901c2a5ff24dc76d0c63",
+      "note": "Version prompt index."
     }
   ],
   "moves": []

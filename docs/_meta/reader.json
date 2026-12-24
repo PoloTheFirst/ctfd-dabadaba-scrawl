@@ -1,51 +1,42 @@
 {
   "project": "CTFd Dabadaba Scrawl",
-  "tag": "v1.0.8",
-  "title": "v1.0.8",
+  "tag": "v1.0.9",
+  "title": "v1.0.9",
   "repository": "https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl",
-  "commit": "373af4b8dbfdaaf5d8a53de64882e3fc0ccd499a",
+  "commit": "v1.0.9",
   "downloads": [
     {
-      "name": "ctfd-dabadaba-scrawl-1.0.8-1-any.pkg.tar.zst",
-      "size": 540004
+      "name": "ctfd-dabadaba-scrawl-1.0.9-1-any.pkg.tar.zst"
     },
     {
-      "name": "ctfd-dabadaba-scrawl-1.0.8-linux-amd64.deb",
-      "size": 77632182
+      "name": "ctfd-dabadaba-scrawl-1.0.9-linux-amd64.deb"
     },
     {
-      "name": "ctfd-dabadaba-scrawl-1.0.8-linux-x86_64.rpm",
-      "size": 80118798
+      "name": "ctfd-dabadaba-scrawl-1.0.9-linux-x86_64.rpm"
     },
     {
-      "name": "ctfd-dabadaba-scrawl-1.0.8-win-x64-setup.exe",
-      "size": 31721652
+      "name": "ctfd-dabadaba-scrawl-1.0.9-win-x64-setup.exe"
     },
     {
-      "name": "ctfd-dabadaba-scrawl-1.0.8-win-x64.msi",
-      "size": 35295409
+      "name": "ctfd-dabadaba-scrawl-1.0.9-win-x64.msi"
     },
     {
-      "name": "ctfd-dabadaba-scrawl-1.0.8-windows-x64-portable.zip",
-      "size": 45162394
+      "name": "ctfd-dabadaba-scrawl-1.0.9-windows-x64-portable.zip"
     },
     {
-      "name": "ctfd_dabadaba_scrawl-1.0.8-py3-none-any.whl",
-      "size": 307245
+      "name": "ctfd_dabadaba_scrawl-1.0.9-py3-none-any.whl"
     },
     {
-      "name": "ctfd_dabadaba_scrawl-1.0.8.tar.gz",
-      "size": 822243
+      "name": "ctfd_dabadaba_scrawl-1.0.9.tar.gz"
     },
     {
-      "name": "SHA256SUMS",
-      "size": 890
+      "name": "SHA256SUMS"
     }
   ],
-  "summary": "The desktop window shows the seven-digit build code. Linux and Windows downloads are on the same release page.",
+  "summary": "Scrawl remembers the competition, folder name and destination. Reopening the app restores those fields in incremental mode and waits for you to start.",
   "steps": [
     "Pick the package for your operating system and verify its checksum.",
-    "Choose an empty output folder for a permitted event export.",
+    "Review the restored competition, folder and destination. Choose **Forget inputs** to clear the form or **Start Crawl** to begin.",
     "Check the resulting index and filenames before sharing any material."
   ],
   "recovery": "Keep a previous export intact until the new one has been checked. Use a fresh directory if an export stops early.",

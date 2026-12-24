@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.9-dev.1](../README.md)
+[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.9](../README.md)
 
 ## Start here
 
@@ -35,6 +35,7 @@
 - [docs/maintainers/templates/handoff.md](maintainers/templates/handoff.md)
 - [docs/maintainers/templates/prompt.md](maintainers/templates/prompt.md)
 - [docs/maintainers/templates/report.md](maintainers/templates/report.md)
+- [docs/prompts/v1.0.9/INDEX.md](prompts/v1.0.9/INDEX.md)
 
 </details>
 
@@ -95,6 +96,6 @@ Update the release record in `docs/_meta/reader.json` after verifying GitHub Lat
 Use the stable tag alone as the release title. Put the project name and summary in the body. Check a proposed title first, then check the actual GitHub record after publication.
 
 ```sh
-python3 tools/docs/release_title.py --tag v1.0.8 --title v1.0.8
+python3 tools/docs/release_title.py --tag v1.0.9 --title v1.0.9
 gh api repos/{owner}/{repo}/releases/latest | python3 tools/docs/release_title.py --json
 ```
