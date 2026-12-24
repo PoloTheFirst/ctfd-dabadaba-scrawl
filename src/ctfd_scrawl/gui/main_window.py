@@ -5,24 +5,25 @@ from __future__ import annotations
 import json
 import re
 import threading
+from html import escape
+from itertools import pairwise
 from pathlib import Path
 
-from PySide6.QtCore import QFileDevice, QIODevice, QSaveFile, Qt, QThread, QTimer
+from PySide6.QtCore import QFileDevice, QIODevice, QSaveFile, QSize, Qt, QThread, QTimer
 from PySide6.QtGui import (
     QCloseEvent,
     QIcon,
     QKeySequence,
     QPainter,
     QPaintEvent,
-    QPen,
     QResizeEvent,
     QShortcut,
 )
 from PySide6.QtWidgets import (
     QApplication,
+    QBoxLayout,
     QButtonGroup,
     QCheckBox,
-    QComboBox,
     QFileDialog,
     QFrame,
     QGridLayout,
@@ -54,6 +55,7 @@ from ..paths import AppPreferences, RuntimePaths, load_preferences, save_prefere
 from ..secrets import KeyringStore
 from .first_run import FirstRunDialog
 from .theme import (
+    ThemePicker,
     build_qpalette,
     build_stylesheet,
     load_theme_tokens,
@@ -81,20 +83,43 @@ def format_ui_inline_text(raw: str) -> str:
     return _FLAG_TOKEN_RE.sub(lambda m: m.group(1).replace("-", "\u2011"), cleaned)
 
 
-class ThemePicker(QComboBox):
-    """Keep the dropdown indicator visible on both native and styled Qt themes."""
+class PreviewLabel(QLabel):
+    """Keep long paths readable at both ends and the complete text available."""
+
+    def __init__(self, parent: QWidget) -> None:
+        super().__init__(parent)
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+
+    def setText(self, text: str) -> None:
+        super().setText(text)
+        self.setToolTip(f"<qt>{escape(text)}</qt>" if "<" in text else text)
 
     def paintEvent(self, event: QPaintEvent) -> None:
-        super().paintEvent(event)
+        rect = self.contentsRect()
+        metrics = self.fontMetrics()
+        if self.wordWrap():
+            # Prefer a complete, wrapped warning. A long unbroken path or
+            # exception must not grow the banner over the export controls.
+            extent = metrics.boundingRect(rect, Qt.TextFlag.TextWordWrap, self.text())
+            if extent.width() <= rect.width() and extent.height() <= rect.height():
+                super().paintEvent(event)
+                return
+        display = metrics.elidedText(self.text(), Qt.TextElideMode.ElideMiddle, rect.width())
+        if self.hasSelectedText() or display == self.text():
+            super().paintEvent(event)
+            return
         with QPainter(self) as painter:
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-            pen = QPen(self.palette().text().color(), 2)
-            pen.setCapStyle(Qt.PenCapStyle.RoundCap)
-            painter.setPen(pen)
-            x = 15 if self.isRightToLeft() else self.width() - 15
-            y = self.height() // 2
-            painter.drawLine(x - 4, y - 2, x, y + 2)
-            painter.drawLine(x, y + 2, x + 4, y - 2)
+            painter.setPen(self.palette().color(self.foregroundRole()))
+            painter.drawText(rect, self.alignment(), display)
+
+
+class ExportForm(QScrollArea):
+    """Use the live size of the two cards, including theme and font changes."""
+
+    def sizeHint(self) -> QSize:
+        content = self.widget()
+        return content.sizeHint() if content is not None else super().sizeHint()
 
 
 class StatusBanner(QFrame):
@@ -110,18 +135,18 @@ class StatusBanner(QFrame):
         layout.setContentsMargins(12, 8, 12, 8)
         layout.setSpacing(10)
 
-        self._badge = QLabel("[INFO]", self)
+        self._badge = QLabel("Notice", self)
         self._badge.setStyleSheet("font-weight: 700;")
         self._badge.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
 
-        self._message = QLabel("", self)
-        self._message.setTextFormat(Qt.TextFormat.PlainText)
+        self._message = PreviewLabel(self)
         self._message.setWordWrap(True)
-        self._message.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        self._message.setMaximumHeight(64)
 
         self._dismiss = QPushButton("Dismiss", self)
         self._dismiss.setAccessibleName("Dismiss notice")
         self._dismiss.clicked.connect(self.clear_banner)
+        self.setFocusProxy(self._dismiss)
 
         layout.addWidget(self._badge)
         layout.addWidget(self._message, 1)
@@ -147,7 +172,7 @@ class StatusBanner(QFrame):
             return
         self._current_key = key
 
-        labels = {"info": "[NOTICE]", "ok": "[DONE]", "warn": "[WARNING]", "crit": "[ERROR]"}
+        labels = {"info": "Notice", "ok": "Done", "warn": "Warning", "crit": "Error"}
         self._badge.setText(labels[sev])
         self._message.setText(formatted)
         self.setProperty("severity", sev)
@@ -188,7 +213,7 @@ class MainWindow(QMainWindow):
 
         self.setWindowTitle(APP_NAME)
         self.resize(1280, 800)
-        self.setMinimumSize(960, 640)
+        self.setMinimumSize(800, 560)
 
         emblem_path = locate_repo_asset("branding/source/ctfd-dabadaba-scrawl-logo.png")
         if emblem_path is not None:
@@ -222,7 +247,7 @@ class MainWindow(QMainWindow):
         header = QFrame(central)
         header.setObjectName("HeaderBar")
         header_layout = QHBoxLayout(header)
-        header_layout.setContentsMargins(24, 14, 24, 10)
+        self._header_layout = header_layout
         header_layout.setSpacing(12)
 
         if emblem_path is not None:
@@ -232,15 +257,19 @@ class MainWindow(QMainWindow):
 
         title_lbl = QLabel(APP_NAME, header)
         title_lbl.setObjectName("AppTitle")
-        header_layout.addWidget(title_lbl)
+        self._identity = QHBoxLayout()
+        self._identity.addWidget(title_lbl)
 
         self.version_pill = QLabel(f"v{__version__} ({__version_code__})", header)
         self.version_pill.setObjectName("VersionPill")
-        header_layout.addWidget(self.version_pill)
+        self._identity.addWidget(
+            self.version_pill, 0, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft
+        )
+        header_layout.addLayout(self._identity)
 
         header_layout.addStretch(1)
 
-        theme_lbl = QLabel("Theme:", header)
+        theme_lbl = QLabel("Theme", header)
         theme_lbl.setObjectName("MutedText")
         header_layout.addWidget(theme_lbl)
 
@@ -257,99 +286,81 @@ class MainWindow(QMainWindow):
         header_layout.addWidget(self.setup_button)
         root_layout.addWidget(header)
 
-        # Main padded body
         body = QWidget(central)
         body_layout = QVBoxLayout(body)
-        body_layout.setContentsMargins(16, 14, 16, 16)
-        body_layout.setSpacing(12)
         root_layout.addWidget(body, 1)
-
-        # 2. Single status/alert banner
         self.banner = StatusBanner(body)
         body_layout.addWidget(self.banner)
 
-        panes = QHBoxLayout()
-        panes.setSpacing(16)
-        body_layout.addLayout(panes, 1)
-        form = QScrollArea(body)
+        # Keep the export controls reachable even at large system font sizes.
+        form = ExportForm(body)
         form.setObjectName("FormScroll")
         form.setWidgetResizable(True)
+        form.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         form.setFrameShape(QFrame.Shape.NoFrame)
-        form.setMinimumWidth(394)
-        form.setMaximumWidth(496)
-        panes.addWidget(form, 4)
-        results = QVBoxLayout()
-        results.setSpacing(14)
-        panes.addLayout(results, 7)
+        form.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        body_layout.addWidget(form)
+        fields = QWidget()
+        fields.setObjectName("ExportFields")
+        form.setWidget(fields)
+        panes = QHBoxLayout(fields)
+        panes.setContentsMargins(0, 0, 0, 0)
+        panes.setSpacing(12)
 
-        # The form scrolls independently on small displays and at large font sizes.
-        config_card = QFrame(body)
-        config_card.setObjectName("Card")
-        config_outer = QVBoxLayout(config_card)
-        config_outer.setContentsMargins(16, 12, 16, 14)
-        config_outer.setSpacing(10)
+        self._card_layouts: list[QVBoxLayout] = []
+        self._field_grids: list[QGridLayout] = []
 
-        cfg_heading = QLabel("Export setup", config_card)
-        cfg_heading.setObjectName("SectionTitle")
-        heading = QHBoxLayout()
-        heading.addWidget(cfg_heading, 1)
-        self.forget_button = QPushButton("Forget inputs", config_card)
-        self.forget_button.setObjectName("TextButton")
-        self.forget_button.setToolTip(
-            "Clear the last export form on this device. Saved keys stay in the keyring."
-        )
-        self.forget_button.clicked.connect(self._forget_draft)
-        heading.addWidget(self.forget_button)
-        config_outer.addLayout(heading)
+        def section(number: str, heading: str) -> tuple[QFrame, QGridLayout]:
+            card = QFrame(fields)
+            card.setObjectName("Card")
+            panes.addWidget(card, 1)
+            column = QVBoxLayout(card)
+            self._card_layouts.append(column)
+            column.setSpacing(8)
+            title = QHBoxLayout()
+            ordinal = QLabel(number, card)
+            ordinal.setObjectName("Ordinal")
+            ordinal.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            title.addWidget(ordinal)
+            title.setSpacing(12)
+            caption = QLabel(heading, card)
+            caption.setObjectName("SectionTitle")
+            title.addWidget(caption, 1)
+            column.addLayout(title)
+            controls = QGridLayout()
+            controls.setHorizontalSpacing(8)
+            self._field_grids.append(controls)
+            controls.setColumnStretch(0, 1)
+            column.addLayout(controls)
+            column.addStretch(1)
+            return card, controls
 
-        self.form_hint = QLabel("The URL and destination stay on this device.", config_card)
-        self.form_hint.setObjectName("MutedText")
-        self.form_hint.setWordWrap(True)
-        config_outer.addWidget(self.form_hint)
+        config_card, grid = section("1", "Competition")
+        destination, output = section("2", "Destination")
+        self.source_panel = config_card
+        self.output_panel = destination
 
         def field_label(text: str) -> QLabel:
-            label = QLabel(text, config_card)
+            label = QLabel(text)
             label.setObjectName("FieldLabel")
             return label
 
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(12)
-        grid.setVerticalSpacing(8)
-        grid.setColumnStretch(0, 1)
-
-        # Row 0: Base URL
+        # Competition details
         grid.addWidget(field_label("Competition URL"), 0, 0, 1, 2)
         self.url_input = QLineEdit(config_card)
         self.url_input.setPlaceholderText("https://ctf.example.org")
         self.url_input.textChanged.connect(self._on_url_changed)
         grid.addWidget(self.url_input, 1, 0, 1, 2)
 
-        # Row 1: Normalized API preview
-        self.url_preview_label = QLabel("Enter a competition base URL above.", config_card)
+        # Normalized API preview
+        self.url_preview_label = PreviewLabel(config_card)
+        self.url_preview_label.setText("Enter a competition base URL above.")
         self.url_preview_label.setObjectName("MonoPreview")
-        self.url_preview_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.url_preview_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.url_preview_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        grid.addWidget(self.url_preview_label, 2, 0, 1, 2)
+        grid.addWidget(self.url_preview_label, 6, 0, 1, 2)
 
-        # Row 2: Folder Name
-        grid.addWidget(field_label("Folder name"), 3, 0, 1, 2)
-        self.folder_input = QLineEdit(config_card)
-        self.folder_input.setPlaceholderText("example-ctf-2026")
-        grid.addWidget(self.folder_input, 4, 0, 1, 2)
-
-        # Row 3: Stored Path + native portal Browse button
-        grid.addWidget(field_label("Save to"), 5, 0, 1, 2)
-        self.path_input = QLineEdit(config_card)
-        self.path_input.setText(str(Path.home()))
-        grid.addWidget(self.path_input, 6, 0)
-        self.browse_button = QPushButton("Browse…", config_card)
-        self.browse_button.setMinimumWidth(110)
-        self.browse_button.clicked.connect(self._on_browse_clicked)
-        grid.addWidget(self.browse_button, 6, 1)
-
-        # Row 4: API Key (masked) + show toggle + opt-in keyring
-        grid.addWidget(field_label("API key"), 7, 0, 1, 2)
+        # API Key (masked) + show toggle + opt-in keyring
+        grid.addWidget(field_label("API key"), 2, 0, 1, 2)
         key_row = QHBoxLayout()
         key_row.setSpacing(8)
         self.api_key_input = QLineEdit(config_card)
@@ -359,7 +370,7 @@ class MainWindow(QMainWindow):
 
         self.toggle_key_button = QPushButton("Show", config_card)
         self.toggle_key_button.setCheckable(True)
-        self.toggle_key_button.setMinimumWidth(74)
+        self.toggle_key_button.setMinimumWidth(104)
         self.toggle_key_button.toggled.connect(self._on_toggle_key_visibility)
         key_row.addWidget(self.toggle_key_button)
 
@@ -370,7 +381,8 @@ class MainWindow(QMainWindow):
             self.save_keyring_checkbox.setToolTip(
                 "Disabled in Portable mode (zero OS keyring or Registry writes)."
             )
-        grid.addLayout(key_row, 8, 0, 1, 2)
+        grid.addLayout(key_row, 3, 0, 1, 2)
+        grid.addWidget(field_label("Key storage"), 4, 0, 1, 2)
         key_options = QHBoxLayout()
         key_options.addWidget(self.save_keyring_checkbox)
         key_options.addStretch()
@@ -379,29 +391,43 @@ class MainWindow(QMainWindow):
         self.clear_keyring_button.setObjectName("TextButton")
         self.clear_keyring_button.clicked.connect(self._on_clear_keyring)
         key_options.addWidget(self.clear_keyring_button)
-        grid.addLayout(key_options, 9, 0, 1, 2)
+        grid.addLayout(key_options, 5, 0, 1, 2)
 
-        # Row 5: Sync Behavior
-        grid.addWidget(field_label("Existing files"), 10, 0, 1, 2)
+        # Folder Name
+        output.addWidget(field_label("Folder name"), 0, 0, 1, 2)
+        self.folder_input = QLineEdit(destination)
+        self.folder_input.setPlaceholderText("example-ctf-2026")
+        output.addWidget(self.folder_input, 1, 0, 1, 2)
+
+        # Stored Path + native portal Browse button
+        output.addWidget(field_label("Save to"), 2, 0, 1, 2)
+        self.path_input = QLineEdit(destination)
+        self.path_input.setText(str(Path.home()))
+        output.addWidget(self.path_input, 3, 0)
+        self.browse_button = QPushButton("Browse…", destination)
+        self.browse_button.setMinimumWidth(104)
+        self.browse_button.clicked.connect(self._on_browse_clicked)
+        output.addWidget(self.browse_button, 3, 1)
+
+        # Sync Behavior
+        output.addWidget(field_label("Existing files"), 4, 0, 1, 2)
         sync_row = QHBoxLayout()
-        sync_row.setSpacing(3)
-        self.incremental_radio = QRadioButton("Incremental sync", config_card)
-        self.overwrite_radio = QRadioButton("Clean overwrite", config_card)
+        sync_row.setSpacing(4)
+        self.incremental_radio = QRadioButton("Incremental sync", destination)
+        self.overwrite_radio = QRadioButton("Clean overwrite", destination)
         self.incremental_radio.setToolTip("Refresh README files and keep existing archives")
         self.overwrite_radio.setToolTip("Replace the whole folder after a new export completes")
         self.incremental_radio.setChecked(True)
-        self._sync_group = QButtonGroup(config_card)
+        self._sync_group = QButtonGroup(destination)
         self._sync_group.addButton(self.incremental_radio)
         self._sync_group.addButton(self.overwrite_radio)
         self.incremental_radio.setObjectName("ModeStart")
         self.overwrite_radio.setObjectName("ModeEnd")
         sync_row.addWidget(self.incremental_radio)
         sync_row.addWidget(self.overwrite_radio)
-        self.destination_hint = QLabel(config_card)
+        self.destination_hint = PreviewLabel(destination)
         self.destination_hint.setObjectName("MonoPreview")
-        self.destination_hint.setTextFormat(Qt.TextFormat.PlainText)
-        self.destination_hint.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
-        grid.addWidget(self.destination_hint, 12, 0, 1, 2)
+        output.addWidget(self.destination_hint, 6, 0, 1, 2)
         for field, name in (
             (self.url_input, "CTFd base URL"),
             (self.folder_input, "Folder name"),
@@ -414,22 +440,32 @@ class MainWindow(QMainWindow):
         self.path_input.textChanged.connect(self._update_destination)
         self.overwrite_radio.toggled.connect(self._update_destination)
         self._update_destination()
-        grid.addLayout(sync_row, 11, 0, 1, 2)
+        output.addLayout(sync_row, 5, 0, 1, 2)
 
-        config_outer.addLayout(grid)
-        config_outer.addStretch()
-        form.setWidget(config_card)
+        # Inputs share one focus order across both panels. The file policy
+        # remains an explicit choice, even when a previous draft is loaded.
+        self.form_hint = QLabel("The URL and destination stay on this device.", body)
+        self.form_hint.setObjectName("DraftNote")
+        self.form_hint.setWordWrap(True)
+        self.forget_button = QPushButton("Forget inputs", body)
+        self.forget_button.setObjectName("TextButton")
+        self.forget_button.setToolTip(
+            "Clear the last export form on this device. Saved keys stay in the keyring."
+        )
+        self.forget_button.clicked.connect(self._forget_draft)
+        self._fields = fields
+        for field in (self.url_input, self.api_key_input, self.folder_input, self.path_input):
+            field.setClearButtonEnabled(True)
+        self._form_scroll = form
 
-        # 4. Controls & Progress card
+        # A persistent action row separates editable inputs from the run log.
         progress_card = QFrame(body)
         progress_card.setObjectName("Progress")
         progress_layout = QVBoxLayout(progress_card)
-        progress_layout.setContentsMargins(16, 12, 16, 12)
         progress_layout.setSpacing(8)
-
         ctrl_row = QHBoxLayout()
-        ctrl_row.setSpacing(10)
-        self.start_button = QPushButton("Start Crawl", progress_card)
+        ctrl_row.setSpacing(12)
+        self.start_button = QPushButton("Start crawl", progress_card)
         self.start_button.setObjectName("PrimaryButton")
         self.start_button.setProperty("launch", True)
         self.start_button.setMinimumWidth(142)
@@ -440,18 +476,16 @@ class MainWindow(QMainWindow):
         self.cancel_button.setEnabled(False)
         self.cancel_button.clicked.connect(self.cancel_crawl)
 
-        self.status_label = QLabel("Ready to export", progress_card)
-        self.status_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.status_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.status_label = PreviewLabel(progress_card)
+        self.status_label.setText("Ready to export")
         self.status_label.setObjectName("ProgressTitle")
-        overview = QVBoxLayout()
-        overview.setSpacing(3)
-        self.export_heading = QLabel("Export progress", progress_card)
-        self.export_heading.setObjectName("ProgressHeading")
-        self.export_heading.setTextFormat(Qt.TextFormat.PlainText)
-        overview.addWidget(self.export_heading)
-        overview.addWidget(self.status_label)
-        ctrl_row.addLayout(overview, 1)
+        details = QVBoxLayout()
+        details.setSpacing(0)
+        details.setAlignment(Qt.AlignmentFlag.AlignVCenter)
+        details.addWidget(self.status_label)
+        details.addWidget(self.form_hint)
+        ctrl_row.addLayout(details, 1)
+        ctrl_row.addWidget(self.forget_button)
         ctrl_row.addWidget(self.cancel_button)
         ctrl_row.addWidget(self.start_button)
         progress_layout.addLayout(ctrl_row)
@@ -463,16 +497,17 @@ class MainWindow(QMainWindow):
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         progress_layout.addWidget(self.progress_bar)
-        results.addWidget(progress_card)
+        body_layout.addWidget(progress_card)
 
-        # Keep results and the activity log visible alongside the export form.
-        self.splitter = QSplitter(Qt.Orientation.Vertical, body)
+        # Give results most of the width. The divider is adjustable.
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, body)
         self.splitter.setChildrenCollapsible(False)
+        self.splitter.setHandleWidth(12)
 
         table_card = QFrame(self.splitter)
         table_card.setObjectName("Card")
         table_layout = QVBoxLayout(table_card)
-        table_layout.setContentsMargins(12, 10, 12, 12)
+        self._card_layouts.append(table_layout)
         table_layout.setSpacing(8)
         table_title = QLabel("Challenges", table_card)
         table_title.setObjectName("SectionTitle")
@@ -480,15 +515,18 @@ class MainWindow(QMainWindow):
         table_head.addWidget(table_title)
         self.result_count = QLabel("0", table_card)
         self.result_count.setObjectName("CountBadge")
-        table_head.addWidget(self.result_count)
+        table_head.addWidget(self.result_count, 0, Qt.AlignmentFlag.AlignVCenter)
         table_head.addStretch()
         table_layout.addLayout(table_head)
 
         self.challenge_table = QTableWidget(0, 4, table_card)
         self.challenge_table.setHorizontalHeaderLabels(["Category", "Challenge", "Status", "Files"])
+        self.challenge_table.horizontalHeaderItem(3).setTextAlignment(
+            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        )
         self.challenge_table.setShowGrid(False)
         self.challenge_table.verticalHeader().setDefaultSectionSize(40)
-        self.challenge_table.setAlternatingRowColors(True)
+        self.challenge_table.setAlternatingRowColors(False)
         self.challenge_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.challenge_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.challenge_table.verticalHeader().setVisible(False)
@@ -496,6 +534,7 @@ class MainWindow(QMainWindow):
         self.challenge_table.setWordWrap(False)
 
         header_view = self.challenge_table.horizontalHeader()
+        header_view.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         header_view.setStretchLastSection(False)
         header_view.setMinimumSectionSize(75)
         header_view.setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
@@ -519,7 +558,7 @@ class MainWindow(QMainWindow):
         log_card = QFrame(self.splitter)
         log_card.setObjectName("Card")
         log_layout = QVBoxLayout(log_card)
-        log_layout.setContentsMargins(12, 10, 12, 12)
+        self._card_layouts.append(log_layout)
         log_layout.setSpacing(8)
         log_title = QLabel("Activity", log_card)
         log_title.setObjectName("SectionTitle")
@@ -536,23 +575,62 @@ class MainWindow(QMainWindow):
 
         self.splitter.addWidget(table_card)
         self.splitter.addWidget(log_card)
-        self.splitter.setSizes([380, 170])
-        results.addWidget(self.splitter, 1)
+        table_card.setMinimumWidth(480)
+        log_card.setMinimumWidth(224)
+        self.splitter.setSizes([790, 390])
+        self.splitter.setStretchFactor(0, 1)
+        self.splitter.setStretchFactor(1, 1)
+        body_layout.addWidget(self.splitter, 1)
         self._body_layout = body_layout
-        self._config_layout = config_outer
+        self._ctrl_row = ctrl_row
         self._progress_layout = progress_layout
+        # Follow the on-screen reading order when traversing by keyboard.
+        controls = (
+            self.theme_combo,
+            self.setup_button,
+            self.banner,
+            self.url_input,
+            self.api_key_input,
+            self.toggle_key_button,
+            self.save_keyring_checkbox,
+            self.clear_keyring_button,
+            self.folder_input,
+            self.path_input,
+            self.browse_button,
+            self.incremental_radio,
+            self.overwrite_radio,
+            self.forget_button,
+            self.cancel_button,
+            self.start_button,
+            self.challenge_table,
+            self.log_view,
+        )
+        for left, right in pairwise(controls):
+            QWidget.setTabOrder(left, right)
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
-        # Preserve the gap between adjacent fields even with a visible banner.
         compact = event.size().height() < 720
+        narrow = event.size().width() < 920
         gap = int(self._metrics["compactGap" if compact else "gap"][:-2])
         gutter = int(self._metrics["gutter"][:-2])
+        self._header_layout.setContentsMargins(gutter, gap, gutter, 0)
+        flow = QBoxLayout.Direction
+        self._identity.setDirection(flow.TopToBottom if narrow else flow.LeftToRight)
+        self._identity.setSpacing(0 if narrow else 12)
         self._body_layout.setSpacing(gap)
         self._body_layout.setContentsMargins(gutter, gap, gutter, gap)
-        self._config_layout.setContentsMargins(gutter + 4, gap + 6, gutter + 4, gap + 6)
-        self._config_layout.setSpacing(int(self._metrics["compactGap"][:-2]))
-        self._progress_layout.setContentsMargins(gutter + 6, gap + 6, gutter + 6, gap + 6)
+        for grid in self._field_grids:
+            grid.setVerticalSpacing(4 if compact else 8)
+        # Publish child layout sizes before the scroll area is measured.
+        for layout in self._card_layouts:
+            layout.setContentsMargins(gutter, gap, gutter, gap)
+            layout.activate()
+        self._fields.layout().activate()
+        self._ctrl_row.setSpacing(8 if narrow else 12)
+        self._progress_layout.setContentsMargins(gutter, 8, gutter, 8)
+        # A short window can scroll the form while keeping run controls pinned.
+        self._form_scroll.updateGeometry()
 
     def _update_destination(self) -> None:
         folder = self.folder_input.text().strip()
@@ -569,7 +647,6 @@ class MainWindow(QMainWindow):
                 hint = f"Replace entire folder · {plan['folder']}"
             else:
                 hint = f"Keep archives · Update {plan['index']}"
-        self.destination_hint.setToolTip(hint)
         self.destination_hint.setAccessibleName(hint)
         self.destination_hint.setText(hint)
 
@@ -907,7 +984,8 @@ class MainWindow(QMainWindow):
     def _on_progress_updated(self, done: int, total: int, status: str) -> None:
         if self._cancel_event is not None and self._cancel_event.is_set():
             return
-        self.status_label.setText(format_ui_inline_text(redact_secret(status, self._active_secret)))
+        text = format_ui_inline_text(redact_secret(status, self._active_secret))
+        self.status_label.setText(text)
         if total <= 0:
             if self.style().styleHint(QStyle.StyleHint.SH_Widget_Animate, None, self):
                 self.progress_bar.setRange(0, 0)

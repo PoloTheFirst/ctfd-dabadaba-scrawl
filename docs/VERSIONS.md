@@ -19,4 +19,4 @@ Compare source versions, build codes and their supporting records.
 | 1.0.8 | 1000800 | False | Header VersionPill and FirstRunDialog display v1.0.8 (1000800); headless PySide6, linters, and governance gates pass. |
 | 1.0.9-dev.1 | 1000801 | True | Unreleased development checkpoint. Show both desktop themes and link to the local export preview. Keep the preview separate from the network export. |
 | 1.0.9 | 1000900 | False | Published v1.0.9 at 937e83ec54 |
-| 1.0.10-dev.1 | 1000901 | True | Unreleased. The version display plan and the packaging request now have matching index entries. |
+| 1.0.10-dev.1 | 1000901 | True | Unreleased. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log. |

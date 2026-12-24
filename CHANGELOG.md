@@ -1,8 +1,8 @@
 ## v1.0.10-dev.1 (2026-12-24)
 
-# Check the desktop version plan
+# Set up an export and follow its progress
 
-Unreleased development build. The version display plan and the packaging request now have matching index entries.
+Unreleased development build. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log.
 
 Release details
 ---------------
@@ -13,10 +13,13 @@ Release details
 
 ### Changed
 
+- Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log.
 - The archive indexes show versions and build codes together.
 
 ### Fixed
 
+- Aligned the two columns and action buttons. Setup now wraps long folder names and keeps navigation within reach in a small window.
+- Restored the theme picker arrow and kept field previews readable at larger display scales.
 - The version display plan and the packaging request now have matching index entries.
 
 ### Removed
@@ -25,10 +28,12 @@ Release details
 
 ### Tests
 
+- Check the 960 × 640 and 1280 × 800 layouts in both themes, then restore and forget a draft. Test cancellation and credential redaction against the local fixtures.
 - Check archive membership, status, build codes and the original file digests.
 
 ### Verified
 
+- All 122 offline tests passed. Checked layout and controls in both themes at 100%, 125%, 150% and 200% scaling.
 - The v1.0.9 changelog matches the tagged file byte for byte.
 
 ### Known limitations

@@ -263,7 +263,9 @@ def test_compact_banner_preserves_field_spacing_in_both_themes(qt_app: QApplicat
             qt_app.processEvents()
             for upper, lower in (
                 (window.folder_input, window.path_input),
-                (window.path_input, window.api_key_input),
+                (window.url_input, window.api_key_input),
+                (window.path_input, window.overwrite_radio),
+                (window.api_key_input, window.save_keyring_checkbox),
             ):
                 bottom = upper.mapTo(window, QPoint(0, upper.height())).y()
                 top = lower.mapTo(window, QPoint(0, 0)).y()
@@ -296,3 +298,33 @@ def test_theme_roles_keep_keyboard_focus_and_readable_progress(qt_app: QApplicat
             assert "%" in window.progress_bar.format()
     finally:
         window.close()
+
+
+@pytest.mark.parametrize("theme", ["parchment", "mahogany"])
+@pytest.mark.parametrize(("width", "height"), [(960, 640), (1280, 800)])
+def test_export_workspace_layout(qt_app: QApplication, theme: str, width: int, height: int) -> None:
+    window = MainWindow(keyring_store=_MemoryOnlyKeyring())
+    try:
+        window.resize(width, height)
+        window.apply_theme(theme)
+        window.show()
+        qt_app.processEvents()
+
+        def origin(widget):
+            return widget.mapTo(window, QPoint(0, 0))
+
+        assert origin(window.folder_input).x() > origin(window.url_input).x() + window.url_input.width()
+        assert origin(window.url_input).y() == origin(window.folder_input).y()
+        assert origin(window.api_key_input).y() == origin(window.path_input).y()
+        assert origin(window.log_view).x() > origin(window.challenge_table).x()
+        assert window._form_scroll.verticalScrollBar().maximum() == 0
+        assert window._form_scroll.horizontalScrollBar().maximum() == 0
+        assert not window._form_scroll.isAncestorOf(window.cancel_button)
+        window.banner.show_message("warn", "Check the destination before starting.")
+        qt_app.processEvents()
+        for widget in (window.start_button, window.cancel_button, window.forget_button, window.log_view):
+            assert window.rect().contains(widget.mapTo(window, widget.rect().bottomRight()))
+        assert window.api_key_input.echoMode() == QLineEdit.EchoMode.Password
+    finally:
+        window.close()
+        qt_app.processEvents()

@@ -6,9 +6,9 @@ import tempfile
 from pathlib import Path
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QTextOption
 from PySide6.QtWidgets import (
     QCheckBox,
-    QComboBox,
     QDialog,
     QFileDialog,
     QFrame,
@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMessageBox,
+    QPlainTextEdit,
     QPushButton,
     QStackedWidget,
     QVBoxLayout,
@@ -24,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from .. import APP_NAME, __version__, __version_code__
 from ..paths import AppPreferences, RuntimePaths
+from .theme import ThemePicker, build_qpalette, build_stylesheet, load_theme_tokens, resolve_effective_theme
 
 
 class FirstRunDialog(QDialog):
@@ -42,44 +44,48 @@ class FirstRunDialog(QDialog):
 
         self.setWindowTitle(f"{APP_NAME} — First-Run Setup · v{__version__} ({__version_code__})")
         self.setObjectName("SetupDialog")
-        self.setMinimumSize(660, 430)
-        self.resize(780, 466)
+        if parent is None:
+            tokens = load_theme_tokens(resolve_effective_theme(current_prefs.theme))
+            self.setPalette(build_qpalette(tokens))
+            self.setStyleSheet(build_stylesheet(tokens))
+        self.setMinimumSize(480, 424)
+        self.resize(648, 460)
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(18, 16, 18, 16)
+        root.setContentsMargins(20, 18, 20, 18)
         root.setSpacing(12)
 
-        mode_label = "Portable Mode (isolated folder)" if runtime_paths.portable else "Standard Mode"
-        self.header_label = QLabel(f"Welcome to {APP_NAME} ({mode_label})", self)
+        mode_label = "Portable setup" if runtime_paths.portable else "Desktop setup"
+        heading = QVBoxLayout()
+        heading.setSpacing(4)
+        self.header_label = QLabel(f"Set up {APP_NAME}", self)
         self.header_label.setObjectName("AppTitle")
-        root.addWidget(self.header_label)
+        heading.addWidget(self.header_label)
 
         self.subtitle_label = QLabel(
-            "Configure your default challenge archive folder and preferences. "
-            "You can return to Setup at any time.",
+            f"{mode_label} · You can change these settings later.",
             self,
         )
         self.subtitle_label.setObjectName("MutedText")
         self.subtitle_label.setWordWrap(True)
-        root.addWidget(self.subtitle_label)
+        heading.addWidget(self.subtitle_label)
+        root.addLayout(heading)
 
         self.stack = QStackedWidget(self)
-        content = QHBoxLayout()
-        content.setSpacing(14)
         rail = QFrame(self)
         rail.setObjectName("StepRail")
-        steps = QVBoxLayout(rail)
-        steps.setContentsMargins(12, 18, 12, 18)
+        steps = QHBoxLayout(rail)
+        steps.setContentsMargins(4, 4, 4, 4)
+        steps.setSpacing(4)
         self.step_labels = []
         for number, text in enumerate(("Destination", "Preferences", "Review"), 1):
             label = QLabel(f"{number}   {text}", rail)
             label.setObjectName("StepLabel")
             self.step_labels.append(label)
-            steps.addWidget(label)
-        steps.addStretch()
-        content.addWidget(rail)
-        content.addWidget(self.stack, 1)
-        root.addLayout(content, 1)
+            label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            steps.addWidget(label, 1)
+        root.addWidget(rail)
+        root.addWidget(self.stack, 1)
         self.stack.currentChanged.connect(self._show_step)
         self._show_step(0)
 
@@ -87,26 +93,33 @@ class FirstRunDialog(QDialog):
         page0 = QFrame(self.stack)
         page0.setObjectName("Card")
         p0_layout = QVBoxLayout(page0)
-        p0_layout.setContentsMargins(16, 14, 16, 14)
-        p0_layout.setSpacing(10)
-        p0_title = QLabel("Step 1 of 3 — Default Archive Output Folder", page0)
+        p0_layout.setContentsMargins(20, 16, 20, 16)
+        p0_layout.setSpacing(12)
+        p0_title = QLabel("Default archive folder", page0)
         p0_title.setObjectName("SectionTitle")
         p0_layout.addWidget(p0_title)
         p0_desc = QLabel(
-            "Choose the parent directory where downloaded CTFd competition archives are saved.",
+            "Choose a location for your competition folders.",
             page0,
         )
         p0_desc.setWordWrap(True)
         p0_layout.addWidget(p0_desc)
 
         dir_row = QHBoxLayout()
+        dir_row.setSpacing(8)
         default_dir = current_prefs.default_archive_dir or str(runtime_paths.default_archive_dir)
         self.archive_dir_input = QLineEdit(default_dir, page0)
+        self.archive_dir_input.setAccessibleName(p0_title.text())
+        p0_title.setBuddy(self.archive_dir_input)
         self.browse_button = QPushButton("Browse…", page0)
         self.browse_button.clicked.connect(self._on_browse)
         dir_row.addWidget(self.archive_dir_input, 1)
         dir_row.addWidget(self.browse_button)
         p0_layout.addLayout(dir_row)
+        destination_hint = QLabel("You can choose a different location for each export.", page0)
+        destination_hint.setObjectName("MutedText")
+        destination_hint.setWordWrap(True)
+        p0_layout.addWidget(destination_hint)
         p0_layout.addStretch(1)
         self.stack.addWidget(page0)
 
@@ -114,22 +127,35 @@ class FirstRunDialog(QDialog):
         page1 = QFrame(self.stack)
         page1.setObjectName("Card")
         p1_layout = QVBoxLayout(page1)
-        p1_layout.setContentsMargins(16, 14, 16, 14)
+        p1_layout.setContentsMargins(20, 16, 20, 16)
         p1_layout.setSpacing(10)
-        p1_title = QLabel("Step 2 of 3 — Filename Sanitization & Theme", page1)
+        p1_title = QLabel("Filenames and theme", page1)
         p1_title.setObjectName("SectionTitle")
         p1_layout.addWidget(p1_title)
 
         self.reversible_checkbox = QCheckBox(
-            "Enable reversible Linux / Windows / Discord bijective filename transliteration (Recommended)",
+            "Use reversible filenames",
             page1,
         )
         self.reversible_checkbox.setChecked(current_prefs.reversible_transliteration)
-        p1_layout.addWidget(self.reversible_checkbox)
+        p1_layout.addWidget(self.reversible_checkbox, 0, Qt.AlignmentFlag.AlignLeft)
+        explanation = QLabel(
+            "Recommended for sharing archives across Linux, Windows and Discord. "
+            "You can recover the original names.",
+            page1,
+        )
+        explanation.setWordWrap(True)
+        explanation.setObjectName("MutedText")
+        self.reversible_checkbox.setAccessibleDescription(explanation.text())
+        p1_layout.addWidget(explanation)
 
         theme_row = QHBoxLayout()
-        theme_row.addWidget(QLabel("Default Theme:", page1))
-        self.theme_combo = QComboBox(page1)
+        theme_row.setSpacing(12)
+        theme_label = QLabel("Default theme", page1)
+        theme_row.addWidget(theme_label)
+        self.theme_combo = ThemePicker(page1)
+        self.theme_combo.setAccessibleName(theme_label.text())
+        theme_label.setBuddy(self.theme_combo)
         self.theme_combo.addItem("System", "system")
         self.theme_combo.addItem("Parchment (Light)", "parchment")
         self.theme_combo.addItem("Mahogany (Dark)", "mahogany")
@@ -145,23 +171,27 @@ class FirstRunDialog(QDialog):
         page2 = QFrame(self.stack)
         page2.setObjectName("Card")
         p2_layout = QVBoxLayout(page2)
-        p2_layout.setContentsMargins(16, 14, 16, 14)
+        p2_layout.setContentsMargins(20, 16, 20, 16)
         p2_layout.setSpacing(10)
         p2_title = QLabel("Review settings", page2)
         p2_title.setObjectName("SectionTitle")
         p2_layout.addWidget(p2_title)
 
-        self.summary_label = QLabel("", page2)
-        self.summary_label.setObjectName("MonoPreview")
-        self.summary_label.setWordWrap(True)
-        self.summary_label.setTextFormat(Qt.TextFormat.PlainText)
-        p2_layout.addWidget(self.summary_label)
-        p2_layout.addStretch(1)
+        # Keep long paths readable and selectable without widening every page.
+        self.summary_view = QPlainTextEdit(page2)
+        self.summary_view.setAccessibleName(p2_title.text())
+        self.summary_view.setObjectName("SetupReview")
+        self.summary_view.setReadOnly(True)
+        self.summary_view.setTabChangesFocus(True)
+        self.summary_view.setWordWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
+        p2_layout.addWidget(self.summary_view, 1)
         self.stack.addWidget(page2)
 
         # Footer controls
         btn_row = QHBoxLayout()
-        self.skip_button = QPushButton("Skip for Now", self)
+        btn_row.setSpacing(8)
+        self.skip_button = QPushButton("Skip for now", self)
+        self.skip_button.setObjectName("TextButton")
         self.skip_button.clicked.connect(self.reject)
         btn_row.addWidget(self.skip_button)
         btn_row.addStretch(1)
@@ -173,6 +203,9 @@ class FirstRunDialog(QDialog):
 
         self.next_button = QPushButton("Next", self)
         self.next_button.setObjectName("PrimaryButton")
+        self.next_button.setMinimumWidth(124)
+        self.back_button.setMinimumWidth(88)
+        self.next_button.setDefault(True)
         self.next_button.clicked.connect(self._on_next_or_finish)
         btn_row.addWidget(self.next_button)
         root.addLayout(btn_row)
@@ -226,18 +259,16 @@ class FirstRunDialog(QDialog):
     def _sync_buttons(self) -> None:
         idx = self.stack.currentIndex()
         self.back_button.setEnabled(idx > 0)
-        self.next_button.setText("Finish && Save" if idx == 2 else "Next")
+        self.next_button.setText("Save settings" if idx == 2 else "Next")
         if idx == 2:
             mode_text = (
-                "Portable (writes strictly inside application directory)"
-                if self._paths.portable
-                else "Installed (OS user config)"
+                "Portable (application folder)" if self._paths.portable else "Installed (user profile)"
             )
-            self.summary_label.setText(
+            self.summary_view.setPlainText(
                 f"Mode: {mode_text}\n"
                 f"Config file: {self._paths.config_file}\n"
                 f"Archive folder: {self.archive_dir_input.text().strip()}\n"
-                f"Reversible transliteration: {'Enabled' if self.reversible_checkbox.isChecked() else 'Minimal'}\n"
+                f"Reversible filenames: {'Enabled' if self.reversible_checkbox.isChecked() else 'Minimal'}\n"
                 f"Theme: {self.theme_combo.currentText()}"
             )
 

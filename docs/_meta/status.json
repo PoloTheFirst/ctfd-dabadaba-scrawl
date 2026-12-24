@@ -4,7 +4,7 @@
   "facts": [
     {
       "subject": "Unreleased 1.0.10-dev.1",
-      "value": "Build 1000901. The version display plan and the packaging request now have matching index entries. [Published v1.0.9](history/v1.0.9/CHANGELOG.md)."
+      "value": "Build 1000901. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log. [Published v1.0.9](history/v1.0.9/CHANGELOG.md)."
     },
     {
       "subject": "Release source",

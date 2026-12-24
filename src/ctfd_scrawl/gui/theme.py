@@ -9,9 +9,26 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor, QGuiApplication, QPalette
+from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPaintEvent, QPalette, QPen
+from PySide6.QtWidgets import QComboBox
 
 _REF_RE = re.compile(r"^\{([^}]+)\}$")
+
+
+class ThemePicker(QComboBox):
+    """Keep the dropdown indicator visible on both native and styled Qt themes."""
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        super().paintEvent(event)
+        with QPainter(self) as painter:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            pen = QPen(self.palette().text().color(), 2)
+            pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+            painter.setPen(pen)
+            x = 15 if self.isRightToLeft() else self.width() - 15
+            y = self.height() // 2
+            painter.drawLine(x - 4, y - 2, x, y + 2)
+            painter.drawLine(x, y + 2, x + 4, y - 2)
 
 
 def locate_repo_asset(relative_path: str) -> Path | None:
@@ -143,11 +160,12 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
     }}
     QFrame#StepRail {{
         background-color: {tokens["paperSunken"]};
-        border-radius: 18px;
+        border-radius: 24px;
     }}
     QLabel#StepLabel {{
         color: {tokens["inkMuted"]};
-        padding: 12px 16px;
+        padding: 0 8px;
+        min-height: 40px;
         border-radius: 20px;
     }}
     QLabel#StepLabel[current="true"], QLabel#CountBadge {{
@@ -163,11 +181,11 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         color: {tokens["ink"]};
         font-size: 13px;
         font-weight: 600;
-        padding-top: 6px;
+        padding: 0;
     }}
     QLabel#AppTitle {{
         font-family: "{tokens["headingFont"]}", "Noto Serif", serif;
-        font-size: 19px;
+        font-size: 21px;
         font-weight: 700;
         color: {tokens["heading"]};
     }}
@@ -175,8 +193,8 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         background-color: {tokens["accentSoft"]};
         color: {tokens["onAccentSoft"]};
         border: 1px solid {tokens["rule"]};
-        border-radius: 14px;
-        padding: 2px 9px;
+        border-radius: 12px;
+        padding: 4px 10px;
         font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 11px;
         font-weight: 600;
@@ -186,40 +204,71 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         border: none;
         border-radius: 24px;
     }}
-    QScrollArea#FormScroll, QScrollArea#FormScroll > QWidget#qt_scrollarea_viewport {{
+    QWidget#ExportFields, QScrollArea#FormScroll, QScrollArea#FormScroll > QWidget#qt_scrollarea_viewport {{
         background: transparent;
     }}
     QFrame#Progress {{
         background-color: {tokens["accentSoft"]};
-        border-radius: 24px;
+        border-radius: 18px;
     }}
     QLabel#ProgressTitle {{
         color: {tokens["onAccentSoft"]};
-        font-size: 14px;
-    }}
-    QLabel#ProgressHeading {{
-        color: {tokens["onAccentSoft"]};
-        font-size: 20px;
+        font-size: 17px;
         font-weight: 600;
     }}
-    QSplitter::handle {{
-        height: 12px;
+    QLabel#DraftNote {{
+        color: {tokens["onAccentSoft"]};
+        font-size: 13px;
+    }}
+    QLabel#Ordinal {{
+        min-width: 30px;
+        min-height: 30px;
+        border-radius: 15px;
+        background-color: {tokens["accentSoft"]};
+        color: {tokens["onAccentSoft"]};
+        font-weight: bold;
+    }}
+    QFrame#Progress QPushButton#TextButton {{
         background: transparent;
+        color: {tokens["onAccentSoft"]};
+    }}
+    QFrame#Progress QPushButton#TextButton:hover {{
+        color: {tokens["onAccentSoft"]};
+        background: {tokens["accentSoft"]};
+        text-decoration: underline;
+    }}
+    QSplitter::handle {{
+        width: 12px;
+        background: transparent;
+    }}
+    QSplitter::handle:hover {{
+        background: {tokens["accentSoft"]};
+        border-radius: 6px;
     }}
     QLabel#SectionTitle {{
         font-family: "{tokens["headingFont"]}", "Noto Serif", serif;
-        font-size: 19px;
+        font-size: 21px;
         font-weight: 700;
         color: {tokens["heading"]};
     }}
     QLabel#MutedText {{
         color: {tokens["inkMuted"]};
-        font-size: 12px;
+        font-size: 13px;
     }}
-    QLabel#MonoPreview {{
+    QLabel#MonoPreview, QPlainTextEdit#SetupReview {{
         font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 12px;
         color: {tokens["inkMuted"]};
+    }}
+    QPlainTextEdit#SetupReview {{
+        color: {tokens["ink"]};
+        background: {tokens["paper"]};
+        border: 2px solid transparent;
+        border-radius: {tokens["buttonRadius"]};
+        padding: 6px 8px;
+    }}
+    QPlainTextEdit#SetupReview:focus {{
+        border-color: {tokens["accent"]};
     }}
     QLineEdit, QComboBox {{
         background-color: {tokens["paper"]};
@@ -228,6 +277,17 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         border-radius: 12px;
         padding: 8px 12px;
         min-height: 22px;
+    }}
+    QLineEdit {{
+        placeholder-text-color: {tokens["inkMuted"]};
+    }}
+    QComboBox QAbstractItemView {{
+        color: {tokens["ink"]};
+        background-color: {tokens["paperRaised"]};
+        selection-background-color: {tokens["accentSoft"]};
+        selection-color: {tokens["onAccentSoft"]};
+        border: 1px solid {tokens["ruleStrong"]};
+        padding: 4px;
     }}
     QComboBox::drop-down {{
         width: 24px;
@@ -239,50 +299,42 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         border: 2px solid {tokens["accent"]};
         padding: 7px 11px;
     }}
-    QPushButton {{
-        background-color: {tokens["paperSunken"]};
-        color: {tokens["ink"]};
-        border: 1px solid {tokens["ruleStrong"]};
-        border-radius: 18px;
+    QPushButton, QRadioButton, QCheckBox {{
+        min-height: 24px;
+        border: 2px solid transparent;
+        border-radius: 20px;
         padding: 6px 14px;
-        min-height: 22px;
-        font-weight: 500;
+    }}
+    QPushButton {{
+        background-color: {tokens["accentSoft"]};
+        color: {tokens["onAccentSoft"]};
+        font-weight: 600;
     }}
     QPushButton#TextButton {{
         background: transparent;
         color: {tokens["accent"]};
-        border-color: transparent;
+        padding: 6px 10px;
     }}
-    QPushButton#TextButton:focus {{
-        border: 2px solid {tokens["accent"]};
-    }}
-    QPushButton#TextButton:hover, QPushButton:hover {{
+    QPushButton#TextButton:hover {{
         background-color: {tokens["accentSoft"]};
         color: {tokens["onAccentSoft"]};
     }}
-    QPushButton:focus {{
-        border: 2px solid {tokens["accent"]};
-        padding: 5px 13px;
+    QPushButton:checked, QPushButton:hover {{
+        background-color: {tokens["accent"]};
+        color: {tokens["onAccent"]};
     }}
     QRadioButton, QCheckBox {{
         background-color: {tokens["paperSunken"]};
         color: {tokens["ink"]};
-        border: 2px solid transparent;
-        border-radius: {tokens["buttonRadius"]};
-        min-height: 24px;
-        padding: 4px 10px;
+        padding: 6px 12px;
+        spacing: 8px;
     }}
     QRadioButton:checked, QCheckBox:checked {{
         background-color: {tokens["accentSoft"]};
         color: {tokens["onAccentSoft"]};
-        border-radius: 18px;
     }}
-    QRadioButton:focus, QCheckBox:focus {{
-        border-color: {tokens["accent"]};
-    }}
-    QRadioButton#ModeStart, QRadioButton#ModeEnd {{
-        min-height: 30px;
-        padding: 6px 10px;
+    QRadioButton:hover, QCheckBox:hover {{
+        border-color: {tokens["ruleStrong"]};
     }}
     QRadioButton#ModeStart:!checked {{
         border-top-right-radius: 4px;
@@ -292,63 +344,84 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         border-top-left-radius: 4px;
         border-bottom-left-radius: 4px;
     }}
-    QRadioButton::indicator, QCheckBox::indicator {{
+    QRadioButton::indicator {{
         width: 14px;
         height: 14px;
         border: 2px solid {tokens["inkMuted"]};
-        border-radius: 5px;
+        border-radius: 9px;
     }}
-    QRadioButton::indicator {{ border-radius: 9px; }}
-    QRadioButton::indicator:checked, QCheckBox::indicator:checked {{
+    QRadioButton::indicator:checked {{
         background: {tokens["accent"]};
         border: 2px solid {tokens["onAccentSoft"]};
     }}
-    QPushButton#PrimaryButton {{
-        border-radius: 18px;
-        background-color: {tokens["accent"]};
-        color: {tokens["onAccent"]};
-        border: 1px solid {tokens["accent"]};
-        font-weight: 600;
+    QCheckBox::indicator {{
+        width: 18px;
+        height: 18px;
     }}
-    QPushButton#PrimaryButton[launch="true"] {{ min-height: 34px; border-radius: 24px; }}
-    QPushButton#PrimaryButton:hover {{
+    QCheckBox::indicator:unchecked {{
+        border: 2px solid {tokens["inkMuted"]};
+        border-radius: 4px;
+        width: 14px;
+        height: 14px;
+    }}
+    QFrame#Progress QPushButton {{
+        min-height: 32px;
+        border-radius: 24px;
+    }}
+    QFrame#Progress QPushButton:enabled {{
+        background-color: {tokens["paperRaised"]};
+        color: {tokens["ink"]};
+    }}
+    QFrame#Progress QPushButton:enabled:hover {{
         background-color: {tokens["onAccentSoft"]};
         color: {tokens["accentSoft"]};
     }}
-    QPushButton#PrimaryButton:pressed {{ border-radius: 12px; }}
-    QPushButton#PrimaryButton:focus {{
-        border: 2px solid {tokens["onAccent"]};
-        padding: 5px 13px;
+    QFrame#Progress QPushButton#PrimaryButton:enabled, QPushButton#PrimaryButton {{
+        background-color: {tokens["accent"]};
+        color: {tokens["onAccent"]};
     }}
-    QPushButton#PrimaryButton:disabled, QPushButton:disabled {{
+    QFrame#Progress QPushButton#PrimaryButton:enabled:hover, QPushButton#PrimaryButton:hover {{
+        background-color: {tokens["onAccentSoft"]};
+        color: {tokens["accentSoft"]};
+    }}
+    QPushButton:pressed, QFrame#Progress QPushButton:pressed {{
+        border-radius: {tokens["buttonRadius"]};
+    }}
+    QPushButton#PrimaryButton:disabled, QPushButton:disabled, QCheckBox:disabled, QRadioButton:disabled {{
         background-color: {tokens["paperSunken"]};
         color: {tokens["inkMuted"]};
-        border: 1px solid {tokens["rule"]};
+        border-color: {tokens["rule"]};
     }}
-    QTableWidget:focus, QPlainTextEdit:focus, QTextEdit:focus {{
+    QPushButton:focus, QRadioButton:focus, QCheckBox:focus {{
+        border-color: {tokens["accent"]};
+    }}
+    QPushButton#PrimaryButton:focus, QPushButton:focus:checked, QPushButton:focus:hover {{
+        border-color: {tokens["ink"]};
+    }}
+    QTableWidget:focus, QPlainTextEdit#ActivityLog:focus, QTextEdit:focus {{
         border: 2px solid {tokens["accent"]};
     }}
     QProgressBar {{
         background-color: {tokens["paperSunken"]};
-        border: 1px solid {tokens["rule"]};
+        border: 2px solid transparent;
         border-radius: {tokens["inputRadius"]};
         text-align: center;
         color: {tokens["ink"]};
-        min-height: 10px;
-        max-height: 10px;
+        min-height: 6px;
+        max-height: 6px;
         font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 12px;
     }}
     QProgressBar::chunk {{
         background-color: {tokens["accent"]};
-        border-radius: 5px;
+        border-radius: 3px;
     }}
     QTableWidget {{
         background-color: {tokens["paperRaised"]};
         alternate-background-color: {tokens["paperSunken"]};
         color: {tokens["ink"]};
         gridline-color: {tokens["rule"]};
-        border: 1px solid {tokens["rule"]};
+        border: 2px solid transparent;
         border-radius: {tokens["inputRadius"]};
         selection-background-color: {tokens["accentSoft"]};
         selection-color: {tokens["onAccentSoft"]};
@@ -359,13 +432,14 @@ def build_stylesheet(tokens: dict[str, str]) -> str:
         border: none;
         border-bottom: 1px solid {tokens["rule"]};
         border-right: none;
-        padding: 9px 10px;
+        padding: 7px 6px;
         font-weight: 600;
     }}
     QPlainTextEdit#ActivityLog {{
-        background-color: {tokens["paperSunken"]};
+        placeholder-text-color: {tokens["inkMuted"]};
+        background-color: {tokens["paperRaised"]};
         color: {tokens["ink"]};
-        border: 1px solid {tokens["rule"]};
+        border: 2px solid transparent;
         border-radius: {tokens["inputRadius"]};
         font-family: "{tokens["monoFont"]}", "Noto Sans Mono", monospace;
         font-size: 12px;

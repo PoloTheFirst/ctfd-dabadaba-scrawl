@@ -10,7 +10,7 @@
 
 ### Resume an export form
 
-Scrawl keeps the last competition base URL, folder name and destination in `last-export.json` in its settings folder. It strips credentials, query parameters and fragments. A restored form starts in **Incremental sync** and waits for **Start Crawl**. If the destination is unavailable, select another folder.
+Scrawl keeps the last competition base URL, folder name and destination in `last-export.json` in its settings folder. It strips credentials, query parameters and fragments. A restored form starts in **Incremental sync** and waits for **Start crawl**. If the destination is unavailable, select another folder.
 
 **Forget inputs** clears this file and resets the form. **Clear Saved** manages the separate operating system keyring entry. Neither action deletes exported files.
 

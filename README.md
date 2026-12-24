@@ -53,7 +53,9 @@ Check how titles become local filenames and how the exporter handles non-Latin c
 
 ## Quick start
 
-The left pane holds the export form. Track progress, saved challenges and activity on the right. Scrawl remembers the competition URL, folder and destination on this device. Check those fields before starting. **Forget inputs** clears the form and keeps your existing exports and keyring entries.
+In the development build, enter the event URL and API key under **Competition**. Check the folder, parent directory and file policy under **Destination**. Select **Start crawl** and follow the results beside **Activity**. Drag the divider to give the table or log more room.
+
+Scrawl remembers the event URL, folder and destination on this device. **Forget inputs** clears that form and keeps existing exports and keyring entries.
 
 1. Pick the package for your operating system and verify its checksum.
 2. Choose an empty output folder for a permitted event export.
@@ -63,7 +65,7 @@ Keep a previous export intact until the new one has been checked. Use a fresh di
 
 ### Resume or clear a form
 
-Scrawl remembers the competition URL, folder name and destination in `last-export.json` in the app’s settings folder. Portable installations keep this file beside their other settings. A restart returns to incremental sync. Check the destination and press **Start Crawl** to run an export.
+Scrawl remembers the competition URL, folder name and destination in `last-export.json` in the app’s settings folder. Portable installations keep this file beside their other settings. A restart returns to incremental sync. Check the destination and press **Start crawl** to run an export.
 
 Use **Forget inputs** to clear this form on a shared computer. This leaves the archive and any OS keyring entry intact. Use **Clear Saved** with the original URL selected to remove a saved key. URL queries, fragments, API keys and the overwrite choice stay out of the form file.
 

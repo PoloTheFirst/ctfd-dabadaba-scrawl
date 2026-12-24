@@ -47,7 +47,7 @@ Reviewed 2026-12-24 (Asia/Hong_Kong).
 
 ### Unreleased 1.0.10-dev.1
 
-Build 1000901. The version display plan and the packaging request now have matching index entries. [Published v1.0.9](history/v1.0.9/CHANGELOG.md).
+Build 1000901. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log. [Published v1.0.9](history/v1.0.9/CHANGELOG.md).
 
 ### Release source
 
