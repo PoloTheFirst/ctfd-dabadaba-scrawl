@@ -18,7 +18,24 @@ def stable_code(version):
     return major * 1_000_000 + minor * 10_000 + patch * 100
 
 
+def version_code(version):
+    stable, separator, dev = version.partition("-dev.")
+    code = stable_code(stable)
+    if not separator:
+        return code
+    if not re.fullmatch(r"[1-9][0-9]?", dev) or code <= 100 - int(dev):
+        raise ValueError("Expected a development build between 1 and 99")
+    return code - 100 + int(dev)
+
+
 class ReleaseTests(unittest.TestCase):
+    def test_development_code(self):
+        self.assertEqual(version_code("1.1.5-dev.1"), 1010401)
+        self.assertEqual(version_code("1.1.5-dev.99"), 1010499)
+        for invalid in ["1.1.5-dev.0", "1.1.5-dev.01", "1.1.5-dev.100", "1.1.5-rc.1"]:
+            with self.subTest(value=invalid), self.assertRaises(ValueError):
+                version_code(invalid)
+
     def test_code_boundaries(self):
         self.assertEqual(stable_code("1.10.2"), 1100200)
         for invalid in ["01.0.1", "1.99.0", "1.0.99", "2100.0.0", "1.0"]:
@@ -27,7 +44,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_current_release(self):
         version = (ROOT / "version.txt").read_text().strip()
-        code = stable_code(version)
+        code = version_code(version)
         registry = json.loads((ROOT / "docs/_meta/versions.json").read_bytes())
         self.assertEqual(registry["current"], version)
         rows = [v for v in registry["versions"] if v["id"] == version]

@@ -312,6 +312,10 @@ def refresh(check=False):
                     errors.append("Stale index: " + rel)
             else:
                 write(rel, content)
+    if check and not errors:
+        from check_layout import verify
+
+        verify(ROOT)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.8](../README.md)
+[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.9-dev.1](../README.md)
 
 Compare source versions, build codes and their supporting records.
 
@@ -16,4 +16,5 @@ Compare source versions, build codes and their supporting records.
 | 1.0.5 | 1000500 | False | Git tag v1.0.5 at 6b59004. |
 | 1.0.6 | 1000600 | False | WiX GeneratedDir resolution and auto-published full multi-OS release. |
 | 1.0.7 | 1000700 | True | Configured release identity. |
-| 1.0.8 | 1000800 | True | Header VersionPill and FirstRunDialog display v1.0.8 (1000800); headless PySide6, linters, and governance gates pass. |
+| 1.0.8 | 1000800 | False | Header VersionPill and FirstRunDialog display v1.0.8 (1000800); headless PySide6, linters, and governance gates pass. |
+| 1.0.9-dev.1 | 1000801 | True | Unreleased development checkpoint. Show both desktop themes and link to the local export preview. Keep the preview separate from the network export. |

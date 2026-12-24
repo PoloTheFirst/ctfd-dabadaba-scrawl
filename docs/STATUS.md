@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.8](../README.md)
+[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.9-dev.1](../README.md)
 
 ## v1.0.8
 
@@ -18,7 +18,9 @@ The desktop window shows the seven-digit build code. Linux and Windows downloads
 
 Keep a previous export intact until the new one has been checked. Use a fresh directory if an export stops early.
 
-Source **1.0.8** · Build **1000800**
+Source **1.0.9-dev.1** · Build **1000801**
+
+Unreleased source changes are tracked separately from GitHub Latest. Use the tagged files above to reproduce v1.0.8.
 
 ## Downloads
 
@@ -41,7 +43,11 @@ Source **1.0.8** · Build **1000800**
 <details>
 <summary>Earlier reviews, test scope and outstanding work</summary>
 
-Reviewed 2026-12-13 (Asia/Hong_Kong).
+Reviewed 2026-12-24 (Asia/Hong_Kong).
+
+### Unreleased 1.0.9-dev.1
+
+Build 1000801 tracks development. See the [v1.0.8 archive](history/v1.0.8/CHANGELOG.md) for the published notes.
 
 ### Release identity
 
@@ -57,6 +63,6 @@ Arch .pkg.tar.zst (makepkg/namcap), Debian .deb & RPM .rpm (PyInstaller + nFPM),
 
 ### Next steps
 
-1. Tag v1.0.6 and publish verified cross-platform Linux and Windows release assets under Atelier Cockpit release guidelines.
+1. Verify the current target before selecting a release.
 
 </details>

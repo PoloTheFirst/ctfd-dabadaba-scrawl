@@ -1,7 +1,11 @@
 {
-  "reviewedOn": "2026-12-13",
+  "reviewedOn": "2026-12-24",
   "timeZone": "Asia/Hong_Kong",
   "facts": [
+    {
+      "subject": "Unreleased 1.0.9-dev.1",
+      "value": "Build 1000801 tracks development. See the [v1.0.8 archive](history/v1.0.8/CHANGELOG.md) for the published notes."
+    },
     {
       "subject": "Release identity",
       "value": "1.0.8 / 1000800. Desktop UI displays 7-digit internal version code alongside semver."
@@ -16,6 +20,6 @@
     }
   ],
   "nextSteps": [
-    "Tag v1.0.6 and publish verified cross-platform Linux and Windows release assets under Atelier Cockpit release guidelines."
+    "Verify the current target before selecting a release."
   ]
 }

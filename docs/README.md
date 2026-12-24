@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.8](../README.md)
+[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.9-dev.1](../README.md)
 
 ## Start here
 
@@ -76,6 +76,8 @@
 - [docs/prompts/v1.0.7/INDEX.md](prompts/v1.0.7/INDEX.md)
 - [docs/prompts/v1.0.8/01-v1-0-8-version-code-ui-prompt.md](prompts/v1.0.8/01-v1-0-8-version-code-ui-prompt.md)
 - [docs/prompts/v1.0.8/INDEX.md](prompts/v1.0.8/INDEX.md)
+- [docs/prompts/v1.0.9-dev.1/01-development-checkpoint.md](prompts/v1.0.9-dev.1/01-development-checkpoint.md)
+- [docs/prompts/v1.0.9-dev.1/INDEX.md](prompts/v1.0.9-dev.1/INDEX.md)
 
 </details>
 

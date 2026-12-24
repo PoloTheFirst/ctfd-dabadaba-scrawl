@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-__version__ = "1.0.8"
-__version_code__ = 1000800
+__version__ = "1.0.9-dev.1"
+__version_code__ = 1000801
 APP_ID = "online.p2nd.ctfd-dabadaba-scrawl"
 APP_NAME = "CTFd Dabadaba Scrawl"
 

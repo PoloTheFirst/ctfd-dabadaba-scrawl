@@ -13,9 +13,7 @@ def details(label, text):
 
 def render_pages(outputs, root):
     check_event()
-    data = json.loads(
-        (Path(root) / "docs/_meta/reader.json").read_text(encoding="utf-8")
-    )
+    data = json.loads((Path(root) / "docs/_meta/reader.json").read_text(encoding="utf-8"))
     tag = data["tag"]
     require_title(tag, data["title"])
     base = data["repository"]
@@ -24,17 +22,13 @@ def render_pages(outputs, root):
         raise ValueError("Link the verified stable release in README.md")
     readme = (Path(root) / "README.md").read_text(encoding="utf-8")
     if readme.count('<h1 align="center">') != 1 or readme.count('<td width="50%"') < 4:
-        raise ValueError(
-            "Keep one centered title and two or more side-by-side feature rows"
-        )
+        raise ValueError("Keep one centered title and two or more side-by-side feature rows")
     version = next(
         (Path(root) / p).read_text(encoding="utf-8").strip()
         for p in ("version.txt", "gradle/android-version.txt")
         if (Path(root) / p).is_file()
     )
-    registry = json.loads(
-        (Path(root) / "docs/_meta/versions.json").read_text(encoding="utf-8")
-    )
+    registry = json.loads((Path(root) / "docs/_meta/versions.json").read_text(encoding="utf-8"))
     code = next(v["versionCode"] for v in registry["versions"] if v["id"] == version)
     project = data["project"]
     commit = data["commit"]
@@ -48,9 +42,7 @@ def render_pages(outputs, root):
     }
 
     def page(key, body):
-        links = " · ".join(
-            f'<a href="{k}.md">{v}</a>' for k, v in nav.items() if k != key
-        )
+        links = " · ".join(f'<a href="{k}.md">{v}</a>' for k, v in nav.items() if k != key)
         outputs[f"docs/{key}.md"] = (
             f'<h1 align="center">{project} · {nav[key]}</h1>\n\n'
             f'<p align="center"><a href="../README.md">Home</a> · {links}</p>\n\n'
@@ -113,9 +105,7 @@ def render_pages(outputs, root):
     ]
     actions.append(f"Source **{version}** · Build **{code}**")
     if data.get("preview") == version:
-        actions.append(
-            f"Source **{version}** is a preview. For stable installation, use {tag}."
-        )
+        actions.append(f"Source **{version}** is a preview. For stable installation, use {tag}.")
     elif f"v{version}" != tag:
         actions.append(
             f"Unreleased source changes are tracked separately from GitHub Latest. Use the tagged files above to reproduce {tag}."
@@ -128,9 +118,7 @@ def render_pages(outputs, root):
             )
         actions += ["## Downloads", "\n".join(files)]
     else:
-        actions.append(
-            "This release has no attached packages. Use the tagged files for a source checkout."
-        )
+        actions.append("This release has no attached packages. Use the tagged files for a source checkout.")
     actions += [
         "## Project records",
         "[Working notes](../CHANGELOG.md) · [Version history](VERSIONS.md)",

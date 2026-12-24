@@ -81,6 +81,17 @@
       "frozen": true,
       "sha256": "a470df8f978002e4350961163e4dc0b4657fb1eab39bbd4d0f8733bb6a0df334",
       "note": "Archived v1.0.7 changelog bytes."
+    },
+    {
+      "path": "docs/history/v1.0.8/CHANGELOG.md",
+      "originalPath": "docs/history/v1.0.8/CHANGELOG.md",
+      "version": "1.0.8",
+      "category": "release",
+      "kind": "record",
+      "frozen": true,
+      "sha256": "1387479d62c90502548a019b8ce37836b4b8cd1bf4fd4bfc32b120878e2de740",
+      "bytes": 1443,
+      "note": "Verbatim changelog preserved when preparing the next development patch."
     }
   ],
   "moves": []

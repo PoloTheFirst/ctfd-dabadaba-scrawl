@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
-[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.8](../README.md)
+[GitHub Latest · v1.0.8](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.8) · [Source 1.0.9-dev.1](../README.md)
 
 Find a document by path. The [catalog](_meta/catalog.json) records its exact size and SHA-256.
 
@@ -35,6 +35,7 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/history/app/v1.0.5/release/reports/published-changelog.txt](history/app/v1.0.5/release/reports/published-changelog.txt) | 1.0.5 | release | record |
 | [docs/history/app/v1.0.6/release/reports/previous-changelog.txt](history/app/v1.0.6/release/reports/previous-changelog.txt) | 1.0.6 | release | record |
 | [docs/history/app/v1.0.7/release/reports/previous-changelog.txt](history/app/v1.0.7/release/reports/previous-changelog.txt) | 1.0.7 | release | report |
+| [docs/history/v1.0.8/CHANGELOG.md](history/v1.0.8/CHANGELOG.md) | 1.0.8 | release | record |
 | [docs/maintainers/AUTHORING.md](maintainers/AUTHORING.md) | current-source | governance | guide |
 | [docs/maintainers/CHANGELOG_GUIDELINES.md](maintainers/CHANGELOG_GUIDELINES.md) | current-source | governance | guide |
 | [docs/maintainers/README.md](maintainers/README.md) | current-source | governance | guide |
@@ -58,7 +59,10 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/prompts/v1.0.7/INDEX.md](prompts/v1.0.7/INDEX.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.8/01-v1-0-8-version-code-ui-prompt.md](prompts/v1.0.8/01-v1-0-8-version-code-ui-prompt.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.8/INDEX.md](prompts/v1.0.8/INDEX.md) | current-source | reference | guide |
+| [docs/prompts/v1.0.9-dev.1/01-development-checkpoint.md](prompts/v1.0.9-dev.1/01-development-checkpoint.md) | current-source | reference | guide |
+| [docs/prompts/v1.0.9-dev.1/INDEX.md](prompts/v1.0.9-dev.1/INDEX.md) | current-source | reference | guide |
 | [tools/docs/COPYING](../tools/docs/COPYING) | current-source | governance | guide |
+| [tools/docs/check_layout.py](../tools/docs/check_layout.py) | current-source | governance | guide |
 | [tools/docs/documentation.py](../tools/docs/documentation.py) | current-source | governance | guide |
 | [tools/docs/manage.py](../tools/docs/manage.py) | current-source | governance | guide |
 | [tools/docs/new-document.py](../tools/docs/new-document.py) | current-source | governance | guide |

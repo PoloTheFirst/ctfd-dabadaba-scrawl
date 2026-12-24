@@ -19,8 +19,8 @@ def read_version_identity() -> tuple[str, int, tuple[int, int, int, int]]:
     raw_name = (REPO_ROOT / "version.txt").read_text(encoding="utf-8").strip()
     ver_name, ver_code = version_code.resolve_version(raw_name)
     base = ver_name.split("-", 1)[0]
-    major, minor, patch = (int(part) for part in base.split("."))
-    return ver_name, ver_code, (major, minor, patch, 0)
+    major, minor, _patch = (int(part) for part in base.split("."))
+    return ver_name, ver_code, (major, minor, (ver_code // 100) % 100, ver_code % 100)
 
 
 def check_packaging_parity(ver_name: str, ver_code: int) -> list[str]:
@@ -29,7 +29,7 @@ def check_packaging_parity(ver_name: str, ver_code: int) -> list[str]:
     if pkgbuild.is_file():
         txt = pkgbuild.read_text(encoding="utf-8")
         m = re.search(r"^pkgver=([^\n]+)$", txt, re.M)
-        if not m or m.group(1).strip() != ver_name:
+        if not m or m.group(1).strip() != ver_name.replace("-dev.", "_dev."):
             errors.append(f"PKGBUILD pkgver mismatch (expected {ver_name})")
 
     nfpm = REPO_ROOT / "packaging" / "linux" / "nfpm.yaml"

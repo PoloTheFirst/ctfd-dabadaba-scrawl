@@ -13,9 +13,7 @@ STABLE = re.compile(r"v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}")
 def require_title(tag, title):
     """Compare the raw strings. Even trailing spaces and newlines are significant."""
     if not isinstance(tag, str) or not STABLE.fullmatch(tag) or title != tag:
-        raise ValueError(
-            f"Expected a stable vX.Y.Z tag and identical title, got {tag!r} and {title!r}"
-        )
+        raise ValueError(f"Expected a stable vX.Y.Z tag and identical title, got {tag!r} and {title!r}")
 
 
 def check_payload(data):
@@ -35,20 +33,14 @@ def check_payload(data):
 
 def check_event():
     if os.environ.get("GITHUB_EVENT_NAME") == "release":
-        check_payload(
-            json.loads(
-                Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")
-            )
-        )
+        check_payload(json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag")
     parser.add_argument("--title")
-    parser.add_argument(
-        "--json", action="store_true", help="Read GitHub release JSON from stdin"
-    )
+    parser.add_argument("--json", action="store_true", help="Read GitHub release JSON from stdin")
     args = parser.parse_args()
     try:
         if args.json:

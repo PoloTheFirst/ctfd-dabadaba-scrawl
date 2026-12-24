@@ -2,3 +2,4 @@
 v1.0.7/01-governance-sync-prompt.md e68baedc7078670d3673d5bef0496b6fb0f31427710a744d0a1227502c256852
 v1.0.7/02-polyglot-governance-prompt.md 082319098f3cf64645cbc1a68ad19796acc313757a80c81d5efe41f104dfd2b7
 v1.0.8/01-v1-0-8-version-code-ui-prompt.md 650b05bf74b186a464e5f11699eaaf0869d8310727295aaef22870d4eece393e
+v1.0.9-dev.1/01-development-checkpoint.md d766b9132db4b091c0461525f1dbf774366d84461b19cb99fc69cc9fea5bed52

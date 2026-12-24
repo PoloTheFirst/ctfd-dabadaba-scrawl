@@ -1,10 +1,25 @@
-schema_version: 1
+schema_version: 2
 project:
   id: "ctfd-dabadaba-scrawl"
   name: "CTFd Dabadaba Scrawl"
   lifecycle: active
   confidentiality: public
   github: "PoloTheFirst/ctfd-dabadaba-scrawl"
+  expected_branch: main
+maintenance:
+  profile: atelier-universe
+  cadence: standard
+  release_track: stable
+  purpose: ctf
+  docs_synced_version: "1.0.9-dev.1"
+  standards:
+    backend: python
+    icon: docs/ui/ctfd-dabadaba-scrawl-logo.png
+    design_system: material-3-expressive
+    agent_surface: cli
+    lint_profile: strict
+  components:
+    - {id: desktop, surface: app, version_rule: lockstep}
 blueprint:
   version: "1.11.0"
   archetype: "desktop-and-local-daemons"
