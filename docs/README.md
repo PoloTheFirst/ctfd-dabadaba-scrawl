@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.9](../README.md)
+[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.10-dev.1](../README.md)
 
 ## Start here
 
@@ -35,6 +35,7 @@
 - [docs/maintainers/templates/handoff.md](maintainers/templates/handoff.md)
 - [docs/maintainers/templates/prompt.md](maintainers/templates/prompt.md)
 - [docs/maintainers/templates/report.md](maintainers/templates/report.md)
+- [docs/prompts/v1.0.10-dev.1/INDEX.md](prompts/v1.0.10-dev.1/INDEX.md)
 - [docs/prompts/v1.0.9/INDEX.md](prompts/v1.0.9/INDEX.md)
 
 </details>

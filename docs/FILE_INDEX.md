@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 
-[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.9](../README.md)
+[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.10-dev.1](../README.md)
 
 Find a document by path. The [catalog](_meta/catalog.json) records its exact size and SHA-256.
 
@@ -36,6 +36,7 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/history/app/v1.0.6/release/reports/previous-changelog.txt](history/app/v1.0.6/release/reports/previous-changelog.txt) | 1.0.6 | release | record |
 | [docs/history/app/v1.0.7/release/reports/previous-changelog.txt](history/app/v1.0.7/release/reports/previous-changelog.txt) | 1.0.7 | release | report |
 | [docs/history/v1.0.8/CHANGELOG.md](history/v1.0.8/CHANGELOG.md) | 1.0.8 | release | record |
+| [docs/history/v1.0.9/CHANGELOG.md](history/v1.0.9/CHANGELOG.md) | 1.0.9 | release | report |
 | [docs/maintainers/AUTHORING.md](maintainers/AUTHORING.md) | current-source | governance | guide |
 | [docs/maintainers/CHANGELOG_GUIDELINES.md](maintainers/CHANGELOG_GUIDELINES.md) | current-source | governance | guide |
 | [docs/maintainers/README.md](maintainers/README.md) | current-source | governance | guide |
@@ -54,6 +55,8 @@ Find a document by path. The [catalog](_meta/catalog.json) records its exact siz
 | [docs/prompts/INDEX.md](prompts/INDEX.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.0/INDEX.md](prompts/v1.0.0/INDEX.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.0/PLAN_packaging_v1.0.0.md](prompts/v1.0.0/PLAN_packaging_v1.0.0.md) | current-source | reference | guide |
+| [docs/prompts/v1.0.10-dev.1/01-documentation-audit.md](prompts/v1.0.10-dev.1/01-documentation-audit.md) | 1.0.10-dev.1 | governance | prompt |
+| [docs/prompts/v1.0.10-dev.1/INDEX.md](prompts/v1.0.10-dev.1/INDEX.md) | current-source | governance | guide |
 | [docs/prompts/v1.0.7/01-governance-sync-prompt.md](prompts/v1.0.7/01-governance-sync-prompt.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.7/02-polyglot-governance-prompt.md](prompts/v1.0.7/02-polyglot-governance-prompt.md) | current-source | reference | guide |
 | [docs/prompts/v1.0.7/INDEX.md](prompts/v1.0.7/INDEX.md) | current-source | reference | guide |

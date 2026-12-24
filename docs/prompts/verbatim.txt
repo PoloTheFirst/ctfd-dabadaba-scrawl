@@ -4,3 +4,4 @@ v1.0.7/02-polyglot-governance-prompt.md 082319098f3cf64645cbc1a68ad19796acc31375
 v1.0.8/01-v1-0-8-version-code-ui-prompt.md 650b05bf74b186a464e5f11699eaaf0869d8310727295aaef22870d4eece393e
 v1.0.9-dev.1/01-development-checkpoint.md d766b9132db4b091c0461525f1dbf774366d84461b19cb99fc69cc9fea5bed52
 v1.0.9/01-release.md 3bece21b0df3f7035a49ed494f69ee3ee4b03c2afe9317dc28e675dcb0e5ff65
+v1.0.10-dev.1/01-documentation-audit.md 03ee7469618930ef86f9a8d64e985e7abd856e025daeaa200f71ef59d7f80e55

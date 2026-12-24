@@ -2,7 +2,7 @@
 
 <p align="center"><a href="../README.md">Home</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="FILE_INDEX.md">Files</a></p>
 
-[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.9](../README.md)
+[GitHub Latest · v1.0.9](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9) · [Source 1.0.10-dev.1](../README.md)
 
 Compare source versions, build codes and their supporting records.
 
@@ -18,4 +18,5 @@ Compare source versions, build codes and their supporting records.
 | 1.0.7 | 1000700 | True | Configured release identity. |
 | 1.0.8 | 1000800 | False | Header VersionPill and FirstRunDialog display v1.0.8 (1000800); headless PySide6, linters, and governance gates pass. |
 | 1.0.9-dev.1 | 1000801 | True | Unreleased development checkpoint. Show both desktop themes and link to the local export preview. Keep the preview separate from the network export. |
-| 1.0.9 | 1000900 | True | Scrawl remembers the competition, folder name and destination. Reopening the app restores those fields in incremental mode and waits for you to start. |
+| 1.0.9 | 1000900 | False | Published v1.0.9 at 937e83ec54 |
+| 1.0.10-dev.1 | 1000901 | True | Unreleased. The version display plan and the packaging request now have matching index entries. |

@@ -205,7 +205,7 @@
       "id": "1.0.9",
       "versionName": "1.0.9",
       "versionCode": 1000900,
-      "root": "docs/history/app/v1.0.9",
+      "root": "docs/history/v1.0.9",
       "documentKey": "app-1.0.9-code1000900",
       "documentTrack": "app",
       "documentCategories": {
@@ -218,9 +218,29 @@
         "release": "release",
         "publication": "publication"
       },
+      "authorable": false,
+      "evidence": "Published v1.0.9 at 937e83ec54"
+    },
+    {
+      "id": "1.0.10-dev.1",
+      "versionName": "1.0.10-dev.1",
+      "versionCode": 1000901,
+      "root": "docs/history/app/v1.0.10-dev.1",
+      "documentKey": "app-1.0.10-dev.1-code1000901",
+      "documentTrack": "app",
+      "documentCategories": {
+        "development": "development",
+        "authentication": "authentication",
+        "documentation": "documentation",
+        "policies": "policies",
+        "qa": "qa",
+        "bugfix": "bugfix",
+        "release": "release",
+        "publication": "publication"
+      },
       "authorable": true,
-      "evidence": "Scrawl remembers the competition, folder name and destination. Reopening the app restores those fields in incremental mode and waits for you to start."
+      "evidence": "Unreleased. The version display plan and the packaging request now have matching index entries."
     }
   ],
-  "current": "1.0.9"
+  "current": "1.0.10-dev.1"
 }

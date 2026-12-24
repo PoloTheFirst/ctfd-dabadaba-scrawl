@@ -1,38 +1,38 @@
-## v1.0.9 (2026-12-24)
+## v1.0.10-dev.1 (2026-12-24)
 
-# Resume the last export form
+# Check the desktop version plan
 
-Scrawl remembers the competition, folder name and destination. Reopening the app restores those fields in incremental mode and waits for you to start.
+Unreleased development build. The version display plan and the packaging request now have matching index entries.
 
 Release details
 ---------------
 
 ### Added
 
-- Forget inputs clears the local draft without removing any saved keyring entries.
+- [Original v1.0.9 release notes](docs/history/v1.0.9/CHANGELOG.md) are available in the history directory.
 
 ### Changed
 
-- The export form stays beside progress, the challenge list and the activity log.
+- The archive indexes show versions and build codes together.
 
 ### Fixed
 
-- The release guide and current source now point to the same version.
+- The version display plan and the packaging request now have matching index entries.
 
 ### Removed
 
-- No user data or supported commands were removed.
+- No application features were removed.
 
 ### Tests
 
-- Test restart, invalid settings, private input handling, portable storage and the offscreen window.
+- Check archive membership, status, build codes and the original file digests.
 
 ### Verified
 
-- The version registry, source manifests and build code identify v1.0.9.
+- The v1.0.9 changelog matches the tagged file byte for byte.
 
 ### Known limitations
 
-- A saved form excludes API keys, URL queries, fragments and overwrite mode. The OS keyring remains optional.
+- This source is unreleased. The installation guide still covers v1.0.9.
 
-**Version code/name: 1000900 / 1.0.9.**
+**Version code/name: 1000901 / 1.0.10-dev.1.**

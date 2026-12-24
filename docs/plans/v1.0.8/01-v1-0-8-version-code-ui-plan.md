@@ -1,3 +1,13 @@
+---
+project: ctfd-dabadaba-scrawl
+version: "1.0.8"
+internal_code: "1000800"
+kind: plan
+status: completed
+date: "2026-12-13"
+agent: "original author unrecorded"
+---
+
 # v1.0.8 Plan — UI 7-Digit Internal Version Code Parity
 
 - Target: `1.0.8` (`1000800`)

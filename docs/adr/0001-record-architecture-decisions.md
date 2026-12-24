@@ -4,6 +4,8 @@
 
 <p align="center"><a href="../../README.md">CTFd Dabadaba Scrawl</a> · <a href="../README.md">Guides</a> · <a href="../ARCHITECTURE.md">Architecture</a> · <a href="../VERSIONS.md">Versions</a></p>
 
+**Status:** accepted
+
 ## Context
 
 CTFd Dabadaba Scrawl targets CachyOS rolling-release Linux (KDE Plasma 6 / GNOME Wayland) as a public MIT desktop utility that archives CTFd API v1 competitions cleanly across Linux, Windows, and Discord without losing characters or breaking CI determinism.
