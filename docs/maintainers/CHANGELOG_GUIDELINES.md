@@ -1,4 +1,8 @@
-# Changelog guidelines
+<p align="center"><img src="../ui/ctfd-dabadaba-scrawl-logo.png" width="44" height="44" alt="Manuscript with an export arrow"></p>
+
+<h1 align="center">Changelog guidelines</h1>
+
+<p align="center"><a href="../../README.md">CTFd Dabadaba Scrawl</a> · <a href="../README.md">Guides</a> · <a href="README.md">Maintainers</a> · <a href="../STATUS.md">Release guide</a></p>
 
 Keep one release in the root changelog. Record earlier releases in Git tags, release pages and the documentation archive. Use only shipped changes and observed verification results. The first heading names the configured release and its date. Leave a blank line, add a technical headline, then write a conclusion describing the outcome.
 

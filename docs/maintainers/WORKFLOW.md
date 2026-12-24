@@ -1,4 +1,8 @@
-# Maintainer workflow
+<p align="center"><img src="../ui/ctfd-dabadaba-scrawl-logo.png" width="44" height="44" alt="Manuscript with an export arrow"></p>
+
+<h1 align="center">Maintainer workflow</h1>
+
+<p align="center"><a href="../../README.md">CTFd Dabadaba Scrawl</a> · <a href="../README.md">Guides</a> · <a href="README.md">Maintainers</a> · <a href="../STATUS.md">Release guide</a></p>
 
 From the checkout root, review the current facts and pending work in [status](../STATUS.md). Update `docs/_meta/status.json` when verification or the next action changes. Put stable usage instructions in maintained guides and release-specific evidence in the archive.
 

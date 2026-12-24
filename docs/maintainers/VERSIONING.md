@@ -1,4 +1,8 @@
-# Version identity
+<p align="center"><img src="../ui/ctfd-dabadaba-scrawl-logo.png" width="44" height="44" alt="Manuscript with an export arrow"></p>
+
+<h1 align="center">Version identity</h1>
+
+<p align="center"><a href="../../README.md">CTFd Dabadaba Scrawl</a> · <a href="../README.md">Guides</a> · <a href="README.md">Maintainers</a> · <a href="../STATUS.md">Release guide</a></p>
 
 Keep the release name in `version.txt` or the existing Android source `gradle/android-version.txt`. Use `M.m.p` or `M.m.p-dev.N`, with no leading zeroes. Major accepts 0–2099, minor and patch accept 0–98, and N accepts 1–99.
 

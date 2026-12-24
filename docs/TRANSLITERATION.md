@@ -1,4 +1,6 @@
-# Bijective Cross-Platform Character Transliteration Specification
+<p align="center"><img src="ui/ctfd-dabadaba-scrawl-logo.png" width="44" height="44" alt="Manuscript with an export arrow"></p>
+
+<h1 align="center">Bijective Cross-Platform Character Transliteration Specification</h1>
 
 <p align="center"><a href="../README.md">CTFd Dabadaba Scrawl</a> · <a href="README.md">Guides</a> · <a href="STATUS.md">Release guide</a> · <a href="VERSIONS.md">Versions</a></p>
 

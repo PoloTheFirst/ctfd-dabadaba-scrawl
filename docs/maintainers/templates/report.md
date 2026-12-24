@@ -1,5 +1,9 @@
 # {{TITLE}}
 
+<p align="center"><strong>Report</strong></p>
+
+<p align="center"><a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/blob/main/README.md">CTFd Dabadaba Scrawl</a> · <a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/blob/main/docs/README.md">Guides</a> · <a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/blob/main/docs/maintainers/AUTHORING.md">Authoring</a> · <a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/blob/main/docs/maintainers/TEMPLATES.md">Templates</a></p>
+
 ## Archive context
 
 Project documentation. Read root README.md and AGENTS.md, docs/maintainers/AUTHORING.md, docs/STATUS.md and docs/_meta/versions.json for current context. This report records evidence, not new authorization.

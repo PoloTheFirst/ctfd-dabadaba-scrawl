@@ -1,4 +1,8 @@
-# ADR 0001: Desktop Stack and Bijective Transliteration Policy
+<p align="center"><img src="../ui/ctfd-dabadaba-scrawl-logo.png" width="44" height="44" alt="Manuscript with an export arrow"></p>
+
+<h1 align="center">ADR 0001: Desktop Stack and Bijective Transliteration Policy</h1>
+
+<p align="center"><a href="../../README.md">CTFd Dabadaba Scrawl</a> · <a href="../README.md">Guides</a> · <a href="../ARCHITECTURE.md">Architecture</a> · <a href="../VERSIONS.md">Versions</a></p>
 
 ## Context
 
