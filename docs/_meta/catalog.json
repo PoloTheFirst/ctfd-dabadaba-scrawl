@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "4a1cb865f1c1ea35cc43c60c66893cb09e37408a2021521b4ed5b40453bf8bca",
+  "fingerprint": "c1d261b9fb9e5f301ed6b806c84fe4f5679b0ecca3989862f1ca522e32dab897",
   "files": [
     {
       "version": "current-source",
@@ -119,8 +119,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/ARCHITECTURE.md",
-      "sha256": "73bb7620d45ae24706f60779bf5058e152d1ba48a45e8b3351e54a657433b821",
-      "bytes": 4670
+      "sha256": "2418539d3f283ec0b30c27fd9c29ceda30a0d4747ba6dfd2c6c313778e0573c4",
+      "bytes": 4973
     },
     {
       "version": "current-source",

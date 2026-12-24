@@ -21,6 +21,10 @@
 - `src/ctfd_scrawl/gui/` — Atelier Sophie dual-theme (`Parchment` light / `Mahogany` dark / `System`) PySide6 window consuming W3C DTCG `design/tokens.json`, a skippable 3-step First-Run Setup Wizard (`first_run.py`), background `QThread` crawling, and native `xdg-desktop-portal` folder dialogs.
 - `packaging/` — Non-interactive Linux packaging specs (`arch/PKGBUILD`, `linux/nfpm.yaml` + guarded scripts) and Windows CI definitions (`windows/ctfd-scrawl.spec`, `inno/setup.iss`, `wix/{Package,Dialogs}.wxs`, `portable/`), driven from single-source `version.txt` via `packaging/scripts/`.
 
+<p align="center"><a href="ui/export-dark.png"><img src="ui/export-dark.png" width="760" alt="Scrawl export window showing a sample destination and the archived items list"></a></p>
+
+<p align="center"><em>The example folder is Demo. Archived Challenges lists the files written to that folder.</em></p>
+
 ### Output Layout
 
 ```text
