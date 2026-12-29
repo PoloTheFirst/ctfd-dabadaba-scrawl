@@ -10,7 +10,7 @@
   <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/platform.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/platform.svg"><img src="https://img.shields.io/badge/Qt_desktop-fff1dc?style=flat&amp;labelColor=80435c" alt="Qt desktop"></picture></a>
 </p>
 
-<p align="center">Unreleased source · <a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9"><strong>Latest v1.0.9</strong></a> · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
+<p align="center"><a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.9"><strong>Latest v1.0.9</strong></a> · <a href="https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.10-dev.1">Source preview v1.0.10-dev.1</a> · Unreleased as stable · <a href="#quick-start">Quick start</a> · <a href="docs/README.md">Guides</a></p>
 
 ## Features
 

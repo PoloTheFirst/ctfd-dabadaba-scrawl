@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fingerprint": "1b4db970e982a0814d9c7ec8ae9219ab7a963bb6f8f0465bc2a0157e8d1bd9a0",
+  "fingerprint": "b8b6022a09175f088a1c17dc1be5c3036327ff9bf544fe4b21ad749fffec68a5",
   "files": [
     {
       "version": "current-source",
@@ -9,8 +9,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": ".agent/rules/atelier-standards.md",
-      "sha256": "d8bb8527f8b7742c16efeb5bcce678acbe2f78521c36783476bb75772f891ebd",
-      "bytes": 2675
+      "sha256": "070d5e9fdc6ff24dd42831dca39d4a6dc5d6fe2c11cf3e8ffc0d763c756075d9",
+      "bytes": 3040
     },
     {
       "version": "current-source",
@@ -39,8 +39,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": ".agent/workflows/atelier-release.md",
-      "sha256": "ebede9664b70b39234eca159f0d667d96a92f960d91265907ea38ca422eddcfc",
-      "bytes": 8459
+      "sha256": "41039cf5721e907186463324ac9ced8ff710651d6bba0957d2a746165d4f0f5a",
+      "bytes": 8750
     },
     {
       "version": "current-source",
@@ -49,8 +49,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": ".dsh/atelier-preamble.md",
-      "sha256": "6653cd2459fe7524978056707b50e940fdca6ed26d13706dccb212e7fa8b7d61",
-      "bytes": 2211
+      "sha256": "0e2d50e0b8a8a39321aa9bec3948dc0b20c72ded552eb1ffce12a97501b4804b",
+      "bytes": 2548
     },
     {
       "version": "current-source",
@@ -69,8 +69,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "AGENTS.md",
-      "sha256": "a5341fdc8f9980fd911da725a9b08e71982cf7eea157a01adac8d9373dd7d076",
-      "bytes": 3693
+      "sha256": "737bbea16013a83d8ca8ac55452c610f8217aa3885e14df14c8633a90091720f",
+      "bytes": 4030
     },
     {
       "version": "current-source",
@@ -79,8 +79,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "CHANGELOG.md",
-      "sha256": "9022524ecb631e3a9830a11848d686539c3333a1dd6a5e96a93b7f6e6568aea8",
-      "bytes": 1672
+      "sha256": "98e14c42fb1b395b1d109cbe772aa3afd33914d5e2d0d7d5bc56c20c6ac4d7e7",
+      "bytes": 1806
     },
     {
       "version": "current-source",
@@ -89,8 +89,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "README.md",
-      "sha256": "bfd0c634894ddb357fbed171db894825f80e9d06a1f65958b8f0a6113d6e78de",
-      "bytes": 7258
+      "sha256": "c17a136d664162839b89d5e6a8e6e3a53881bbbde2d23f5badb5adad7e0a4be9",
+      "bytes": 7387
     },
     {
       "version": "current-source",
@@ -169,8 +169,8 @@
       "frozen": false,
       "note": "Maintained documentation/tooling",
       "path": "docs/_meta/status.json",
-      "sha256": "963b966a32397ff39d1f5d42a0eac3b6a8400748d654e6c7bb530f5a18647579",
-      "bytes": 1357
+      "sha256": "f32a8f340617ab877736abf55caf448a36c8075a15b410a00798d3e98b097eeb",
+      "bytes": 1484
     },
     {
       "version": "current-source",

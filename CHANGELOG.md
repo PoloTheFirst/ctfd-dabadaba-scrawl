@@ -1,8 +1,8 @@
-## v1.0.10-dev.1 (2026-12-24)
+## v1.0.10-dev.1 (2026-12-30)
 
 # Set up an export and follow its progress
 
-Unreleased development build. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log.
+Source preview for local evaluation. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log.
 
 Release details
 ---------------
@@ -18,6 +18,7 @@ Release details
 
 ### Fixed
 
+- Only stable tags trigger automatic installer publication. Source previews leave the stable downloads in place.
 - Aligned the two columns and action buttons. Setup now wraps long folder names and keeps navigation within reach in a small window.
 - Keyboard navigation scrolls the full control into view, even when a small part of its border is clipped.
 - Restored the theme picker arrow and kept field previews readable at larger display scales.
@@ -39,6 +40,6 @@ Release details
 
 ### Known limitations
 
-- This source is unreleased. The installation guide still covers v1.0.9.
+- This preview contains source files only. The installation guide still covers v1.0.9.
 
 **Version code/name: 1000901 / 1.0.10-dev.1.**

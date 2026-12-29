@@ -43,11 +43,11 @@ Unreleased source changes are tracked separately from GitHub Latest. Use the tag
 <details>
 <summary>Earlier reviews, test scope and outstanding work</summary>
 
-Reviewed 2026-12-24 (Asia/Hong_Kong).
+Reviewed 2026-12-30 (Asia/Hong_Kong).
 
-### Unreleased 1.0.10-dev.1
+### Source preview 1.0.10-dev.1 · Unreleased as stable
 
-Build 1000901. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log. [Published v1.0.9](history/v1.0.9/CHANGELOG.md).
+Build 1000901. Competition and Destination sit side by side. The action bar stays available above the resizable results table and activity log. [Published v1.0.9](history/v1.0.9/CHANGELOG.md). [Source preview](https://github.com/PoloTheFirst/ctfd-dabadaba-scrawl/releases/tag/v1.0.10-dev.1).
 
 ### Release source
 

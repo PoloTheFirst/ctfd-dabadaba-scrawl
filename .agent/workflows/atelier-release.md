@@ -19,6 +19,10 @@ Never mutate external services without explicit per-action approval.
 
 For schema v2 run `atelierctl fleet verify --repo . --json`. Confirm a matching version code and release heading, check signed-off documentation and review the scoped icon and Material 3 Expressive checks. Keep independent components on their own declared track. Missing evidence prevents confirmation. A handoff preview authorizes no changes.
 
+## Check the first release
+
+Follow **First software release** in the shared `DEVELOPMENT_WORKFLOW_FORM.md` before proposing a tag or channel. If the project has never published software, its first release must be `v1.0.0`. Keep previews local until then. Preserve existing release history.
+
 ## Record the owner's target
 
 Before changing a completed stable version or advancing to a patch, check the existing release list. On an updated daemon, open a new local review with `atelierctl release review --project "$project" --tag "$tag" --event complete` or use `--event next-patch`. The selected tag or committed candidate must match the intended source and changelog. A review records no publication authority. Preserve a prior decision and its original commit. Convert an open review to the intended channel using its current revision. A release decision never substitutes for verified target evidence.
